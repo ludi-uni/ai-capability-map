@@ -1,11 +1,11 @@
 import json
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, MagicMock
 from urllib.error import HTTPError
 from scripts.package_identity import lookup, release_url
 
 def opener_for(data):
-    opener = Mock()
+    opener = MagicMock()
     response = opener.open.return_value.__enter__.return_value
     response.getcode.return_value = 200
     response.read.return_value = json.dumps(data).encode()

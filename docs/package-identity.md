@@ -8,3 +8,11 @@ Usage: python scripts/package_identity.py npm playwright 1.51.1
 Examples are historical metadata query targets, not installation recommendations. No live registry test yet; 12 synthetic tests. Package mapping registry, independent review and OSV integration remain pending.
 
 Sources: https://docs.pypi.org/api/json/ ; https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md ; https://github.com/npm/registry/blob/main/docs/responses/package-metadata.md
+
+## Integration controls and regression fix
+
+Validate catalog Run #24 (46765454338) ran 65 tests and reported eight errors in the test helper: Mock has no __enter__ magic method. Replace the helper's Mock with MagicMock; do not relax implementation checks or assertions. OSV smoke Run #2 (46765454266) succeeded on the same previous head.
+
+Separate registry smoke workflow: three historical positive controls (PyPI urllib3 1.26.17, npm playwright 1.51.1, npm @playwright/test 1.51.1), two synthetic-name 404 controls, invalid-version local check and injected timeout. Positive controls must leave artifact and Enabler identity unverified. Synthetic names are not asserted to be globally nonexistent; if the registry returns something other than 404 the control fails and requires review. No package installation/download, credentials, catalog writes or release trigger. The output artifact is retained for 14 days. Same-repository PR or manual dispatch only. Keep this separate from ordinary offline validation. Actual branch protection settings remain unverified.
+
+Corrected CI and live registry results pending. No new ecosystems, package mapping registry or OSV integration added. Independent review remains pending.
