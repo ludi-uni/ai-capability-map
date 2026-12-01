@@ -17,9 +17,10 @@
 - [x] 評価基準と検証証拠の初期定義（Capability Assessment v0.1）
 - [ ] 実データによる評価尺度の試行・調整（適用可否の机上試行済み）
 - [x] データモデル・7種類のJSON Schema初期案（v0.1.0）
-- [ ] スキーマ適合性試験・正常系／異常系フィクスチャ
+- [ ] スキーマ適合性試験（フィクスチャ・テスト作成済み、実行結果待ち）
 - [x] 能力・専門分野のJSON化（264暫定レコード）
-- [ ] 参照整合性Validator・CI
+- [x] 参照整合性Validator初期実装（未実行）
+- [ ] Validator試験・CI設定／実行
 - [ ] ライセンス正式決定
 - [ ] Phase 0 リリース
 
@@ -36,4 +37,4 @@
 
 GitHubを公開データの正本とし、OCIを調査・処理基盤の候補とする。初期段階では静的データを優先し、サービス運用を必須にしない。自動更新は未導入。候補は出典付きでPR化し、人間による承認を経て公開する。
 
-次の主軸はJSON Schema策定と機械可読データ化。Profile・総合ランキングは対象外とする。詳細は [Research decisions](docs/research-decisions.md)。
+次の主軸はスキーマ・Validator試験とCI設定。Profile・総合ランキングは対象外とする。詳細は [Research decisions](docs/research-decisions.md)。

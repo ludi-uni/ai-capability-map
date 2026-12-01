@@ -13,7 +13,7 @@ A capability-first catalog of tools, knowledge, procedures and execution environ
 
 ## Status
 
-Phase 0: capability taxonomy v0.5 (draft), 23 capability areas in 6 groups and 166 general capabilities. Domain Taxonomy v0.1 (15 areas, 60 subdomains) and Capability Assessment v0.1 are also adopted as drafts. Completeness and evaluation validity are not established. Seven initial JSON Schema drafts (v0.1.0) have been added; 264 draft machine-readable taxonomy records have been prepared; conformance tests and CI are pending.
+Phase 0: capability taxonomy v0.5 (draft), 23 capability areas in 6 groups and 166 general capabilities. Domain Taxonomy v0.1 (15 areas, 60 subdomains) and Capability Assessment v0.1 are also adopted as drafts. Completeness and evaluation validity are not established. Seven initial JSON Schema drafts (v0.1.0) have been added; 264 draft machine-readable taxonomy records have been prepared; a draft validator and synthetic conformance tests are available; execution results and CI are pending.
 
 - [Capability taxonomy](docs/capability-taxonomy.md)
 - [General capabilities](docs/general-capabilities.md)
@@ -44,3 +44,7 @@ Phase 0: capability taxonomy v0.5 (draft), 23 capability areas in 6 groups and 1
 Capability-first, model-agnostic, evidence-aware, human-governed.
 
 公開データと実行基盤を分離し、各フェーズで独立して利用可能な成果物を目指す。ライセンスは未決定。
+
+## Local validation
+
+Run `python -m pip install -r requirements-dev.txt`, then `python -m unittest discover -s tests -v` and `python scripts/validate.py`. The validator checks structure and selected cross-record constraints, not factual correctness, safety or rights. No tools from the catalog are installed or executed.
