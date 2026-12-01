@@ -21,11 +21,13 @@
 - [x] 初回スキーマ適合性試験（PR #1 Run #3成功）
 - [x] 変更後の再検証（Run #5成功）
 - [x] 能力・専門分野のJSON化（264暫定レコード）
-- [x] 参照整合性Validator初期実装（未実行）
+- [x] 参照整合性Validator初期実装
 - [x] Validator初回CI成功（Run #3）
 - [x] 改訂後のCI成功確認（Run #5）
 - [x] ライセンス正式決定（Apache-2.0、独自成果物のみ）
-- [ ] Phase 0 リリース
+- [x] 最終CI Run #6成功・PR #1マージ
+- [x] 自動リリースワークフロー設定
+- [ ] v0.1.0 prerelease の公開確認
 
 ## Subsequent phases
 
@@ -40,4 +42,4 @@
 
 GitHubを公開データの正本とし、OCIを調査・処理基盤の候補とする。初期段階では静的データを優先し、サービス運用を必須にしない。自動更新は未導入。候補は出典付きでPR化し、人間による承認を経て公開する。
 
-次の主軸はスキーマ・Validator試験とCI設定。Profile・総合ランキングは対象外とする。詳細は [Research decisions](docs/research-decisions.md)。
+次の主軸は初回リリースの確認とPhase 1カタログ収集。Profile・総合ランキングは対象外とする。詳細は [Research decisions](docs/research-decisions.md)。

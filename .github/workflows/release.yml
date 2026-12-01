@@ -1,0 +1,77 @@
+name: Publish catalog release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - release.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-release
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/validate.py
+      - run: python scripts/check_release.py
+
+  publish:
+    needs: validate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Publish validated snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TARGET_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET_SHA"
+          python3 scripts/check_release.py
+          tag="$(jq -r .tag release.json)"
+          title="$(jq -r .title release.json)"
+          notes="$(jq -r .notes release.json)"
+          # Fail closed on API errors; only a confirmed missing tag permits creation.
+          existing="$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" --jq '.[].ref')"
+          if grep -Fxq "refs/tags/$tag" <<< "$existing"; then
+            echo "Tag already exists; refusing to overwrite."
+            exit 1
+          fi
+          releases="$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name')"
+          if grep -Fxq "$tag" <<< "$releases"; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          # Create the tag explicitly; GitHub rejects a concurrent duplicate.
+          gh api --method POST "repos/$GH_REPO/git/refs" -f "ref=refs/tags/$tag" -f "sha=$TARGET_SHA" >/dev/null
+          args=(--verify-tag --target "$TARGET_SHA" --title "$title" --notes-file "$notes")
+          if [[ "$(jq -r .prerelease release.json)" == true ]]; then
+            args+=(--prerelease)
+          fi
+          gh release create "$tag" "${args[@]}"
