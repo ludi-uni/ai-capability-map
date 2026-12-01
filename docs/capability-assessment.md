@@ -74,3 +74,7 @@ OSWorld、METR、MCP tool annotations、NIST AI RMF、ISO/IEC 25010を設計上�
 - https://modelcontextprotocol.io/
 - https://www.nist.gov/itl/ai-risk-management-framework
 - https://www.iso.org/standard/78176.html
+
+## Scenario validation clarification
+
+各軸の適用条件を記録し、N/Aには対象外の理由を付ける。Unknownは未確認。証拠は個別の主張・評価項目・能力・対象版・実行条件を明示する。起動成功だけでは機能全体を検証したことにならない。実データを用いた尺度試行は未完了。[Scenario validation](scenario-validation.md) 参照。
