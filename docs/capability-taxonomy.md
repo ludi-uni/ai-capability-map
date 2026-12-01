@@ -1,4 +1,4 @@
-# Capability Taxonomy v0.3 (Draft)
+# Capability Taxonomy v0.4 (Draft)
 
 ## Scope
 
@@ -66,3 +66,7 @@ IDは安定させ、分類変更時は移行情報を記録する。詳細スキ
 Knowledgeは専門知識を記述する独立エンティティ。Enablerはツール・知識提供手段・手順・実行環境などを表す。Environmentは実行条件と権限を記録する。能力、知識、補強手段、実証結果を同一視しない。
 
 調査上の判断と下位能力候補は [Research decisions](research-decisions.md) を参照。
+
+## v0.4 — General capabilities
+
+23領域を維持し、161の一般能力を暫定採用する。[General capabilities](general-capabilities.md) を参照。能力領域・一般能力・専門能力の3階層とし、専門分野は別軸とする。関連・依存関係を記録する。階層番号は成熟度とは独立する。個別ID、スキーマ、評価基準、網羅性・粒度の検証は未確定。
