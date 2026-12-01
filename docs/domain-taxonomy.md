@@ -55,3 +55,7 @@ OECD FORD、UNESCO ISCED-F 2013、国連 ISIC Rev.5を参考にした独自分�
 - https://www.oecd.org/en/publications/frascati-manual-2015_9789264239012-en.html
 - https://uis.unesco.org/en/topic/international-standard-classification-education-isced
 - https://unstats.un.org/unsd/classifications/
+
+## Domain applicability (v0.1 clarification)
+
+対応関係の状態は specific（特定分野、対象Domain ID必須）、cross-domain（分野横断、全分野への個別割当不要）、unknown（未確認）とする。後二者を特定分野の空集合と同一視しない。横断性は特定EnablerとCapabilityの対応における主張であり、全用途の適合を保証しない。
