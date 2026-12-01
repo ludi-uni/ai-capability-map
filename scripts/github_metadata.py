@@ -26,7 +26,7 @@ def fetch(repo, opener=None):
     if data.get("full_name", "").casefold() != repo.casefold():
         raise ValueError("repository identity mismatch")
     license_data = data.get("license") or {}
-    return {"repository": data["full_name"], "source_url": url,
+    return {"repository": data["full_name"], "repository_id": data.get("id"), "source_url": url,
             "checked_at": datetime.now(timezone.utc).isoformat(),
             "archived": data.get("archived"), "disabled": data.get("disabled"),
             "pushed_at": data.get("pushed_at"), "default_branch": data.get("default_branch"),
