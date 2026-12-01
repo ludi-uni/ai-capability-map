@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.burntsushi.ripgrep.docs",
+  "name": {
+    "ja": "ripgrep 機能資料"
+  },
+  "url": "https://docs.rs/crate/ripgrep/latest",
+  "checked_at": "2026-12-02",
+  "version": null,
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

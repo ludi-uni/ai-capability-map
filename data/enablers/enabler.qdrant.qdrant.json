@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.qdrant.qdrant",
+  "name": {
+    "ja": "Qdrant"
+  },
+  "types": [
+    "executor"
+  ],
+  "homepage": "https://qdrant.tech/documentation/search/search/",
+  "source_ids": [
+    "source.qdrant.qdrant.docs",
+    "source.qdrant.qdrant.license"
+  ]
+}

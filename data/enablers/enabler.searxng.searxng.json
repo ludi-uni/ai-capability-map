@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.searxng.searxng",
+  "name": {
+    "ja": "SearXNG"
+  },
+  "types": [
+    "connector"
+  ],
+  "homepage": "https://github.com/searxng/searxng/blob/master/docs/dev/search_api.rst",
+  "source_ids": [
+    "source.searxng.searxng.docs",
+    "source.searxng.searxng.license"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.searxng.searxng.a01",
+  "enabler_id": "enabler.searxng.searxng",
+  "capability_id": "C01.web-search",
+  "subject": "A01",
+  "claim": "HTTP APIで検索結果を取得。JSON出力はインスタンス設定に依存。",
+  "level": "E1",
+  "source_ids": [
+    "source.searxng.searxng.docs"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。対象版固定・実行試験なし。"
+  ]
+}

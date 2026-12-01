@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.temporalio.temporal.docs",
+  "name": {
+    "ja": "Temporal 機能資料"
+  },
+  "url": "https://docs.temporal.io/durable-execution",
+  "checked_at": "2026-12-02",
+  "version": null,
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

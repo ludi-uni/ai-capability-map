@@ -27,7 +27,7 @@
 - [x] ライセンス正式決定（Apache-2.0、独自成果物のみ）
 - [x] 最終CI Run #6成功・PR #1マージ
 - [x] 自動リリースワークフロー設定
-- [ ] v0.1.0 prerelease の公開確認
+- [x] v0.1.0 prerelease の公開確認
 
 ## Subsequent phases
 
@@ -42,4 +42,12 @@
 
 GitHubを公開データの正本とし、OCIを調査・処理基盤の候補とする。初期段階では静的データを優先し、サービス運用を必須にしない。自動更新は未導入。候補は出典付きでPR化し、人間による承認を経て公開する。
 
-次の主軸は初回リリースの確認とPhase 1カタログ収集。Profile・総合ランキングは対象外とする。詳細は [Research decisions](docs/research-decisions.md)。
+次の主軸はPhase 1カタログ収集。Profile・総合ランキングは対象外とする。詳細は [Research decisions](docs/research-decisions.md)。
+
+## Phase 1.1
+
+- [x] Catalog Research Protocol v0.1 初期策定
+- [x] Batch 01: 6件の公開情報調査（Tier 1部分完了）
+- [ ] Tier 1保守・公開リスク情報の確認
+- [ ] CI・審査・マージ
+- [ ] 残り候補の調査

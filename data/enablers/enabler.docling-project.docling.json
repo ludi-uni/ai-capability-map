@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.docling-project.docling",
+  "name": {
+    "ja": "Docling"
+  },
+  "types": [
+    "executor"
+  ],
+  "homepage": "https://docling-project.github.io/docling/reference/cli/",
+  "source_ids": [
+    "source.docling-project.docling.docs",
+    "source.docling-project.docling.license"
+  ]
+}

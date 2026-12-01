@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.jgm.pandoc.docs",
+  "name": {
+    "ja": "Pandoc 機能資料"
+  },
+  "url": "https://pandoc.org/MANUAL.html",
+  "checked_at": "2026-12-02",
+  "version": null,
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

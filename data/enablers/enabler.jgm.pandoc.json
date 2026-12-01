@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.jgm.pandoc",
+  "name": {
+    "ja": "Pandoc"
+  },
+  "types": [
+    "executor"
+  ],
+  "homepage": "https://pandoc.org/MANUAL.html",
+  "source_ids": [
+    "source.jgm.pandoc.docs"
+  ]
+}
