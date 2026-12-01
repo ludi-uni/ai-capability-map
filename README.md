@@ -13,9 +13,10 @@ A capability-first catalog of tools, knowledge, procedures and execution environ
 
 ## Status
 
-Phase 0: capability taxonomy v0.3 (draft), 23 capability areas in 6 groups. Initial cross-framework research is sufficient for proceeding to lower-level capability design; completeness is not established.
+Phase 0: capability taxonomy v0.4 (draft), 23 capability areas in 6 groups and 161 general capabilities. Initial cross-framework research is sufficient for proceeding to lower-level capability design; completeness is not established.
 
 - [Capability taxonomy](docs/capability-taxonomy.md)
+- [General capabilities](docs/general-capabilities.md)
 - [Methodology research](docs/methodology-research.md)
 - [Cross-framework research](docs/cross-framework-research.md)
 - [Research decisions and licensing proposal](docs/research-decisions.md)
