@@ -9,3 +9,5 @@ Statuses: matches_found, no_matches_reported_unverified_target, withdrawn_only, 
 Twelve synthetic unit tests; live API test and independent review remain pending. CI does not contact the advisory service. Keep raw output in research workflow, never automatically overwrite published assessment or mark safe. GitHub advisory provider and package identity registry are separate next increments. No scheduled job.
 
 See [self-review](osv-review.md) for stricter parsing and resource limits. Empty results explicitly retain unverified target identity. No live test yet.
+
+Separate opt-in/targeted PR network smoke: [controls and limitations](osv-smoke.md). Ordinary validation remains offline. Execution results pending.
