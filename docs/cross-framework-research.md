@@ -29,3 +29,7 @@
 - https://www.nist.gov/itl/ai-risk-management-framework
 
 既存体系の項目を直接取り込む場合はライセンスを確認する。
+
+## Follow-up decision (2026-12-01)
+
+代表項目の追加照合を踏まえ、v0.3ではC23を追加する。全項目照合は初期公開の必須条件から外した。以前の一次調査の制約は引き続き有効。調査重要度、外部資料の利用方針、追加能力候補は [Research decisions](research-decisions.md) に記録する。
