@@ -1,0 +1,32 @@
+# AI Capability Map
+
+AIに何をさせたいかを起点に、その遂行に必要な能力と、能力を実現・補強する手段を体系化するプロジェクト。
+
+A capability-first catalog of tools, knowledge, procedures and execution environments for AI agents.
+
+## Purpose
+
+- プロジェクト遂行に必要な能力を、方法論や特定のモデルから独立して定義する。
+- CLI、API、MCP、Skills、知識基盤、検証環境などを能力に対応付ける。
+- ツールの存在と、実際に検証された能力を区別する。
+- 将来的に不足能力の診断と補強手段の発見を支援する。
+
+## Status
+
+Phase 0: capability taxonomy research. All classifications are provisional.
+
+## Roadmap
+
+0. 能力分類体系の策定
+1. 初期ツールカタログ
+2. 週次調査と更新候補PRの生成
+3. 検索・閲覧サイト
+4. API / MCP
+5. 能力不足診断と推薦
+6. 隔離環境での動作検証
+
+## Principles
+
+Capability-first, model-agnostic, evidence-aware, human-governed.
+
+公開データと実行基盤を分離し、各フェーズで独立して利用可能な成果物を目指す。ライセンスは未決定。
