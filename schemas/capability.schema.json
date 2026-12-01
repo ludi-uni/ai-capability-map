@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ludi-uni/ai-capability-map/schemas/capability.schema.json",
+  "title": "capability",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "deprecated"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^C[0-9]{2}(\\.[a-z0-9-]+){0,2}$"
+    },
+    "name": {
+      "type": "object",
+      "properties": {
+        "ja": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "ja"
+      ],
+      "additionalProperties": false
+    },
+    "level": {
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^C[0-9]{2}(\\.[a-z0-9-]+){0,2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "related_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^C[0-9]{2}(\\.[a-z0-9-]+){0,2}$"
+      },
+      "uniqueItems": true
+    },
+    "requires_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^C[0-9]{2}(\\.[a-z0-9-]+){0,2}$"
+      },
+      "uniqueItems": true
+    },
+    "knowledge_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^knowledge\\.[a-z0-9-]+(\\.[a-z0-9-]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "domain_scope": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "specific",
+            "cross-domain",
+            "unknown"
+          ]
+        },
+        "domain_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^D[0-9]{2}(\\.[a-z0-9-]+)?$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "type",
+        "domain_ids"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "specific"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "domain_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "domain_ids": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evidence_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "id",
+    "name",
+    "level",
+    "parent_id"
+  ],
+  "additionalProperties": false
+}
