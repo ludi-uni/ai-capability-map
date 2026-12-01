@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ludi-uni/ai-capability-map/schemas/source.schema.json",
+  "title": "source",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "deprecated"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^source\\.[a-z0-9-]+(\\.[a-z0-9-]+)*$"
+    },
+    "name": {
+      "type": "object",
+      "properties": {
+        "ja": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "ja"
+      ],
+      "additionalProperties": false
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "license": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "usage": {
+      "enum": [
+        "reference-only",
+        "redistributed"
+      ]
+    },
+    "redistribution": {
+      "enum": [
+        "allowed",
+        "prohibited",
+        "unknown"
+      ]
+    },
+    "attribution": {
+      "type": "string",
+      "minLength": 1
+    },
+    "modified": {
+      "type": "boolean"
+    },
+    "rights_notes": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "id",
+    "name",
+    "url",
+    "checked_at",
+    "version",
+    "license",
+    "usage",
+    "redistribution"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "usage": {
+            "const": "redistributed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "attribution",
+          "modified",
+          "rights_notes"
+        ],
+        "properties": {
+          "redistribution": {
+            "const": "allowed"
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}
