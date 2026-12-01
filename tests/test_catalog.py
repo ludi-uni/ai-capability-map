@@ -38,6 +38,10 @@ class CatalogTests(unittest.TestCase):
                                 outcome="not_tested", outcome_evidence_ids=[], tool_version=None,
                                 checked_at="2026-12-01", conditions=[])]
         }
+        support = copy.deepcopy(self.records["evidence"][0])
+        support.update(id="evidence.support", subject="capability-support")
+        self.records["evidence"].append(support)
+        self.records["assessments"][0]["support_evidence_ids"] = ["evidence.support"]
     def run_catalog(self):
         for kind, records in self.records.items():
             folder = self.root / "data" / kind
@@ -106,6 +110,13 @@ class CatalogTests(unittest.TestCase):
     def test_dependency_cycle(self):
         self.records["capabilities"][0]["requires_ids"] = ["C10.example"]
         self.records["capabilities"][1]["requires_ids"] = ["C10"]
+        self.assertTrue(self.run_catalog())
+
+    def test_missing_support_evidence(self):
+        self.records["assessments"][0]["support_evidence_ids"] = []
+        self.assertTrue(self.run_catalog())
+    def test_wrong_support_subject(self):
+        self.records["assessments"][0]["support_evidence_ids"] = ["evidence.example"]
         self.assertTrue(self.run_catalog())
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.nist.ai-rmf.support",
+  "enabler_id": "enabler.nist.ai-rmf",
+  "capability_id": "C17.risk-management",
+  "subject": "capability-support",
+  "claim": "AIのリスク管理を構造化するための枠組みを提供する。手順の参考資料であり、自動実行やリスク低減を保証しない。",
+  "level": "E1",
+  "source_ids": [
+    "source.nist.ai-rmf.reference"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の参照による評価。実行試験なし。"
+  ]
+}

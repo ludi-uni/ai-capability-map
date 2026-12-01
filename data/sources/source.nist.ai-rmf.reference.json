@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.nist.ai-rmf.reference",
+  "name": {
+    "ja": "NIST AI Risk Management Framework"
+  },
+  "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+  "checked_at": "2026-12-02",
+  "version": null,
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

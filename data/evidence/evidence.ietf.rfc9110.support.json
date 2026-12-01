@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.ietf.rfc9110.support",
+  "enabler_id": "enabler.ietf.rfc9110",
+  "capability_id": "C20.protocol-connection",
+  "subject": "capability-support",
+  "claim": "HTTPの共通セマンティクス、要求・応答、メソッド等の仕様を提供し、HTTP接続の設計・実装に必要な知識を補う。接続を実行するものではない。",
+  "level": "E1",
+  "source_ids": [
+    "source.ietf.rfc9110.reference"
+  ],
+  "tool_version": "RFC 9110 (2022)",
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の参照による評価。実行試験なし。"
+  ]
+}

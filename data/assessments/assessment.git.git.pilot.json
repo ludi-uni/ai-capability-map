@@ -56,5 +56,8 @@
   "checked_at": "2026-12-02",
   "conditions": [
     "公開ドキュメントによる評価。実行・版固定なし。"
+  ],
+  "support_evidence_ids": [
+    "evidence.git.git.support"
   ]
 }

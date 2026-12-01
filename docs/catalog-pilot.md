@@ -19,3 +19,7 @@ Phase 0の評価尺度の試行。Playwright、Git、ngspiceの3件について�
 - 実行試験、評価者間一致、非実行型Enablerの試行は未実施。
 
 CIのpush実行結果は既存コネクターで取得できなかったため、本変更はPRとして提出し、CIの成功を確認するまでマージしない。
+
+## Second pilot and correction (2026-12-02)
+
+RFC 9110 (knowledge) と NIST AI RMF (procedure) を追加。静的な参照資料として評価し、実行特性の一部を理由付きN/A、残りをunknownとした。Skillsパッケージそのものの評価は未実施。5件すべてに独立したcapability-support証拠を追加し、Assessmentのsupport_evidence_idsを必須化した。E0は候補の根拠であり、機能確認済みを意味しない。既存3件の公式URLも再確認した。文献・手順の権利は未確定のためreference-only。初回CI Run #3は成功。変更後のCIは未確認。

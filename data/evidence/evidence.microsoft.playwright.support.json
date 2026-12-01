@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.microsoft.playwright.support",
+  "enabler_id": "enabler.microsoft.playwright",
+  "capability_id": "C10.browser-operation",
+  "subject": "capability-support",
+  "claim": "公式Locators文書はブラウザ内の要素を指定し操作する方法を説明している。",
+  "level": "E1",
+  "source_ids": [
+    "source.microsoft.playwright.manual"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開ドキュメントによる評価。実行・版固定なし。"
+  ]
+}
