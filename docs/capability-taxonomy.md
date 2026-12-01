@@ -1,4 +1,4 @@
-# Capability Taxonomy v0.2 (Draft)
+# Capability Taxonomy v0.3 (Draft)
 
 ## Scope
 
@@ -28,6 +28,7 @@
 | 協調・適応 | C16 | 協働・伝達 |
 | 協調・適応 | C18 | 学習・適応 |
 | 協調・適応 | C21 | 作業状態・実行継続管理 |
+| 協調・適応 | C23 | 市場・顧客・価値提供 |
 
 ## Enablers
 
@@ -41,6 +42,27 @@ Executor, Connector, Knowledge, Procedure, Observer, Verifier, Runtime, Controll
 
 ## Data model
 
-Methodology → Practice → Capability。Domain と Capability は多対多。Tool は能力を補強し、Evidence は特定環境・バージョンにおける実証結果を記録する。
+Methodology → Practice → Capability。Domain と Capability は多対多。Enabler は能力を補強し、Evidence は特定環境・バージョンにおける実証結果を記録する。
 
 IDは安定させ、分類変更時は移行情報を記録する。詳細スキーマは未確定。
+
+## v0.3 boundaries
+
+23領域を暫定採用。C23は顧客理解、価値伝達、マーケティング、販売支援、顧客関係、利用促進を扱う。C14は技術的提供・納品を扱う。
+
+| Related IDs | Boundary |
+|---|---|
+| C01 / C11 | 情報探索 / 対象の実状態取得 |
+| C02 / C21 | 再利用可能な知識 / 進行中の作業状態 |
+| C03 / C04 | 達成条件 / 解決策・価値の生成 |
+| C05 / C12 | 判断支援 / データから知見抽出 |
+| C08 / C09 | 構造定義 / 成果物生成 |
+| C09 / C10 | 成果物生成 / 外部環境操作 |
+| C11 / C13 | 測定 / 成功条件との照合 |
+| C15 / C21 | 製品運用 / 作業実行の継続 |
+| C17 / C22 | 規則・責任 / 危害防止・技術的保護 |
+| C19 / C21 | 成果物の状態 / 実行プロセスの状態 |
+
+Knowledgeは専門知識を記述する独立エンティティ。Enablerはツール・知識提供手段・手順・実行環境などを表す。Environmentは実行条件と権限を記録する。能力、知識、補強手段、実証結果を同一視しない。
+
+調査上の判断と下位能力候補は [Research decisions](research-decisions.md) を参照。
