@@ -58,3 +58,7 @@
 - https://www.nist.gov/itl/ai-risk-management-framework
 
 この文書は会話内で合意した調査結果・判断の要約。今回の保存作業では公式資料のリンクや利用規約を独立に再検証していない。厳密な権利判断や全項目照合は未実施であり、外部データの再配布許可を保証しない。現時点で外部分類データ自体は取り込まない。
+
+## Superseding decision (2026-12-02)
+
+以前の分割ライセンス案は撤回し、独自成果物はApache-2.0に統一する。第三者資料は別条件。[Licensing policy](licensing-policy.md) を参照。
