@@ -113,6 +113,7 @@ def validate(root):
                         errors.append(f"{key}: evidence {target} below E{minimum}")
                     if ev["checked_at"] > rec["checked_at"]:
                         errors.append(f"{key}: evidence {target} postdates assessment")
+            check_evidence(rec["support_evidence_ids"], "capability-support", 0)
             for axis, rating in rec["ratings"].items():
                 check_evidence(rating["evidence_ids"], axis,
                                1 if isinstance(rating["value"], int) else 0)

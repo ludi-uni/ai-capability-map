@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.microsoft.playwright.manual",
+  "name": {
+    "ja": "Playwright 公式マニュアル"
+  },
+  "url": "https://playwright.dev/docs/locators",
+  "checked_at": "2026-12-02",
+  "version": null,
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

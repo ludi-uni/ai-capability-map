@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.git.git.o01",
+  "enabler_id": "enabler.git.git",
+  "capability_id": "C19.diff-retrieval",
+  "subject": "O01",
+  "claim": "CLIによる利用方法が文書化されている。",
+  "level": "E1",
+  "source_ids": [
+    "source.git.git.manual"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開ドキュメントによる評価。実行・版固定なし。"
+  ]
+}

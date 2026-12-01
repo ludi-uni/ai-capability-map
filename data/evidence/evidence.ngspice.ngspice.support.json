@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.ngspice.ngspice.support",
+  "enabler_id": "enabler.ngspice.ngspice",
+  "capability_id": "C08.simulation",
+  "subject": "capability-support",
+  "claim": "公式マニュアルは回路解析をバッチ実行する方法を説明している。",
+  "level": "E1",
+  "source_ids": [
+    "source.ngspice.ngspice.manual"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開ドキュメントによる評価。実行・版固定なし。"
+  ]
+}

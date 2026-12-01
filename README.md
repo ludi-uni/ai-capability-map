@@ -13,7 +13,7 @@ A capability-first catalog of tools, knowledge, procedures and execution environ
 
 ## Status
 
-Phase 0: capability taxonomy v0.5 (draft), 23 capability areas in 6 groups and 166 general capabilities. Domain Taxonomy v0.1 (15 areas, 60 subdomains) and Capability Assessment v0.1 are also adopted as drafts. Completeness and evaluation validity are not established. Seven initial JSON Schema drafts (v0.1.0) have been added; 264 draft machine-readable taxonomy records have been prepared; a draft validator and synthetic conformance tests are available; execution results and CI are pending.
+Phase 0: capability taxonomy v0.5 (draft), 23 capability areas in 6 groups and 166 general capabilities. Domain Taxonomy v0.1 (15 areas, 60 subdomains) and Capability Assessment v0.1 are also adopted as drafts. Completeness and evaluation validity are not established. Seven initial JSON Schema drafts (v0.1.0) have been added; 264 draft machine-readable taxonomy records have been prepared; the validator and initial conformance tests passed CI Run #5; five reference-only pilot enablers are included as drafts.
 
 - [Capability taxonomy](docs/capability-taxonomy.md)
 - [General capabilities](docs/general-capabilities.md)
@@ -22,6 +22,9 @@ Phase 0: capability taxonomy v0.5 (draft), 23 capability areas in 6 groups and 1
 - [Scenario validation](docs/scenario-validation.md)
 - [Data model v0.1](docs/data-model.md)
 - [JSON Schema drafts](schemas/)
+- [License](LICENSE)
+- [Licensing policy](docs/licensing-policy.md)
+- [Catalog pilot](docs/catalog-pilot.md)
 - [Capability data](data/capabilities/)
 - [Domain data](data/domains/)
 - [Methodology research](docs/methodology-research.md)
@@ -43,7 +46,7 @@ Phase 0: capability taxonomy v0.5 (draft), 23 capability areas in 6 groups and 1
 
 Capability-first, model-agnostic, evidence-aware, human-governed.
 
-公開データと実行基盤を分離し、各フェーズで独立して利用可能な成果物を目指す。ライセンスは未決定。
+公開データと実行基盤を分離し、各フェーズで独立して利用可能な成果物を目指す。独自成果物はApache-2.0。第三者資料・登録ツールは各自の条件に従う。詳細は [Licensing policy](docs/licensing-policy.md)。
 
 ## Local validation
 

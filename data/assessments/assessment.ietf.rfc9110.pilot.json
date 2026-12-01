@@ -1,0 +1,57 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.ietf.rfc9110.pilot",
+  "enabler_id": "enabler.ietf.rfc9110",
+  "capability_id": "C20.protocol-connection",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.infrastructure-networking"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.ietf.rfc9110.support"
+  ],
+  "ratings": {
+    "A01": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A02": {
+      "value": "not_applicable",
+      "evidence_ids": [],
+      "reason": "静的な参照資料として利用するため、この実行特性は評価対象外。"
+    },
+    "A03": {
+      "value": "not_applicable",
+      "evidence_ids": [],
+      "reason": "静的な参照資料として利用するため、この実行特性は評価対象外。"
+    },
+    "A04": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A05": {
+      "value": "not_applicable",
+      "evidence_ids": [],
+      "reason": "静的な参照資料として利用するため、この実行特性は評価対象外。"
+    },
+    "A06": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A07": {
+      "value": "not_applicable",
+      "evidence_ids": [],
+      "reason": "静的な参照資料として利用するため、この実行特性は評価対象外。"
+    }
+  },
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "RFC 9110 (2022)",
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の参照による評価。実行試験なし。"
+  ]
+}

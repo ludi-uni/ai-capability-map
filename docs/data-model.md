@@ -27,3 +27,7 @@ JSON Schema handles record shape and local conditional requirements. A separate 
 ## Implementation status
 
 Seven schema drafts created. No real catalog data, fixtures, validator, CI or schema conformance tests yet. No license applied. The intended layout is data/{capabilities,domains,enablers,knowledge,assessments,evidence,sources}/ with one JSON record per file, plus examples/, scripts/, tests/ and GitHub Actions. Next: confirm field semantics, build fixtures and validator, migrate the 23 areas/166 general capabilities and 15 areas/60 subdomains, test and review. Do not invent English definitions or evidence to fill missing fields.
+
+## Pilot clarification
+
+Assessmentにはsupport_evidence_idsを必須とし、評価軸とは独立して対象能力との対応の根拠を記録する。証拠subjectはcapability-support、対象Enabler・Capability・版・条件はAssessmentと一致させる。E0は未確認候補。初期ドラフト0.1.0内の変更であり、公開済み安定版の互換性を保証するものではない。

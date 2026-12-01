@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.nist.ai-rmf",
+  "name": {
+    "ja": "NIST AI Risk Management Framework"
+  },
+  "types": [
+    "procedure"
+  ],
+  "homepage": "https://www.nist.gov/itl/ai-risk-management-framework",
+  "source_ids": [
+    "source.nist.ai-rmf.reference"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.ietf.rfc9110.reference",
+  "name": {
+    "ja": "RFC 9110 — HTTP Semantics"
+  },
+  "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+  "checked_at": "2026-12-02",
+  "version": "RFC 9110 (2022)",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.microsoft.playwright",
+  "name": {
+    "ja": "Playwright"
+  },
+  "types": [
+    "executor"
+  ],
+  "homepage": "https://playwright.dev/",
+  "source_ids": [
+    "source.microsoft.playwright.manual"
+  ]
+}
