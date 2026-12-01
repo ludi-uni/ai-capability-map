@@ -69,4 +69,8 @@ Knowledgeは専門知識を記述する独立エンティティ。Enablerはツ�
 
 ## v0.4 — General capabilities
 
-23領域を維持し、161の一般能力を暫定採用する。[General capabilities](general-capabilities.md) を参照。能力領域・一般能力・専門能力の3階層とし、専門分野は別軸とする。関連・依存関係を記録する。階層番号は成熟度とは独立する。個別ID、スキーマ、評価基準、網羅性・粒度の検証は未確定。
+23領域を維持し、161の一般能力を暫定採用する。[General capabilities](general-capabilities.md) を参照。能力領域・一般能力・専門能力の3階層とし、専門分野は別軸とする。関連・依存関係を記録する。階層番号は成熟度とは独立する。個別ID、スキーマ、網羅性・粒度の検証は未確定。評価基準は別文書の暫定案を採用する。
+
+## Independent taxonomies and assessment
+
+[Domain Taxonomy v0.1](domain-taxonomy.md) は独立した分類軸・バージョンとする。[Capability Assessment v0.1](capability-assessment.md) は補強特性、証拠水準、運用特性を分離する。能力成熟度は特定のAI実行環境に対して評価し、分類階層やEnablerの評価とは混同しない。Profile、産業分類、総合ランキングは対象外。能力の組み合わせは利用側に委ねる。
