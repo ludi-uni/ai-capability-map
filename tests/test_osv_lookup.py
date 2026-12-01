@@ -1,0 +1,71 @@
+import io
+import json
+import unittest
+from unittest.mock import Mock, patch
+from scripts.osv_lookup import query, target, alias_groups
+
+def response(data):
+    return io.BytesIO(json.dumps(data).encode())
+
+def vuln(id="OSV-1", aliases=None, **kw):
+    return {"id": id, "aliases": aliases or [], "affected": [{"package": {"name": "example", "ecosystem": "PyPI"}, "ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"fixed": "2.0"}]}]}], **kw}
+
+class OSVTests(unittest.TestCase):
+    def lookup(self, *pages):
+        opener = Mock()
+        opener.open.side_effect = [response(p) for p in pages]
+        return query("PyPI", "example", "1.0", opener), opener
+
+    def test_empty(self):
+        r, _ = self.lookup({})
+        self.assertTrue(r["complete"])
+        self.assertEqual(r["status"], "no_matches_reported")
+    def test_match_and_range(self):
+        r, _ = self.lookup({"vulns": [vuln()]})
+        self.assertEqual(r["status"], "matches_found")
+        self.assertEqual(r["records"][0]["records"][0]["affected"][0]["ranges"][0]["events"][1]["fixed"], "2.0")
+    def test_pagination(self):
+        r, o = self.lookup({"next_page_token": "a"}, {"vulns": [vuln()]})
+        self.assertTrue(r["complete"])
+        self.assertEqual(r["pages"], 2)
+        self.assertEqual(json.loads(o.open.call_args.args[0].data)["page_token"], "a")
+    def test_transitive_alias(self):
+        g = alias_groups([vuln("A", ["X"]), vuln("B", ["Y"]), vuln("C", ["X", "Y"])])
+        self.assertEqual(len(g), 1)
+        self.assertEqual(len(g[0]["records"]), 3)
+    def test_withdrawn(self):
+        r, _ = self.lookup({"vulns": [vuln(withdrawn="2025-01-01T00:00:00Z")]})
+        self.assertEqual(r["status"], "withdrawn_only")
+    def test_network_error(self):
+        o = Mock()
+        o.open.side_effect = TimeoutError()
+        r = query("PyPI", "example", "1.0", o)
+        self.assertFalse(r["complete"])
+        self.assertEqual(r["status"], "unknown")
+    def test_partial(self):
+        o = Mock()
+        o.open.side_effect = [response({"vulns": [vuln()], "next_page_token": "a"}), TimeoutError()]
+        r = query("PyPI", "example", "1.0", o)
+        self.assertEqual(r["status"], "partial")
+        self.assertFalse(r["complete"])
+    def test_repeat_token(self):
+        r, _ = self.lookup({"next_page_token": "a"}, {"next_page_token": "a"})
+        self.assertFalse(r["complete"])
+    def test_page_limit(self):
+        with patch("scripts.osv_lookup.MAX_PAGES", 1):
+            r, _ = self.lookup({"next_page_token": "a"})
+        self.assertFalse(r["complete"])
+    def test_invalid_response(self):
+        for page in [{"error": "oops"}, {"vulns": None}, {"vulns": [{"id": "X"}]}, []]:
+            r, _ = self.lookup(page)
+            self.assertFalse(r["complete"])
+    def test_invalid_target(self):
+        for version in ("latest", "main", "", ">=1", "*"):
+            with self.assertRaises(ValueError):
+                target("PyPI", "example", version)
+    def test_request(self):
+        _, o = self.lookup({})
+        req = o.open.call_args.args[0]
+        self.assertEqual(req.full_url, "https://api.osv.dev/v1/query")
+        self.assertEqual(req.get_method(), "POST")
+        self.assertEqual(json.loads(req.data)["version"], "1.0")
