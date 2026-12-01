@@ -1,4 +1,4 @@
-# Capability Taxonomy v0.4 (Draft)
+# Capability Taxonomy v0.5 (Draft)
 
 ## Scope
 
@@ -74,3 +74,7 @@ Knowledgeは専門知識を記述する独立エンティティ。Enablerはツ�
 ## Independent taxonomies and assessment
 
 [Domain Taxonomy v0.1](domain-taxonomy.md) は独立した分類軸・バージョンとする。[Capability Assessment v0.1](capability-assessment.md) は補強特性、証拠水準、運用特性を分離する。能力成熟度は特定のAI実行環境に対して評価し、分類階層やEnablerの評価とは混同しない。Profile、産業分類、総合ランキングは対象外。能力の組み合わせは利用側に委ねる。
+
+## v0.5 — Scenario validation
+
+23領域を維持し、一般能力を166項目に改訂。5項目追加・試験設計の範囲拡張を採用する。[Scenario validation](scenario-validation.md) を参照。以下の関連文書の適用範囲も更新する。
