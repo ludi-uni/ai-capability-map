@@ -13,7 +13,7 @@ A capability-first catalog of tools, knowledge, procedures and execution environ
 
 ## Status
 
-Phase 0: capability taxonomy v0.5 (draft), 23 capability areas in 6 groups and 166 general capabilities. Domain Taxonomy v0.1 (15 areas, 60 subdomains) and Capability Assessment v0.1 are also adopted as drafts. Completeness and evaluation validity are not established. Seven initial JSON Schema drafts (v0.1.0) have been added; 264 draft machine-readable taxonomy records have been prepared; the validator and initial conformance tests passed CI Run #5; five reference-only pilot enablers are included as drafts.
+Phase 0: capability taxonomy v0.5 (draft), 23 capability areas in 6 groups and 166 general capabilities. Domain Taxonomy v0.1 (15 areas, 60 subdomains) and Capability Assessment v0.1 are also adopted as drafts. Completeness and evaluation validity are not established. Seven initial JSON Schema drafts (v0.1.0) have been added; 264 draft machine-readable taxonomy records have been prepared; the validator and initial conformance tests passed CI Run #6; five reference-only pilot enablers are included as drafts.
 
 - [Capability taxonomy](docs/capability-taxonomy.md)
 - [General capabilities](docs/general-capabilities.md)
@@ -51,3 +51,7 @@ Capability-first, model-agnostic, evidence-aware, human-governed.
 ## Local validation
 
 Run `python -m pip install -r requirements-dev.txt`, then `python -m unittest discover -s tests -v` and `python scripts/validate.py`. The validator checks structure and selected cross-record constraints, not factual correctness, safety or rights. No tools from the catalog are installed or executed.
+
+## Releases
+
+[Release process](docs/release-process.md) · [Releases](https://github.com/ludi-uni/ai-capability-map/releases). Initial prerelease publication is pending workflow confirmation.
