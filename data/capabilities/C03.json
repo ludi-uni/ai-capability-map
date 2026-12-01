@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C03",
+  "name": {
+    "ja": "課題・要求分析"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "思考・判断"
+}

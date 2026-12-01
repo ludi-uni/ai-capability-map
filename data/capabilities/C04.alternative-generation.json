@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C04.alternative-generation",
+  "name": {
+    "ja": "代替案生成"
+  },
+  "level": 2,
+  "parent_id": "C04"
+}

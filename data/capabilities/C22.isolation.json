@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C22.isolation",
+  "name": {
+    "ja": "隔離実行"
+  },
+  "level": 2,
+  "parent_id": "C22"
+}

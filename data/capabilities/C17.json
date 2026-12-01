@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C17",
+  "name": {
+    "ja": "ガバナンス・統制"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "計画・管理"
+}

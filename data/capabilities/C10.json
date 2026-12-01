@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C10",
+  "name": {
+    "ja": "操作・実行"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "設計・実現"
+}

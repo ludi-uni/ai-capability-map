@@ -13,7 +13,7 @@ A capability-first catalog of tools, knowledge, procedures and execution environ
 
 ## Status
 
-Phase 0: capability taxonomy v0.5 (draft), 23 capability areas in 6 groups and 166 general capabilities. Domain Taxonomy v0.1 (15 areas, 60 subdomains) and Capability Assessment v0.1 are also adopted as drafts. Completeness and evaluation validity are not established. Seven initial JSON Schema drafts (v0.1.0) have been added; conformance tests, machine-readable catalog data and CI are pending.
+Phase 0: capability taxonomy v0.5 (draft), 23 capability areas in 6 groups and 166 general capabilities. Domain Taxonomy v0.1 (15 areas, 60 subdomains) and Capability Assessment v0.1 are also adopted as drafts. Completeness and evaluation validity are not established. Seven initial JSON Schema drafts (v0.1.0) have been added; 264 draft machine-readable taxonomy records have been prepared; conformance tests and CI are pending.
 
 - [Capability taxonomy](docs/capability-taxonomy.md)
 - [General capabilities](docs/general-capabilities.md)
@@ -22,6 +22,8 @@ Phase 0: capability taxonomy v0.5 (draft), 23 capability areas in 6 groups and 1
 - [Scenario validation](docs/scenario-validation.md)
 - [Data model v0.1](docs/data-model.md)
 - [JSON Schema drafts](schemas/)
+- [Capability data](data/capabilities/)
+- [Domain data](data/domains/)
 - [Methodology research](docs/methodology-research.md)
 - [Cross-framework research](docs/cross-framework-research.md)
 - [Research decisions and licensing proposal](docs/research-decisions.md)

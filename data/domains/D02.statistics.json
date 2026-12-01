@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D02.statistics",
+  "name": {
+    "ja": "統計学"
+  },
+  "parent_id": "D02"
+}

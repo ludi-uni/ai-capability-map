@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C14",
+  "name": {
+    "ja": "提供・配布・移行"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "品質・ライフサイクル"
+}

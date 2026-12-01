@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D10.games-interactive",
+  "name": {
+    "ja": "ゲーム・インタラクティブ表現"
+  },
+  "parent_id": "D10"
+}

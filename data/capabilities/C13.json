@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C13",
+  "name": {
+    "ja": "検証・品質保証"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "品質・ライフサイクル"
+}

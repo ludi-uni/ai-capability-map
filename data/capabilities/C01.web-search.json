@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C01.web-search",
+  "name": {
+    "ja": "外部情報検索"
+  },
+  "level": 2,
+  "parent_id": "C01"
+}

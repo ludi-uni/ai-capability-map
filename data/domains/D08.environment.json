@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D08.environment",
+  "name": {
+    "ja": "環境科学"
+  },
+  "parent_id": "D08"
+}

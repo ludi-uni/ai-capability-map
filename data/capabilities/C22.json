@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C22",
+  "name": {
+    "ja": "安全・セキュリティ"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "品質・ライフサイクル"
+}

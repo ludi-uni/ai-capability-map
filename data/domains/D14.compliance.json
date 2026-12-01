@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D14.compliance",
+  "name": {
+    "ja": "規制・コンプライアンス"
+  },
+  "parent_id": "D14"
+}

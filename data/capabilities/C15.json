@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C15",
+  "name": {
+    "ja": "運用・保守・廃止"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "品質・ライフサイクル"
+}

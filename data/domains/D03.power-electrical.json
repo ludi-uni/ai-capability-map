@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D03.power-electrical",
+  "name": {
+    "ja": "電力・電気設備"
+  },
+  "parent_id": "D03"
+}

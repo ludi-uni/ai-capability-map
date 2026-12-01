@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C17.legal-contract-ip",
+  "name": {
+    "ja": "法令・契約・知財管理"
+  },
+  "level": 2,
+  "parent_id": "C17"
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C23",
+  "name": {
+    "ja": "市場・顧客・価値提供"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "協調・適応"
+}

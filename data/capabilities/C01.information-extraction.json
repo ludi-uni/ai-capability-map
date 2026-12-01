@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C01.information-extraction",
+  "name": {
+    "ja": "情報抽出"
+  },
+  "level": 2,
+  "parent_id": "C01"
+}

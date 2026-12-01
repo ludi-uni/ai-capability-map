@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D06.chemistry",
+  "name": {
+    "ja": "化学"
+  },
+  "parent_id": "D06"
+}

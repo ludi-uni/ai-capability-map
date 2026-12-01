@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C03.requirements-extraction",
+  "name": {
+    "ja": "要求抽出"
+  },
+  "level": 2,
+  "parent_id": "C03"
+}

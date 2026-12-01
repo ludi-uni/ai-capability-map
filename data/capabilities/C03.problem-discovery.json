@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C03.problem-discovery",
+  "name": {
+    "ja": "課題発見"
+  },
+  "level": 2,
+  "parent_id": "C03"
+}

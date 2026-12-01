@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D12.public-policy",
+  "name": {
+    "ja": "政治・公共政策"
+  },
+  "parent_id": "D12"
+}

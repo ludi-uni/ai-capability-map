@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D02.mathematics",
+  "name": {
+    "ja": "純粋・応用数学"
+  },
+  "parent_id": "D02"
+}

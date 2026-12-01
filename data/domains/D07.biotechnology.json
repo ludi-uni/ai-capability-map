@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D07.biotechnology",
+  "name": {
+    "ja": "生命工学"
+  },
+  "parent_id": "D07"
+}

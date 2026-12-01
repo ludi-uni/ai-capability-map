@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C13.test-design",
+  "name": {
+    "ja": "試験設計"
+  },
+  "level": 2,
+  "parent_id": "C13",
+  "description": "試験設計および実験計画を行う能力。"
+}

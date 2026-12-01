@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D01.web-mobile",
+  "name": {
+    "ja": "Web・モバイル開発"
+  },
+  "parent_id": "D01"
+}

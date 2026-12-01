@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C12.visualization",
+  "name": {
+    "ja": "データ可視化"
+  },
+  "level": 2,
+  "parent_id": "C12"
+}

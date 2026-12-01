@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C21",
+  "name": {
+    "ja": "作業状態・実行継続管理"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "協調・適応"
+}

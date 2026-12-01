@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D05.civil-engineering",
+  "name": {
+    "ja": "土木工学"
+  },
+  "parent_id": "D05"
+}

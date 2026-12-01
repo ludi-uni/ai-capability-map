@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C16.reporting",
+  "name": {
+    "ja": "報告・説明"
+  },
+  "level": 2,
+  "parent_id": "C16"
+}

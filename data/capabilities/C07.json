@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C07",
+  "name": {
+    "ja": "資源・財務管理"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "計画・管理"
+}

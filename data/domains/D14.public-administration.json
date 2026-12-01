@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D14.public-administration",
+  "name": {
+    "ja": "行政・公共制度"
+  },
+  "parent_id": "D14"
+}

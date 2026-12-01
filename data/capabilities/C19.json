@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C19",
+  "name": {
+    "ja": "構成・変更管理"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "計画・管理"
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D02",
+  "name": {
+    "ja": "数学・データ科学"
+  },
+  "parent_id": null
+}

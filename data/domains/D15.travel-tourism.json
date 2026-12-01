@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D15.travel-tourism",
+  "name": {
+    "ja": "旅行・観光"
+  },
+  "parent_id": "D15"
+}

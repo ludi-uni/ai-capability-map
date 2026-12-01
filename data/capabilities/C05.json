@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C05",
+  "name": {
+    "ja": "意思決定支援"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "思考・判断"
+}

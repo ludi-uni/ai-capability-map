@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D01.infrastructure-networking",
+  "name": {
+    "ja": "情報基盤・ネットワーク"
+  },
+  "parent_id": "D01"
+}

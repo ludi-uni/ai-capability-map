@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D05.urban-transport",
+  "name": {
+    "ja": "都市・交通計画"
+  },
+  "parent_id": "D05"
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C09.physical-manufacturing",
+  "name": {
+    "ja": "物理的製造"
+  },
+  "level": 2,
+  "parent_id": "C09"
+}

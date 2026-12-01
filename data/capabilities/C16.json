@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C16",
+  "name": {
+    "ja": "協働・伝達"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "協調・適応"
+}

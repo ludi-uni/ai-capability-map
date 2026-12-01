@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C03.success-criteria",
+  "name": {
+    "ja": "成功条件定義"
+  },
+  "level": 2,
+  "parent_id": "C03"
+}

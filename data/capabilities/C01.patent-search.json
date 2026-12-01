@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C01.patent-search",
+  "name": {
+    "ja": "特許探索"
+  },
+  "level": 2,
+  "parent_id": "C01"
+}

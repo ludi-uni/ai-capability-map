@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C13.static-inspection",
+  "name": {
+    "ja": "静的検査"
+  },
+  "level": 2,
+  "parent_id": "C13"
+}

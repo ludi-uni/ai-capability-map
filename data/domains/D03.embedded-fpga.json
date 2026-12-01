@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D03.embedded-fpga",
+  "name": {
+    "ja": "組み込み・FPGA"
+  },
+  "parent_id": "D03"
+}

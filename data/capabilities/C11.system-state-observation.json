@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C11.system-state-observation",
+  "name": {
+    "ja": "システム状態観測"
+  },
+  "level": 2,
+  "parent_id": "C11"
+}

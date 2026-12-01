@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D01.ai-ml",
+  "name": {
+    "ja": "AI・機械学習"
+  },
+  "parent_id": "D01"
+}

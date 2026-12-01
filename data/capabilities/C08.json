@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C08",
+  "name": {
+    "ja": "設計・モデリング"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "設計・実現"
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D04.robotics-control",
+  "name": {
+    "ja": "ロボティクス・制御"
+  },
+  "parent_id": "D04"
+}

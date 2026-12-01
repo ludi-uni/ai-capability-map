@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D11.literature",
+  "name": {
+    "ja": "文学・創作"
+  },
+  "parent_id": "D11"
+}

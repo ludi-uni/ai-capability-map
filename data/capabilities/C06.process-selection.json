@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C06.process-selection",
+  "name": {
+    "ja": "プロセス選択"
+  },
+  "level": 2,
+  "parent_id": "C06"
+}

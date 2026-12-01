@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D05.architecture",
+  "name": {
+    "ja": "建築設計"
+  },
+  "parent_id": "D05"
+}

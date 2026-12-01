@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D13.hr-organization",
+  "name": {
+    "ja": "人事・組織"
+  },
+  "parent_id": "D13"
+}

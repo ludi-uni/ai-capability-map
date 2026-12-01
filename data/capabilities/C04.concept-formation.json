@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C04.concept-formation",
+  "name": {
+    "ja": "概念形成"
+  },
+  "level": 2,
+  "parent_id": "C04"
+}

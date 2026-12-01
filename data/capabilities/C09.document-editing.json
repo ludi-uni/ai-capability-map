@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C09.document-editing",
+  "name": {
+    "ja": "文書生成・編集"
+  },
+  "level": 2,
+  "parent_id": "C09"
+}

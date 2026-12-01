@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C15.maintenance",
+  "name": {
+    "ja": "更新・保守"
+  },
+  "level": 2,
+  "parent_id": "C15"
+}

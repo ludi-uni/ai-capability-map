@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D10.video",
+  "name": {
+    "ja": "映像制作"
+  },
+  "parent_id": "D10"
+}

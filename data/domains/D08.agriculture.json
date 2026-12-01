@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D08.agriculture",
+  "name": {
+    "ja": "農林水産"
+  },
+  "parent_id": "D08"
+}

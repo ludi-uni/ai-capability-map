@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C01",
+  "name": {
+    "ja": "情報探索・調査"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "認識・知識"
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C13.independent-review",
+  "name": {
+    "ja": "独立レビュー"
+  },
+  "level": 2,
+  "parent_id": "C13"
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D07.public-health-welfare",
+  "name": {
+    "ja": "公衆衛生・福祉"
+  },
+  "parent_id": "D07"
+}

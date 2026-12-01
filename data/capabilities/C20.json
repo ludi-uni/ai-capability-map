@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C20",
+  "name": {
+    "ja": "統合・相互運用"
+  },
+  "level": 1,
+  "parent_id": null,
+  "group": "設計・実現"
+}

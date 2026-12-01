@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D11.philosophy-ethics",
+  "name": {
+    "ja": "哲学・倫理"
+  },
+  "parent_id": "D11"
+}

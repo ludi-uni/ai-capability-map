@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C21.result-collection",
+  "name": {
+    "ja": "実行結果回収"
+  },
+  "level": 2,
+  "parent_id": "C21"
+}

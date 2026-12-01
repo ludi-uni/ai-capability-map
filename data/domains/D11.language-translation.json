@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D11.language-translation",
+  "name": {
+    "ja": "言語・翻訳"
+  },
+  "parent_id": "D11"
+}

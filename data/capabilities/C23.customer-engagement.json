@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "C23.customer-engagement",
+  "name": {
+    "ja": "顧客関係・利用促進"
+  },
+  "level": 2,
+  "parent_id": "C23"
+}

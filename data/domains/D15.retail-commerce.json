@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "D15.retail-commerce",
+  "name": {
+    "ja": "小売・商取引"
+  },
+  "parent_id": "D15"
+}
