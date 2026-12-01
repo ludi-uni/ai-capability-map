@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ludi-uni/ai-capability-map/schemas/enabler.schema.json",
+  "title": "enabler",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "deprecated"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^enabler\\.[a-z0-9-]+(\\.[a-z0-9-]+)*$"
+    },
+    "name": {
+      "type": "object",
+      "properties": {
+        "ja": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "ja"
+      ],
+      "additionalProperties": false
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "executor",
+          "connector",
+          "knowledge",
+          "procedure",
+          "observer",
+          "verifier",
+          "runtime",
+          "controller"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "homepage": {
+      "type": "string",
+      "format": "uri"
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^source\\.[a-z0-9-]+(\\.[a-z0-9-]+)*$"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "id",
+    "name",
+    "types",
+    "source_ids"
+  ],
+  "additionalProperties": false
+}
