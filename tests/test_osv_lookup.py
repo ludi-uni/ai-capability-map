@@ -19,7 +19,7 @@ class OSVTests(unittest.TestCase):
     def test_empty(self):
         r, _ = self.lookup({})
         self.assertTrue(r["complete"])
-        self.assertEqual(r["status"], "no_matches_reported")
+        self.assertEqual(r["status"], "no_matches_reported_unverified_target")
     def test_match_and_range(self):
         r, _ = self.lookup({"vulns": [vuln()]})
         self.assertEqual(r["status"], "matches_found")
@@ -69,3 +69,45 @@ class OSVTests(unittest.TestCase):
         self.assertEqual(req.full_url, "https://api.osv.dev/v1/query")
         self.assertEqual(req.get_method(), "POST")
         self.assertEqual(json.loads(req.data)["version"], "1.0")
+
+    def test_duplicate_keys(self):
+        o = Mock()
+        o.open.return_value = io.BytesIO(b'{"vulns":[{}],"vulns":[]}')
+        self.assertFalse(query("PyPI", "example", "1.0", o)["complete"])
+
+    def test_wrong_package(self):
+        v = vuln()
+        v["affected"][0]["package"]["name"] = "other"
+        r, _ = self.lookup({"vulns": [v]})
+        self.assertFalse(r["complete"])
+
+    def test_pypi_normalization(self):
+        v = vuln()
+        v["affected"][0]["package"]["name"] = "Example"
+        r, _ = self.lookup({"vulns": [v]})
+        self.assertEqual(r["status"], "matches_found")
+
+    def test_invalid_withdrawn(self):
+        for value in (True, "", "not-a-date", "2026-02-30T00:00:00Z"):
+            r, _ = self.lookup({"vulns": [vuln(withdrawn=value)]})
+            self.assertFalse(r["complete"])
+
+    def test_incomplete_http(self):
+        import http.client
+        o = Mock()
+        o.open.side_effect = http.client.IncompleteRead(b"partial")
+        self.assertEqual(query("PyPI", "example", "1.0", o)["status"], "unknown")
+
+    def test_record_limit(self):
+        with patch("scripts.osv_lookup.MAX_RECORDS", 1):
+            r, _ = self.lookup({"vulns": [vuln("A"), vuln("B")]})
+        self.assertFalse(r["complete"])
+
+    def test_alias_limit(self):
+        with patch("scripts.osv_lookup.MAX_ALIASES", 1):
+            r, _ = self.lookup({"vulns": [vuln("A", ["X", "Y"])]})
+        self.assertFalse(r["complete"])
+
+    def test_unverified_identity(self):
+        r, _ = self.lookup({})
+        self.assertFalse(r["artifact_identity_verified"])

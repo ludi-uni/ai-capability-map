@@ -2,11 +2,14 @@
 import argparse
 import json
 import re
+import http.client
 from datetime import datetime, timezone
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 URL = "https://api.osv.dev/v1/query"
 MAX_PAGES = 10
+MAX_RECORDS = 3000
+MAX_ALIASES = 128
 MAX_BYTES = 8 * 1024 * 1024
 ECOSYSTEMS = {"PyPI", "npm", "Go", "crates.io", "Maven", "NuGet", "RubyGems", "Packagist"}
 
@@ -26,28 +29,61 @@ def target(ecosystem, name, version):
         raise ValueError("explicit package version required")
     return {"package": {"ecosystem": ecosystem, "name": name}, "version": version}
 
-def parse_page(data):
+def strict_json(raw):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("duplicate JSON key")
+            result[key] = value
+        return result
+    def reject_constant(value):
+        raise ValueError("invalid JSON constant")
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=reject_constant)
+
+def package_key(package):
+    ecosystem, name = package.get("ecosystem"), package.get("name")
+    if not isinstance(ecosystem, str) or not isinstance(name, str) or not name:
+        raise ValueError("invalid package identity")
+    if ecosystem == "PyPI":
+        name = re.sub(r"[-_.]+", "-", name).lower()
+    return ecosystem, name
+
+def parse_page(data, expected_package):
     if not isinstance(data, dict) or set(data) - {"vulns", "next_page_token"}:
         raise ValueError("unexpected OSV response")
     records = data.get("vulns", [])
     token = data.get("next_page_token")
     if not isinstance(records, list) or (token is not None and (not isinstance(token, str) or not token or len(token) > 8192)):
         raise ValueError("invalid OSV page")
+    if len(records) > MAX_RECORDS:
+        raise ValueError("record limit reached")
     for v in records:
         if not isinstance(v, dict) or not isinstance(v.get("id"), str) or not v["id"]:
             raise ValueError("invalid vulnerability record")
         if not isinstance(v.get("aliases", []), list) or any(not isinstance(a, str) or not a for a in v.get("aliases", [])):
             raise ValueError("invalid aliases")
+        if len(v.get("aliases", [])) > MAX_ALIASES:
+            raise ValueError("alias limit reached")
+        if "withdrawn" in v:
+            stamp = v["withdrawn"]
+            if not isinstance(stamp, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z", stamp):
+                raise ValueError("invalid withdrawn timestamp")
+            datetime.fromisoformat(stamp.replace("Z", "+00:00"))
         if not isinstance(v.get("affected"), list) or not v["affected"]:
             raise ValueError("missing affected package information")
+        matched = False
         for affected in v["affected"]:
             if not isinstance(affected, dict) or not isinstance(affected.get("package"), dict):
                 raise ValueError("invalid affected package")
+            matched |= package_key(affected["package"]) == package_key(expected_package)
             if not isinstance(affected.get("ranges", []), list):
                 raise ValueError("invalid affected ranges")
             for item in affected.get("ranges", []):
                 if not isinstance(item, dict) or not isinstance(item.get("events"), list) or any(not isinstance(e, dict) for e in item["events"]):
                     raise ValueError("invalid range events")
+        if not matched:
+            raise ValueError("response package identity mismatch")
     return records, token
 
 def alias_groups(records):
@@ -68,7 +104,7 @@ def query(ecosystem, name, version, opener=None):
     payload = target(ecosystem, name, version)
     opener = opener or build_opener(NoRedirect())
     result = {"source": URL, "target": payload, "checked_at": datetime.now(timezone.utc).isoformat(),
-              "status": "unknown", "complete": False, "records": [], "pages": 0,
+              "status": "unknown", "complete": False, "artifact_identity_verified": False, "records": [], "pages": 0,
               "limitations": "OSV-reported matches only; no dependency, malware or runtime audit. A zero result is not proof of safety."}
     seen = set()
     records = []
@@ -83,7 +119,9 @@ def query(ecosystem, name, version, opener=None):
                 raw = response.read(MAX_BYTES + 1)
             if len(raw) > MAX_BYTES:
                 raise ValueError("response too large")
-            page, token = parse_page(json.loads(raw))
+            page, token = parse_page(strict_json(raw), payload["package"])
+            if len(records) + len(page) > MAX_RECORDS:
+                raise ValueError("total record limit reached")
             records.extend(page)
             result["pages"] += 1
             if token is None:
@@ -94,13 +132,13 @@ def query(ecosystem, name, version, opener=None):
             seen.add(token)
         if not result["complete"]:
             raise ValueError("page limit reached")
-    except (OSError, ValueError, TypeError, KeyError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, http.client.HTTPException, RecursionError) as exc:
         result["error"] = type(exc).__name__ + ": " + str(exc)[:200]
     # Keep withdrawn records and raw affected ranges, without inferring a universal fixed version.
     result["records"] = alias_groups(records)
     active = any(not v.get("withdrawn") for v in records)
     if result["complete"]:
-        result["status"] = "matches_found" if active else ("withdrawn_only" if records else "no_matches_reported")
+        result["status"] = "matches_found" if active else ("withdrawn_only" if records else "no_matches_reported_unverified_target")
     elif records:
         result["status"] = "partial"
     return result
