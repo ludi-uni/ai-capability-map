@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.ngspice.ngspice.pilot",
+  "enabler_id": "enabler.ngspice.ngspice",
+  "capability_id": "C08.simulation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D03.circuit-pcb"
+    ]
+  },
+  "ratings": {
+    "A01": {
+      "value": 3,
+      "evidence_ids": [
+        "evidence.ngspice.ngspice.a01"
+      ]
+    },
+    "A02": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A03": {
+      "value": 3,
+      "evidence_ids": [
+        "evidence.ngspice.ngspice.a03"
+      ]
+    },
+    "A04": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A05": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A06": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A07": {
+      "value": "unknown",
+      "evidence_ids": []
+    }
+  },
+  "operational": {
+    "O01": {
+      "value": "CLI",
+      "evidence_ids": [
+        "evidence.ngspice.ngspice.o01"
+      ]
+    }
+  },
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開ドキュメントによる評価。実行・版固定なし。"
+  ]
+}

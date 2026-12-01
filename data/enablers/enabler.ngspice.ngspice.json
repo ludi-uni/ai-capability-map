@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.ngspice.ngspice",
+  "name": {
+    "ja": "ngspice"
+  },
+  "types": [
+    "executor"
+  ],
+  "homepage": "https://ngspice.sourceforge.io/",
+  "source_ids": [
+    "source.ngspice.ngspice.manual"
+  ]
+}

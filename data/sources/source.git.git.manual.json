@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.git.git.manual",
+  "name": {
+    "ja": "Git 公式マニュアル"
+  },
+  "url": "https://git-scm.com/docs/git-diff.html",
+  "checked_at": "2026-12-02",
+  "version": null,
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

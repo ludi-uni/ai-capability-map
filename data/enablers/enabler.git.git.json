@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.git.git",
+  "name": {
+    "ja": "Git"
+  },
+  "types": [
+    "executor"
+  ],
+  "homepage": "https://git-scm.com/",
+  "source_ids": [
+    "source.git.git.manual"
+  ]
+}

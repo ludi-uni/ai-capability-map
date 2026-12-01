@@ -1,0 +1,60 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.microsoft.playwright.pilot",
+  "enabler_id": "enabler.microsoft.playwright",
+  "capability_id": "C10.browser-operation",
+  "domain_scope": {
+    "type": "unknown",
+    "domain_ids": []
+  },
+  "ratings": {
+    "A01": {
+      "value": 3,
+      "evidence_ids": [
+        "evidence.microsoft.playwright.a01"
+      ]
+    },
+    "A02": {
+      "value": 3,
+      "evidence_ids": [
+        "evidence.microsoft.playwright.a02"
+      ]
+    },
+    "A03": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A04": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A05": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A06": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A07": {
+      "value": "unknown",
+      "evidence_ids": []
+    }
+  },
+  "operational": {
+    "O01": {
+      "value": "SDK",
+      "evidence_ids": [
+        "evidence.microsoft.playwright.o01"
+      ]
+    }
+  },
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開ドキュメントによる評価。実行・版固定なし。"
+  ]
+}

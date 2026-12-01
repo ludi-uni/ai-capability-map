@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.microsoft.playwright.o01",
+  "enabler_id": "enabler.microsoft.playwright",
+  "capability_id": "C10.browser-operation",
+  "subject": "O01",
+  "claim": "SDKによる利用方法が文書化されている。",
+  "level": "E1",
+  "source_ids": [
+    "source.microsoft.playwright.manual"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開ドキュメントによる評価。実行・版固定なし。"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.ngspice.ngspice.o01",
+  "enabler_id": "enabler.ngspice.ngspice",
+  "capability_id": "C08.simulation",
+  "subject": "O01",
+  "claim": "CLIによる利用方法が文書化されている。",
+  "level": "E1",
+  "source_ids": [
+    "source.ngspice.ngspice.manual"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開ドキュメントによる評価。実行・版固定なし。"
+  ]
+}

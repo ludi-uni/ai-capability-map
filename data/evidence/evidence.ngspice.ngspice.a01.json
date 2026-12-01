@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.ngspice.ngspice.a01",
+  "enabler_id": "enabler.ngspice.ngspice",
+  "capability_id": "C08.simulation",
+  "subject": "A01",
+  "claim": "バッチモードで回路解析を起動できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.ngspice.ngspice.manual"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開ドキュメントによる評価。実行・版固定なし。"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.ngspice.ngspice.a03",
+  "enabler_id": "enabler.ngspice.ngspice",
+  "capability_id": "C08.simulation",
+  "subject": "A03",
+  "claim": "解析結果をrawファイル、診断情報をログファイルとして出力できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.ngspice.ngspice.manual"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開ドキュメントによる評価。実行・版固定なし。"
+  ]
+}
