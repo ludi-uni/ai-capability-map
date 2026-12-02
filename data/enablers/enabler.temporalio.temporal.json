@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.temporalio.temporal",
+  "name": {
+    "ja": "Temporal"
+  },
+  "types": [
+    "runtime"
+  ],
+  "homepage": "https://docs.temporal.io/durable-execution",
+  "source_ids": [
+    "source.temporalio.temporal.docs",
+    "source.temporalio.temporal.license"
+  ]
+}

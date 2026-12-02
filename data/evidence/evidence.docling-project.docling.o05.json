@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.docling-project.docling.o05",
+  "enabler_id": "enabler.docling-project.docling",
+  "capability_id": "C02.document-ingestion",
+  "subject": "O05",
+  "claim": "MIT（コード本体。モデル別条件あり）",
+  "level": "E1",
+  "source_ids": [
+    "source.docling-project.docling.license"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。対象版固定・実行試験なし。"
+  ]
+}

@@ -1,0 +1,43 @@
+name: OSV integration smoke
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/osv_lookup.py'
+      - 'scripts/osv_smoke.py'
+      - '.github/workflows/osv-smoke.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: osv-smoke-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    # Run PR code only from this repository, never from external forks.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record tested revision
+        run: git rev-parse HEAD
+      - name: Run external API controls
+        run: python scripts/osv_smoke.py
+      - name: Upload control evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: osv-smoke-results
+          path: osv-smoke-results.json
+          if-no-files-found: warn
+          retention-days: 14

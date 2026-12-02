@@ -1,0 +1,58 @@
+[
+  {
+    "enabler_id": "enabler.searxng.searxng",
+    "repository": "searxng/searxng",
+    "repository_id": 357241735,
+    "source_url": "https://api.github.com/repos/searxng/searxng",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "enabler_id": "enabler.docling-project.docling",
+    "repository": "docling-project/docling",
+    "repository_id": 826168160,
+    "source_url": "https://api.github.com/repos/docling-project/docling",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "enabler_id": "enabler.qdrant.qdrant",
+    "repository": "qdrant/qdrant",
+    "repository_id": 268163609,
+    "source_url": "https://api.github.com/repos/qdrant/qdrant",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "enabler_id": "enabler.burntsushi.ripgrep",
+    "repository": "BurntSushi/ripgrep",
+    "repository_id": 53631945,
+    "source_url": "https://api.github.com/repos/BurntSushi/ripgrep",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "enabler_id": "enabler.jgm.pandoc",
+    "repository": "jgm/pandoc",
+    "repository_id": 571770,
+    "source_url": "https://api.github.com/repos/jgm/pandoc",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "enabler_id": "enabler.temporalio.temporal",
+    "repository": "temporalio/temporal",
+    "repository_id": 215654064,
+    "source_url": "https://api.github.com/repos/temporalio/temporal",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "enabler_id": "enabler.microsoft.playwright",
+    "repository": "microsoft/playwright",
+    "repository_id": 221981891,
+    "source_url": "https://api.github.com/repos/microsoft/playwright",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "enabler_id": "enabler.git.git",
+    "repository": "git/git",
+    "repository_id": 36502,
+    "source_url": "https://api.github.com/repos/git/git",
+    "checked_at": "2026-12-02"
+  }
+]

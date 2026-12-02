@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.temporalio.temporal.o05",
+  "enabler_id": "enabler.temporalio.temporal",
+  "capability_id": "C21.pause-resume",
+  "subject": "O05",
+  "claim": "MIT（サーバー本体）",
+  "level": "E1",
+  "source_ids": [
+    "source.temporalio.temporal.license"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。対象版固定・実行試験なし。"
+  ]
+}

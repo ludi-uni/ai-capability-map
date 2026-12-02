@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.temporalio.temporal.capability-support",
+  "enabler_id": "enabler.temporalio.temporal",
+  "capability_id": "C21.pause-resume",
+  "subject": "capability-support",
+  "claim": "障害後にワークフローの進捗を復元し継続する。任意プロセスの停止再開とは異なる。",
+  "level": "E1",
+  "source_ids": [
+    "source.temporalio.temporal.docs"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。対象版固定・実行試験なし。"
+  ]
+}

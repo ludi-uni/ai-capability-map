@@ -27,7 +27,7 @@
 - [x] ライセンス正式決定（Apache-2.0、独自成果物のみ）
 - [x] 最終CI Run #6成功・PR #1マージ
 - [x] 自動リリースワークフロー設定
-- [ ] v0.1.0 prerelease の公開確認
+- [x] v0.1.0 prerelease の公開確認
 
 ## Subsequent phases
 
@@ -42,4 +42,37 @@
 
 GitHubを公開データの正本とし、OCIを調査・処理基盤の候補とする。初期段階では静的データを優先し、サービス運用を必須にしない。自動更新は未導入。候補は出典付きでPR化し、人間による承認を経て公開する。
 
-次の主軸は初回リリースの確認とPhase 1カタログ収集。Profile・総合ランキングは対象外とする。詳細は [Research decisions](docs/research-decisions.md)。
+次の主軸はPhase 1カタログ収集。Profile・総合ランキングは対象外とする。詳細は [Research decisions](docs/research-decisions.md)。
+
+## Phase 1.1
+
+- [x] Catalog Research Protocol v0.1 初期策定
+- [x] Batch 01: 6件の公開情報調査（Tier 1部分完了）
+- [x] 初回6件のGitHubメタデータ確認（保守状況の参考情報）
+- [ ] Tier 1公開リスク情報・正確なライセンス条件の確認
+- [x] カバレッジ集計・メタデータ収集スクリプト初期実装
+- [x] 追加テスト・CI成功確認（Run #14）
+- [x] リポジトリ識別・重複候補検出初期実装（8件のID確認）
+- [x] 識別機能のCI確認（Run #16）
+- [x] OSV照合クライアント初期実装・合成テスト追加
+- [x] OSV初回CI（Run #18）
+- [x] OSV自己レビュー・修正初期実装
+- [x] 修正後のオフラインCI（Run #20）
+- [x] OSV実通信スモーク試験・独立ワークフロー追加
+- [x] 実通信結果確認（OSV Run #1、4対照PASS）
+- [x] 独立レビュー手順・証拠の記録
+- [ ] 独立レビュー実施
+- [x] PyPI/npm配布メタデータ照合初期実装
+- [x] 通常CI Run #24のテスト用Mock不備を修正（Run #26で再検証）
+- [x] PyPI/npm実通信スモーク試験追加
+- [x] 修正後の通常CI #26・レジストリ実通信 #1・OSV #3 PASS
+- [x] 公式文書に基づく配布候補4件・連結照合初期実装
+- [x] 連結照合オフラインCI #28 PASS
+- [x] 連結照合実通信試験追加
+- [x] PyPIのレジストリ→OSV連結実通信確認（Joined advisory smoke #3）
+- [ ] 配布元の独立確認
+- [x] GitHub Advisory reviewed照合初期実装
+- [x] GitHub Advisory CI・単体実通信結果確認（Validate catalog #33、Joined advisory smoke #3）
+- [x] レジストリ確認済みバージョンに対するOSV・GitHub Advisoryの一括照会
+- [ ] CI・審査・マージ
+- [ ] 残り候補の調査

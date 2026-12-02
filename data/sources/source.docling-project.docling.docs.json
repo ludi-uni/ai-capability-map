@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.docling-project.docling.docs",
+  "name": {
+    "ja": "Docling 機能資料"
+  },
+  "url": "https://docling-project.github.io/docling/reference/cli/",
+  "checked_at": "2026-12-02",
+  "version": null,
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

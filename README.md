@@ -54,4 +54,8 @@ Run `python -m pip install -r requirements-dev.txt`, then `python -m unittest di
 
 ## Releases
 
-[Release process](docs/release-process.md) · [Releases](https://github.com/ludi-uni/ai-capability-map/releases). Initial prerelease publication is pending workflow confirmation.
+[Release process](docs/release-process.md) · [Releases](https://github.com/ludi-uni/ai-capability-map/releases). [v0.1.0 prerelease](https://github.com/ludi-uni/ai-capability-map/releases/tag/v0.1.0) published.
+
+## Phase 1
+
+[Catalog research protocol](docs/catalog-research-protocol.md) · [Batch 01](docs/phase1-batch-01.md). Six new documentation-based candidates; Tier 1 checks remain partial.

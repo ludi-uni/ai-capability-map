@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.qdrant.qdrant.capability-support",
+  "enabler_id": "enabler.qdrant.qdrant",
+  "capability_id": "C02.semantic-search",
+  "subject": "capability-support",
+  "claim": "ベクトル類似度検索をQuery APIで提供する。意味検索には適切な埋め込みが必要。",
+  "level": "E1",
+  "source_ids": [
+    "source.qdrant.qdrant.docs"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。対象版固定・実行試験なし。"
+  ]
+}

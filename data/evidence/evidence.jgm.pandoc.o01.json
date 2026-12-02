@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.jgm.pandoc.o01",
+  "enabler_id": "enabler.jgm.pandoc",
+  "capability_id": "C20.format-conversion",
+  "subject": "O01",
+  "claim": "CLIによる操作が資料に記載されている。",
+  "level": "E1",
+  "source_ids": [
+    "source.jgm.pandoc.docs"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。対象版固定・実行試験なし。"
+  ]
+}

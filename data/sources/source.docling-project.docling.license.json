@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.docling-project.docling.license",
+  "name": {
+    "ja": "Docling ライセンス情報"
+  },
+  "url": "https://github.com/docling-project/docling",
+  "checked_at": "2026-12-02",
+  "version": null,
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

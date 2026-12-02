@@ -1,0 +1,46 @@
+name: Joined advisory integration smoke
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/package_identity.py'
+      - 'scripts/package_audit.py'
+      - 'scripts/github_advisories.py'
+      - 'scripts/joined_advisory_smoke.py'
+      - 'research/package-candidates.json'
+      - 'scripts/osv_lookup.py'
+      - '.github/workflows/joined-advisory-smoke.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: joined-advisory-smoke-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record tested revision
+        run: git rev-parse HEAD
+      - name: Run joined and GitHub advisory controls
+        run: python scripts/joined_advisory_smoke.py
+      - name: Upload control evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: joined-advisory-smoke-results
+          path: joined-advisory-smoke-results.json
+          if-no-files-found: error
+          retention-days: 14

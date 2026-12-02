@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.qdrant.qdrant.o05",
+  "enabler_id": "enabler.qdrant.qdrant",
+  "capability_id": "C02.semantic-search",
+  "subject": "O05",
+  "claim": "Apache-2.0（サーバー本体）",
+  "level": "E1",
+  "source_ids": [
+    "source.qdrant.qdrant.license"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。対象版固定・実行試験なし。"
+  ]
+}
