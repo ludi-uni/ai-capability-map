@@ -10,10 +10,13 @@ rows = json.loads((root/"research/package-candidates.json").read_text())
 ids = {json.loads(f.read_text())["id"] for f in (root/"data/enablers").glob("*.json")}
 validate(rows,ids)
 results = {}
+# PyPI published 1.51.0, unlike npm 1.51.1.
+# https://pypi.org/project/playwright/1.51.0/
 for eco in ("PyPI",):
-    result = assess(rows,"enabler.microsoft.playwright",eco,"playwright","1.51.1")
+    result = assess(rows,"enabler.microsoft.playwright",eco,"playwright","1.51.0")
     results["joined_"+eco] = {"pass":result["status"]=="provider_lookup_complete" and result["artifact_identity_verified"] is False and result["enabler_identity_verified"] is False,"response":result}
-positive = query("PyPI","urllib3","1.26.17")
+# GHSA-v845-jxx5-vc9f is fixed in 1.26.17; test an affected release.
+positive = query("PyPI","urllib3","1.26.16")
 results["github_positive"] = {"pass":positive["complete"] and positive["status"]=="matches_found" and any(r["ghsa_id"]=="GHSA-v845-jxx5-vc9f" for r in positive["records"]),"response":positive}
 negative = query("npm","acm-synthetic-control-7d9b12d60c","0.0.0")
 results["github_empty"] = {"pass":negative["complete"] and negative["status"]=="no_matches_reported_unverified_target","response":negative}
