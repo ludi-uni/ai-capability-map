@@ -23,4 +23,6 @@ Previous head d24dd4102dd87a9a2383ab0fc4c0d78a1ef8630a: Validate catalog #26 65/
 
 Four documented mapping candidates across three Enablers, from official documentation (2026-12-02), not verified publisher provenance. Qdrant client results must never be attributed to its server. Offline registry validation is in CI. Opt-in joined lookup: `python scripts/package_audit.py --target enabler.microsoft.playwright PyPI playwright 1.51.0`. Explicit version required. If the registry fails or returns a mismatch, advisory lookup is skipped. Success confirms release metadata only. See [Advisory lookup](advisory-lookup.md#query-both-providers) for the optional GitHub reviewed scope.
 
-At PR #3 head `530258c`, [package identity smoke #5](https://github.com/ludi-uni/ai-capability-map/actions/runs/46789571687) passed all seven controls, and [joined advisory smoke #3](https://github.com/ludi-uni/ai-capability-map/actions/runs/46789571776) passed the PyPI registry-to-OSV control. Publisher linkage and an independent review remain pending.
+At PR #3 head `530258c`, [package identity smoke #5](https://github.com/ludi-uni/ai-capability-map/actions/runs/46789571687) passed all seven controls, and [joined advisory smoke #3](https://github.com/ludi-uni/ai-capability-map/actions/runs/46789571776) passed the PyPI registry-to-OSV control.
+
+See [publisher evidence](package-publisher-evidence.md) for the manual upstream and registry cross-check of all four candidates. The independent OSV implementation review remains pending.
