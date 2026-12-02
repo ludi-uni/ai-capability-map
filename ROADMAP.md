@@ -80,3 +80,9 @@ GitHubを公開データの正本とし、OCIを調査・処理基盤の候補�
 - [x] Batch 02 の6能力に対応する手段と出典を記録（[調査結果](docs/phase1-batch-02.md)）
 - [x] Docling・Pandoc・Qdrant の版を固定した Tier 1 調査と手動再照会（[調査結果](docs/phase1-tier1-audit.md)）
 - [ ] 残り候補の調査
+
+## Phase 2
+
+- [x] Tier 1 の再調査対象を固定した取得・差分 CLI（[実行方法](docs/weekly-research.md)）
+- [ ] 差分に基づく更新候補の生成
+- [ ] 週次実行とレビュー待ち PR の運用

@@ -1,0 +1,35 @@
+{
+  "repositories": [
+    "docling-project/docling",
+    "jgm/pandoc",
+    "qdrant/qdrant",
+    "qdrant/qdrant-client",
+    "qdrant/qdrant-js"
+  ],
+  "packages": [
+    {
+      "enabler_id": "enabler.docling-project.docling",
+      "ecosystem": "PyPI",
+      "name": "docling",
+      "version": "2.155.0"
+    },
+    {
+      "enabler_id": "enabler.docling-project.docling",
+      "ecosystem": "PyPI",
+      "name": "docling-slim",
+      "version": "2.155.0"
+    },
+    {
+      "enabler_id": "enabler.qdrant.qdrant",
+      "ecosystem": "PyPI",
+      "name": "qdrant-client",
+      "version": "1.20.0"
+    },
+    {
+      "enabler_id": "enabler.qdrant.qdrant",
+      "ecosystem": "npm",
+      "name": "@qdrant/js-client-rest",
+      "version": "1.20.0"
+    }
+  ]
+}
