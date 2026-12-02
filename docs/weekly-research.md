@@ -13,4 +13,12 @@ python scripts/weekly_research.py --baseline first.json > next.json
 
 リポジトリの出典は GitHub の [最新リリース API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) と [公開アドバイザリ API](https://docs.github.com/en/rest/security-advisories/repository-advisories#list-repository-security-advisories-for-a-repository)。新しいリリースを観測しても照会対象の配布版は固定したままなので、版の対応はレビュー時に確認する。コンテナの digest、ライセンス条件、上流と集約元の記載差は引き続き [Tier 1 の手動確認](phase1-tier1-audit.md#週次再調査の手順) の対象。
 
-この段階は手動実行。カタログ更新候補の生成と定期実行は次の段階で扱う。
+## 更新候補を生成する
+
+```sh
+python scripts/weekly_update_candidates.py first.json next.json > review.md
+```
+
+2つのスナップショットから差分を再計算し、確認先と変更された値を Markdown で出力する。アドバイザリは変化した ID のみ表示する。公開一覧から消えた項目は観測差として扱い、撤回や修正の判断は出典で行う。
+
+今回の取得に未確認項目がある場合は、確認できた更新候補と未確認項目をそれぞれ出力して終了コード 1 を返す。基準側には完全なスナップショットを使う。生成はローカルで完結する。定期実行と PR 作成は次の段階で扱う。
