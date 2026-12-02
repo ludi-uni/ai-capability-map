@@ -11,3 +11,7 @@ Twelve synthetic unit tests; live API test and independent review remain pending
 See [self-review](osv-review.md) for stricter parsing and resource limits. Empty results explicitly retain unverified target identity. No live test yet.
 
 Separate opt-in/targeted PR network smoke: [controls and limitations](osv-smoke.md). Ordinary validation remains offline. Execution results pending.
+
+## GitHub provider increment
+
+Public GET /advisories with explicit reviewed scope, ecosystem pip/npm and affects=package@version. See https://docs.github.com/en/rest/security-advisories/global-advisories. No token, fixed HTTPS endpoint, no redirects, 10 pages maximum, 100 records per page, 8 MiB/page, 20s timeout. Reconstruct cursor URLs only after checking endpoint and query; strict pagination may reject legitimate provider link variations (unknown/partial). Preserve source records, ranges and withdrawal information; no independent version evaluator. Excludes malware/unreviewed. Separate provider results, no cross-provider consolidation yet. Seven synthetic tests and a separate smoke workflow for joined Playwright PyPI lookup, urllib3 historical GitHub positive and synthetic npm empty control. Smoke does not prove npm joined lookup or verified artifact identity. All new CI results pending. Previous head 175333f5: normal #28, OSV #4, registry #2 success.
