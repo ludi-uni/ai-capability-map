@@ -41,12 +41,32 @@ def strict_json(raw):
         raise ValueError("invalid JSON constant")
     return json.loads(raw, object_pairs_hook=pairs, parse_constant=reject_constant)
 
+def read_complete_response(response, max_bytes):
+    if response.getcode() != 200:
+        raise ValueError("unexpected HTTP status")
+    lengths = response.headers.get_all("Content-Length", [])
+    if lengths and (len(lengths) != 1 or not re.fullmatch(r"[0-9]+", lengths[0])):
+        raise ValueError("invalid response length")
+    declared_length = int(lengths[0]) if lengths else None
+    if declared_length is not None and declared_length > max_bytes:
+        raise ValueError("response too large")
+    raw = response.read(max_bytes + 1)
+    if len(raw) > max_bytes:
+        raise ValueError("response too large")
+    if declared_length is not None and len(raw) != declared_length:
+        raise ValueError("incomplete response body")
+    return raw
+
 def package_key(package):
     ecosystem, name = package.get("ecosystem"), package.get("name")
     if not isinstance(ecosystem, str) or not isinstance(name, str) or not name:
         raise ValueError("invalid package identity")
     if ecosystem == "PyPI":
         name = re.sub(r"[-_.]+", "-", name).lower()
+    elif ecosystem == "NuGet":
+        name = name.lower()
+    elif ecosystem == "crates.io":
+        name = name.lower().replace("_", "-")
     return ecosystem, name
 
 def parse_page(data, expected_package):
@@ -54,10 +74,13 @@ def parse_page(data, expected_package):
         raise ValueError("unexpected OSV response")
     records = data.get("vulns", [])
     token = data.get("next_page_token")
-    if not isinstance(records, list) or (token is not None and (not isinstance(token, str) or not token or len(token) > 8192)):
+    if not isinstance(records, list) or (
+        "next_page_token" in data and (not isinstance(token, str) or not token or len(token) > 8192)
+    ):
         raise ValueError("invalid OSV page")
     if len(records) > MAX_RECORDS:
         raise ValueError("record limit reached")
+    expected_key = package_key(expected_package)
     for v in records:
         if not isinstance(v, dict) or not isinstance(v.get("id"), str) or not v["id"]:
             raise ValueError("invalid vulnerability record")
@@ -74,36 +97,61 @@ def parse_page(data, expected_package):
             raise ValueError("missing affected package information")
         matched = False
         for affected in v["affected"]:
-            if not isinstance(affected, dict) or not isinstance(affected.get("package"), dict):
+            if not isinstance(affected, dict):
                 raise ValueError("invalid affected package")
-            matched |= package_key(affected["package"]) == package_key(expected_package)
-            if not isinstance(affected.get("ranges", []), list):
+            ranges = affected.get("ranges", [])
+            if not isinstance(ranges, list):
                 raise ValueError("invalid affected ranges")
-            for item in affected.get("ranges", []):
+            for item in ranges:
                 if not isinstance(item, dict) or not isinstance(item.get("events"), list) or any(not isinstance(e, dict) for e in item["events"]):
                     raise ValueError("invalid range events")
+            if "package" not in affected and ranges and all(item.get("type") == "GIT" for item in ranges):
+                continue
+            if not isinstance(affected.get("package"), dict):
+                raise ValueError("invalid affected package")
+            matched |= package_key(affected["package"]) == expected_key
         if not matched:
             raise ValueError("response package identity mismatch")
     return records, token
 
 def alias_groups(records):
-    # Transitive alias grouping; retain original IDs and all source records.
-    groups = []
-    for record in records:
-        keys = {record["id"], *record.get("aliases", [])}
-        hits = [g for g in groups if g["keys"] & keys]
-        merged = {"keys": keys, "records": [record]}
-        for g in hits:
-            merged["keys"].update(g["keys"])
-            merged["records"].extend(g["records"])
-            groups.remove(g)
-        groups.append(merged)
-    return [{"identifiers": sorted(g["keys"]), "records": g["records"]} for g in groups]
+    # Link record indices that share an identifier, including transitive aliases.
+    parents = list(range(len(records)))
+    sizes = [1] * len(records)
+    owners = {}
+
+    def root(index):
+        while parents[index] != index:
+            parents[index] = parents[parents[index]]
+            index = parents[index]
+        return index
+
+    for index, record in enumerate(records):
+        for identifier in (record["id"], *record.get("aliases", [])):
+            left = root(index)
+            right = root(owners.setdefault(identifier, index))
+            if left != right:
+                if sizes[left] < sizes[right]:
+                    left, right = right, left
+                parents[right] = left
+                sizes[left] += sizes[right]
+
+    groups = {}
+    for index, record in enumerate(records):
+        group = groups.setdefault(root(index), {"keys": set(), "records": []})
+        group["keys"].update((record["id"], *record.get("aliases", [])))
+        group["records"].append(record)
+    return [{"identifiers": sorted(g["keys"]), "records": g["records"]} for g in groups.values()]
+
+def is_active(record, checked_at):
+    withdrawn = record.get("withdrawn")
+    return withdrawn is None or datetime.fromisoformat(withdrawn.replace("Z", "+00:00")) > checked_at
 
 def query(ecosystem, name, version, opener=None):
     payload = target(ecosystem, name, version)
     opener = opener or build_opener(NoRedirect())
-    result = {"source": URL, "target": payload, "checked_at": datetime.now(timezone.utc).isoformat(),
+    checked_at = datetime.now(timezone.utc)
+    result = {"source": URL, "target": payload, "checked_at": checked_at.isoformat(),
               "status": "unknown", "complete": False, "artifact_identity_verified": False, "records": [], "pages": 0,
               "limitations": "OSV-reported matches only; no dependency, malware or runtime audit. A zero result is not proof of safety."}
     seen = set()
@@ -116,9 +164,7 @@ def query(ecosystem, name, version, opener=None):
                 body["page_token"] = token
             req = Request(URL, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "AI-Capability-Map-research"}, method="POST")
             with opener.open(req, timeout=30) as response:
-                raw = response.read(MAX_BYTES + 1)
-            if len(raw) > MAX_BYTES:
-                raise ValueError("response too large")
+                raw = read_complete_response(response, MAX_BYTES)
             page, token = parse_page(strict_json(raw), payload["package"])
             if len(records) + len(page) > MAX_RECORDS:
                 raise ValueError("total record limit reached")
@@ -136,7 +182,7 @@ def query(ecosystem, name, version, opener=None):
         result["error"] = type(exc).__name__ + ": " + str(exc)[:200]
     # Keep withdrawn records and raw affected ranges, without inferring a universal fixed version.
     result["records"] = alias_groups(records)
-    active = any(not v.get("withdrawn") for v in records)
+    active = any(is_active(record, checked_at) for record in records)
     if result["complete"]:
         result["status"] = "matches_found" if active else ("withdrawn_only" if records else "no_matches_reported_unverified_target")
     elif records:

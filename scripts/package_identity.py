@@ -6,17 +6,13 @@ import http.client
 from datetime import datetime, timezone
 from urllib.error import HTTPError
 from urllib.parse import quote
-from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.request import Request, build_opener
 try:
-    from .osv_lookup import strict_json
+    from .osv_lookup import NoRedirect, read_complete_response, strict_json
 except ImportError:
-    from osv_lookup import strict_json
+    from osv_lookup import NoRedirect, read_complete_response, strict_json
 
 MAX_BYTES = 4 * 1024 * 1024
-
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
 
 def canonical_pypi(name):
     return re.sub(r"[-_.]+", "-", name).lower()
@@ -83,11 +79,7 @@ def lookup(ecosystem, name, version, opener=None):
     try:
         req = Request(url, headers={"Accept": "application/json", "User-Agent": "AI-Capability-Map-research"})
         with opener.open(req, timeout=20) as response:
-            if response.getcode() != 200:
-                raise ValueError("unexpected HTTP status")
-            raw = response.read(MAX_BYTES + 1)
-        if len(raw) > MAX_BYTES:
-            raise ValueError("response too large")
+            raw = read_complete_response(response, MAX_BYTES)
         result.update(parse_release(ecosystem, name, version, strict_json(raw)))
         result.update(status="registry_release_confirmed", registry_release_confirmed=True)
     except HTTPError as exc:

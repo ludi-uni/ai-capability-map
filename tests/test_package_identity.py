@@ -1,5 +1,6 @@
 import json
 import unittest
+from email.message import Message
 from unittest.mock import Mock, MagicMock
 from urllib.error import HTTPError
 from scripts.package_identity import lookup, release_url
@@ -8,6 +9,7 @@ def opener_for(data):
     opener = MagicMock()
     response = opener.open.return_value.__enter__.return_value
     response.getcode.return_value = 200
+    response.headers = Message()
     response.read.return_value = json.dumps(data).encode()
     return opener
 
@@ -73,3 +75,11 @@ class PackageIdentityTests(unittest.TestCase):
         o = Mock()
         o.open.side_effect = TimeoutError()
         self.assertEqual(lookup("PyPI","example","1.0",o)["status"],"unknown")
+
+    def test_short_body_does_not_confirm_release(self):
+        opener = opener_for(pypi())
+        response = opener.open.return_value.__enter__.return_value
+        response.headers["Content-Length"] = str(len(response.read.return_value) + 10)
+        result = lookup("PyPI", "example-pkg", "1.0", opener)
+        self.assertEqual(result["status"], "unknown")
+        self.assertFalse(result["registry_release_confirmed"])
