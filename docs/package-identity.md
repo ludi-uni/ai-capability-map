@@ -1,6 +1,6 @@
 # Package identity — initial increment
 
-Read-only PyPI and npm exact-version metadata queries. No package downloads, installation, execution, arbitrary URLs, credentials, redirects or canonical catalog writes. 20s timeout, 4 MiB response cap, fixed HTTPS endpoints. Conservative input grammar; unsupported spellings fail closed. PyPI normalized project names and literal returned versions must match; npm returned name/version must match. File hashes are registry-reported, not locally verified. A successful registry lookup is not proof that a package belongs to an Enabler. That relationship requires separate official publisher evidence and manual review. No automatic upgrade of OSV artifact_identity_verified. 404 is not_found_reported, other failures unknown. Yanked/deprecated metadata is retained where available.
+Read-only PyPI and npm exact-version metadata queries. Fixed HTTPS endpoints, a 20-second socket timeout and a 4 MiB response cap. Requests carry no origin authentication. Python uses the system proxy configuration, which can supply proxy authentication. The client rejects redirects, mismatched response lengths and unsupported input spellings. PyPI normalized project names and literal returned versions must match. The npm name and version must match exactly. Reported hashes and successful lookups establish registry metadata. The tool leaves artifact and Enabler identity unverified. A 404 returns `not_found_reported`. Other failures remain `unknown`. Yanked and deprecated metadata is retained where available.
 
 Usage: python scripts/package_identity.py PyPI urllib3 1.26.17
 Usage: python scripts/package_identity.py npm playwright 1.51.1
@@ -25,4 +25,4 @@ Four documented mapping candidates across three Enablers, from official document
 
 At PR #3 head `530258c`, [package identity smoke #5](https://github.com/ludi-uni/ai-capability-map/actions/runs/46789571687) passed all seven controls, and [joined advisory smoke #3](https://github.com/ludi-uni/ai-capability-map/actions/runs/46789571776) passed the PyPI registry-to-OSV control.
 
-See [publisher evidence](package-publisher-evidence.md) for the manual upstream and registry cross-check of all four candidates. The independent OSV implementation review remains pending.
+See [publisher evidence](package-publisher-evidence.md) for the manual upstream and registry cross-check of all four candidates and the [independent review record](osv-independent-review-plan.md) for the implementation review.

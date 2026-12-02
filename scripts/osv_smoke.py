@@ -1,21 +1,28 @@
 """Opt-in OSV integration controls; no packages are installed or executed."""
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import Mock
-from osv_lookup import query, target
+from osv_lookup import is_active, query, target
 
 def run():
     results = {}
     # Historical positive control from the GitHub advisory for urllib3.
     positive = query("PyPI", "urllib3", "1.26.17")
-    expected = "GHSA-v845-jxx5-vc9f"
-    found = any(expected in g["identifiers"] or "CVE-2023-45803" in g["identifiers"]
-                for g in positive["records"])
+    expected = "GHSA-g4mx-q9vg-27p4"
+    expected_ids = {expected, "CVE-2023-45803"}
+    checked_at = datetime.fromisoformat(positive["checked_at"])
+    found = any(
+        is_active(record, checked_at)
+        and expected_ids.intersection([record["id"], *record.get("aliases", [])])
+        for group in positive["records"]
+        for record in group["records"]
+    )
     results["positive"] = {
         "pass": positive["complete"] and positive["status"] == "matches_found" and found,
         "expected_advisory": expected,
-        "reference": "https://github.com/advisories/GHSA-v845-jxx5-vc9f",
+        "reference": f"https://github.com/advisories/{expected}",
         "response": positive}
     # A deliberately synthetic target exercises the empty-response path;
     # its nonexistence is not assumed proven by OSV.
