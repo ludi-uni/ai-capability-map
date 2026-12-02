@@ -33,4 +33,4 @@ pypi-attestations verify pypi --repository https://github.com/microsoft/playwrig
 
 For npm, compare the archive's SHA-512 with `dist.integrity` in the version metadata. Verify the SLSA bundle with [Sigstore JS](https://docs.sigstore.dev/language_clients/javascript/) 4.1.1 using issuer `https://token.actions.githubusercontent.com` and exact certificate URI `https://github.com/qdrant/qdrant-js/.github/workflows/release.yaml@refs/tags/v1.20.0`. Then compare its signed subject `pkg:npm/%40qdrant/js-client-rest@1.20.0` and SHA-512 against the package and archive.
 
-The checks apply to the four files listed above. The lookup helper's identity flags still describe what that invocation verifies. Dependency coverage and the separate OSV implementation review remain open.
+The checks apply to the four files listed above. The lookup helper's identity flags still describe what that invocation verifies. See the [separate OSV implementation review](osv-independent-review-plan.md). Dependency coverage remains open.
