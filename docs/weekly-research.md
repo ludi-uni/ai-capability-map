@@ -21,4 +21,15 @@ python scripts/weekly_update_candidates.py first.json next.json > review.md
 
 2つのスナップショットから差分を再計算し、確認先と変更された値を Markdown で出力する。アドバイザリは変化した ID のみ表示する。公開一覧から消えた項目は観測差として扱い、撤回や修正の判断は出典で行う。
 
-今回の取得に未確認項目がある場合は、確認できた更新候補と未確認項目をそれぞれ出力して終了コード 1 を返す。基準側には完全なスナップショットを使う。生成はローカルで完結する。定期実行と PR 作成は次の段階で扱う。
+今回の取得に未確認項目がある場合は、確認できた更新候補と未確認項目をそれぞれ出力して終了コード 1 を返す。基準側には完全なスナップショットを使う。
+
+## 週次実行とドラフト PR
+
+週次タスクは `main` の [比較基準](../research/weekly-baseline.json) を読み、調査と投稿計画を作る。
+
+```sh
+python scripts/weekly_research.py --baseline research/weekly-baseline.json > current.json
+python scripts/weekly_review_plan.py research/weekly-baseline.json current.json
+```
+
+計画の状態が `ready` のとき、GitHub 接続でドラフト PR を作る。変更対象は比較基準ファイルだけ。PR の本文には変更の根拠と確認先が入る。同じ観測差では再試行しても同じブランチ名を使い、既存のドラフトがあれば維持する。調査結果が未完了または差分なしの場合は、比較基準を維持する。人が内容を確認して PR をマージすると次回の基準が更新される。

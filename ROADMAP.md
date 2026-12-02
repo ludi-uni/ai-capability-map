@@ -85,4 +85,4 @@ GitHubを公開データの正本とし、OCIを調査・処理基盤の候補�
 
 - [x] Tier 1 の再調査対象を固定した取得・差分 CLI（[実行方法](docs/weekly-research.md)）
 - [x] スナップショット差分からレビュー用更新候補を生成（[実行方法](docs/weekly-research.md#更新候補を生成する)）
-- [ ] 週次実行とレビュー待ち PR の運用
+- [x] 週次タスク用の比較基準とドラフト PR の生成計画（[実行方法](docs/weekly-research.md#週次実行とドラフト-pr)）
