@@ -71,7 +71,7 @@ GitHubを公開データの正本とし、OCIを調査・処理基盤の候補�
 - [x] 連結照合実通信試験追加
 - [x] PyPIのレジストリ→OSV連結実通信確認（Joined advisory smoke #3）
 - [x] 配布候補4件の公式文書・レジストリ・公開設定の照合（[証拠](docs/package-publisher-evidence.md)）
-- [ ] 現物のハッシュ・来歴署名の独立検証
+- [x] 配布ファイル4件のハッシュ照合と、来歴情報がある3件の署名検証（[検証結果](docs/package-publisher-evidence.md#artifact-checks)）
 - [x] GitHub Advisory reviewed照合初期実装
 - [x] GitHub Advisory CI・単体実通信結果確認（Validate catalog #33、Joined advisory smoke #3）
 - [x] レジストリ確認済みバージョンに対するOSV・GitHub Advisoryの一括照会
