@@ -10,18 +10,22 @@ rows = json.loads((root/"research/package-candidates.json").read_text())
 ids = {json.loads(f.read_text())["id"] for f in (root/"data/enablers").glob("*.json")}
 validate(rows,ids)
 results = {}
-# https://pypi.org/project/playwright/1.51.0/
-result = assess(rows, "enabler.microsoft.playwright", "PyPI", "playwright", "1.51.0", github=query)
-results["joined_PyPI"] = {
-    "pass": (
-        result["status"] == "provider_lookup_complete"
-        and result["osv"]["complete"] is True
-        and result["github_advisories"]["complete"] is True
-        and result["artifact_identity_verified"] is False
-        and result["enabler_identity_verified"] is False
-    ),
-    "response": result,
-}
+targets = [
+    ("enabler.microsoft.playwright", "PyPI", "playwright", "1.51.0"),
+    ("enabler.qdrant.qdrant", "npm", "@qdrant/js-client-rest", "1.20.0"),
+]
+for enabler, ecosystem, name, version in targets:
+    result = assess(rows, enabler, ecosystem, name, version, github=query)
+    results[f"joined_{ecosystem}"] = {
+        "pass": (
+            result["status"] == "provider_lookup_complete"
+            and result["osv"]["complete"] is True
+            and result["github_advisories"]["complete"] is True
+            and result["artifact_identity_verified"] is False
+            and result["enabler_identity_verified"] is False
+        ),
+        "response": result,
+    }
 # GHSA-v845-jxx5-vc9f is fixed in 1.26.17; test an affected release.
 positive = query("PyPI","urllib3","1.26.16")
 results["github_positive"] = {"pass":positive["complete"] and positive["status"]=="matches_found" and any(r["ghsa_id"]=="GHSA-v845-jxx5-vc9f" for r in positive["records"]),"response":positive}
