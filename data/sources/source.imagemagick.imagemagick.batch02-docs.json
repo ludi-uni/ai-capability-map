@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.imagemagick.imagemagick.batch02-docs",
+  "name": {
+    "ja": "ImageMagick 公式機能資料"
+  },
+  "url": "https://imagemagick.org/command-line-options/",
+  "checked_at": "2026-12-02",
+  "version": null,
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

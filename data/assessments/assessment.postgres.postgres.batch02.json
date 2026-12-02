@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.postgres.postgres.batch02",
+  "enabler_id": "enabler.postgres.postgres",
+  "capability_id": "C10.database-operation",
+  "domain_scope": {
+    "type": "unknown",
+    "domain_ids": []
+  },
+  "support_evidence_ids": [
+    "evidence.postgres.postgres.batch02-capability-support"
+  ],
+  "ratings": {
+    "A01": {
+      "value": 3,
+      "evidence_ids": [
+        "evidence.postgres.postgres.batch02-a01"
+      ]
+    },
+    "A02": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A03": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A04": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A05": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A06": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A07": {
+      "value": "unknown",
+      "evidence_ids": []
+    }
+  },
+  "operational": {
+    "O01": {
+      "value": "CLI",
+      "evidence_ids": [
+        "evidence.postgres.postgres.batch02-o01"
+      ]
+    },
+    "O05": {
+      "value": "PostgreSQL License（PostgreSQL 本体）",
+      "evidence_ids": [
+        "evidence.postgres.postgres.batch02-o05"
+      ]
+    }
+  },
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。配布版の固定・実行試験なし。",
+    "動作中の PostgreSQL サーバーへの接続と適切な権限が必要。"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.python-jsonschema.jsonschema",
+  "name": {
+    "ja": "jsonschema"
+  },
+  "types": [
+    "executor"
+  ],
+  "homepage": "https://python-jsonschema.readthedocs.io/",
+  "source_ids": [
+    "source.python-jsonschema.jsonschema.batch02-docs",
+    "source.python-jsonschema.jsonschema.batch02-license"
+  ]
+}

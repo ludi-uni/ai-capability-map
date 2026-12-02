@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.pytest-dev.pytest.batch02-o05",
+  "enabler_id": "enabler.pytest-dev.pytest",
+  "capability_id": "C13.dynamic-testing",
+  "subject": "O05",
+  "claim": "上流のライセンス原文で MIT（pytest 本体） を確認した。",
+  "level": "E1",
+  "source_ids": [
+    "source.pytest-dev.pytest.batch02-license"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。配布版の固定・実行試験なし。",
+    "テストと対象コードが用意された Python 環境での実行に限る。"
+  ]
+}

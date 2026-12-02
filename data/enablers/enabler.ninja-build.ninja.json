@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.ninja-build.ninja",
+  "name": {
+    "ja": "Ninja"
+  },
+  "types": [
+    "executor"
+  ],
+  "homepage": "https://ninja-build.org/",
+  "source_ids": [
+    "source.ninja-build.ninja.batch02-docs",
+    "source.ninja-build.ninja.batch02-license"
+  ]
+}

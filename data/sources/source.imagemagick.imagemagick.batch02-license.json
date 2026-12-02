@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.imagemagick.imagemagick.batch02-license",
+  "name": {
+    "ja": "ImageMagick 本体ライセンス原文"
+  },
+  "url": "https://github.com/ImageMagick/ImageMagick/blob/948c28f6dfc9cfa6788d4b8cfe1a42b195189b67/LICENSE",
+  "checked_at": "2026-12-02",
+  "version": null,
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

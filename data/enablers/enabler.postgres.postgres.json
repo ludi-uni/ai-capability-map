@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.postgres.postgres",
+  "name": {
+    "ja": "PostgreSQL"
+  },
+  "types": [
+    "executor"
+  ],
+  "homepage": "https://www.postgresql.org/",
+  "source_ids": [
+    "source.postgres.postgres.batch02-docs",
+    "source.postgres.postgres.batch02-license"
+  ]
+}

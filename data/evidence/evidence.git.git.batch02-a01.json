@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.git.git.batch02-a01",
+  "enabler_id": "enabler.git.git",
+  "capability_id": "C19.version-control",
+  "subject": "A01",
+  "claim": "CLI から対象機能を利用できることが公式資料に記載されている。",
+  "level": "E1",
+  "source_ids": [
+    "source.git.git.batch02-docs"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。配布版の固定・実行試験なし。",
+    "ローカルリポジトリでのコミット・ブランチ・履歴参照に限る。"
+  ]
+}

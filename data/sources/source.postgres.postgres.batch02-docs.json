@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.postgres.postgres.batch02-docs",
+  "name": {
+    "ja": "PostgreSQL 公式機能資料"
+  },
+  "url": "https://www.postgresql.org/docs/19/app-psql.html",
+  "checked_at": "2026-12-02",
+  "version": "19",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

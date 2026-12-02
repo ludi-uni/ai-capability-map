@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.python-jsonschema.jsonschema.batch02-license",
+  "name": {
+    "ja": "jsonschema 本体ライセンス原文"
+  },
+  "url": "https://github.com/python-jsonschema/jsonschema/blob/64b62de5df4ec52d7679c770427329e86a22c395/COPYING",
+  "checked_at": "2026-12-02",
+  "version": null,
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.postgres.postgres.batch02-license",
+  "name": {
+    "ja": "PostgreSQL 本体ライセンス原文"
+  },
+  "url": "https://github.com/postgres/postgres/blob/dc168a83874fbf5cee4afb76a623e1349a539724/COPYRIGHT",
+  "checked_at": "2026-12-02",
+  "version": null,
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

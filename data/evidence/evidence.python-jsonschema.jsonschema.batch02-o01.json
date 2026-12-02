@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.python-jsonschema.jsonschema.batch02-o01",
+  "enabler_id": "enabler.python-jsonschema.jsonschema",
+  "capability_id": "C13.validation",
+  "subject": "O01",
+  "claim": "対象機能の利用手段は Python API。",
+  "level": "E1",
+  "source_ids": [
+    "source.python-jsonschema.jsonschema.batch02-docs"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。配布版の固定・実行試験なし。",
+    "指定したスキーマへの適合性に限る。"
+  ]
+}
