@@ -11,4 +11,26 @@ Checked 2026-12-02 JST. For each of the four documented candidates, compare the 
 
 The four rows support the package-to-project relationships. The two Qdrant packages are SDK clients and the evidence applies to their client repositories. The versions are evidence samples and do not set recommended or minimum versions.
 
-This review inspected public registry metadata and upstream configuration. It did not download package artifacts, recompute their hashes or independently validate attestation signatures. The lookup helper's identity flags still describe what that invocation verifies. Dependency coverage and the separate OSV implementation review remain open.
+## Artifact checks
+
+Checked 2026-12-02 JST. Downloaded one exact file per mapping from the registry and computed its digest over the archive bytes. All four digests matched the corresponding version's registry metadata. The archives were neither installed nor run.
+
+| Artifact | Computed digest | Provenance verification |
+|---|---|---|
+| `docling-2.155.0-py3-none-any.whl` | SHA-256 `37dd8d713fe0961b6ad6c9ade62b19a572a85b440644e8f3c717d415dda925d8` | PASS. PyPI Publish attestation verified for `docling-project/docling`. |
+| `playwright-1.65.3-py3-none-win_amd64.whl` | SHA-256 `679ef01e2b5af0d46338945614abb1d9243bba6c89a541ea1683140f25582cb4` | PASS. PyPI Publish attestation verified for `microsoft/playwright-python`. |
+| `qdrant_client-1.20.0-py3-none-any.whl` | SHA-256 `0ab261197a497d16f3bf8a663c22e994f485c9fd7212d3c8b07c1a9de32fc152` | Unavailable. The [PyPI provenance endpoint for this wheel](https://pypi.org/integrity/qdrant-client/1.20.0/qdrant_client-1.20.0-py3-none-any.whl/provenance) returned HTTP 404. |
+| `js-client-rest-1.20.0.tgz` | SHA-512 `361bd6e33deb6f161cd5efa4b07722e6113cbcd0696e2e58a01ef3dddcda55cb243367a5ecefdec4d8397dc94037e1b93179ff4d1c7645c89ef184d7a3661076` | PASS. The SLSA attestation verified for the Qdrant JS release workflow at `refs/tags/v1.20.0`. The signed subject's package URL and SHA-512 matched the downloaded archive. |
+
+For PyPI, compare each archive's SHA-256 with `urls[].digests.sha256` in the version's JSON response. Verify the local wheel against the registry's PEP 740 provenance file with [pypi-attestations](https://pypi.org/project/pypi-attestations/) 0.0.32 and Sigstore 4.6.0:
+
+```sh
+pypi-attestations verify pypi --repository https://github.com/docling-project/docling \
+  --provenance-file docling-2.155.0-py3-none-any.whl.provenance docling-2.155.0-py3-none-any.whl
+pypi-attestations verify pypi --repository https://github.com/microsoft/playwright-python \
+  --provenance-file playwright-1.65.3-py3-none-win_amd64.whl.provenance playwright-1.65.3-py3-none-win_amd64.whl
+```
+
+For npm, compare the archive's SHA-512 with `dist.integrity` in the version metadata. Verify the SLSA bundle with [Sigstore JS](https://docs.sigstore.dev/language_clients/javascript/) 4.1.1 using issuer `https://token.actions.githubusercontent.com` and exact certificate URI `https://github.com/qdrant/qdrant-js/.github/workflows/release.yaml@refs/tags/v1.20.0`. Then compare its signed subject `pkg:npm/%40qdrant/js-client-rest@1.20.0` and SHA-512 against the package and archive.
+
+The checks apply to the four files listed above. The lookup helper's identity flags still describe what that invocation verifies. Dependency coverage and the separate OSV implementation review remain open.
