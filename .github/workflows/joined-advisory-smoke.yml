@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: package-identity-smoke-${{ github.ref }}
+  group: joined-advisory-smoke-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -40,7 +40,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: package-identity-smoke-results
-          path: package-identity-smoke-results.json
-          if-no-files-found: warn
+          name: joined-advisory-smoke-results
+          path: joined-advisory-smoke-results.json
+          if-no-files-found: error
           retention-days: 14
