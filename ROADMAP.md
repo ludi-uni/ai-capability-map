@@ -76,5 +76,6 @@ GitHubを公開データの正本とし、OCIを調査・処理基盤の候補�
 - [x] GitHub Advisory CI・単体実通信結果確認（Validate catalog #33、Joined advisory smoke #3）
 - [x] レジストリ確認済みバージョンに対するOSV・GitHub Advisoryの一括照会
 - [x] npm のスコープ付きパッケージを一括照会の実通信試験に追加
-- [ ] CI・審査・マージ
+- [x] Batch 01 の CI・マージ（PR #3）
+- [x] Batch 02 の6能力に対応する手段と出典を記録（[調査結果](docs/phase1-batch-02.md)）
 - [ ] 残り候補の調査

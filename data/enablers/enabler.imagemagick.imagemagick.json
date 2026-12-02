@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.imagemagick.imagemagick",
+  "name": {
+    "ja": "ImageMagick"
+  },
+  "types": [
+    "executor"
+  ],
+  "homepage": "https://imagemagick.org/",
+  "source_ids": [
+    "source.imagemagick.imagemagick.batch02-docs",
+    "source.imagemagick.imagemagick.batch02-license"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.imagemagick.imagemagick.batch02-capability-support",
+  "enabler_id": "enabler.imagemagick.imagemagick",
+  "capability_id": "C09.image-editing",
+  "subject": "capability-support",
+  "claim": "magick のコマンドラインオプションで既存画像を指定領域で切り抜き、指定寸法に変更できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.imagemagick.imagemagick.batch02-docs"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。配布版の固定・実行試験なし。",
+    "既存画像の切り抜き・リサイズに限る。"
+  ]
+}

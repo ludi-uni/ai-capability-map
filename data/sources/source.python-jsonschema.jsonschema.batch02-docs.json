@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.python-jsonschema.jsonschema.batch02-docs",
+  "name": {
+    "ja": "jsonschema 公式機能資料"
+  },
+  "url": "https://python-jsonschema.readthedocs.io/en/latest/api/jsonschema/validators/#jsonschema.validators.validate",
+  "checked_at": "2026-12-02",
+  "version": null,
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

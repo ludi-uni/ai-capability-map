@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.postgres.postgres.batch02-a01",
+  "enabler_id": "enabler.postgres.postgres",
+  "capability_id": "C10.database-operation",
+  "subject": "A01",
+  "claim": "CLI から対象機能を利用できることが公式資料に記載されている。",
+  "level": "E1",
+  "source_ids": [
+    "source.postgres.postgres.batch02-docs"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。配布版の固定・実行試験なし。",
+    "動作中の PostgreSQL サーバーへの接続と適切な権限が必要。"
+  ]
+}

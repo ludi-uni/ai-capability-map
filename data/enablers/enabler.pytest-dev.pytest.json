@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.pytest-dev.pytest",
+  "name": {
+    "ja": "pytest"
+  },
+  "types": [
+    "executor"
+  ],
+  "homepage": "https://pytest.org/",
+  "source_ids": [
+    "source.pytest-dev.pytest.batch02-docs",
+    "source.pytest-dev.pytest.batch02-license"
+  ]
+}

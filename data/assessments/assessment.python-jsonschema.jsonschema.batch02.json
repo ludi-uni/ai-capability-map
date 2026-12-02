@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.python-jsonschema.jsonschema.batch02",
+  "enabler_id": "enabler.python-jsonschema.jsonschema",
+  "capability_id": "C13.validation",
+  "domain_scope": {
+    "type": "unknown",
+    "domain_ids": []
+  },
+  "support_evidence_ids": [
+    "evidence.python-jsonschema.jsonschema.batch02-capability-support"
+  ],
+  "ratings": {
+    "A01": {
+      "value": 3,
+      "evidence_ids": [
+        "evidence.python-jsonschema.jsonschema.batch02-a01"
+      ]
+    },
+    "A02": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A03": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A04": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A05": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A06": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A07": {
+      "value": "unknown",
+      "evidence_ids": []
+    }
+  },
+  "operational": {
+    "O01": {
+      "value": "Python API",
+      "evidence_ids": [
+        "evidence.python-jsonschema.jsonschema.batch02-o01"
+      ]
+    },
+    "O05": {
+      "value": "MIT（jsonschema 本体）",
+      "evidence_ids": [
+        "evidence.python-jsonschema.jsonschema.batch02-o05"
+      ]
+    }
+  },
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。配布版の固定・実行試験なし。",
+    "指定したスキーマへの適合性に限る。"
+  ]
+}

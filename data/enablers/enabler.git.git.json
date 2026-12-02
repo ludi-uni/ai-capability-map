@@ -10,6 +10,8 @@
   ],
   "homepage": "https://git-scm.com/",
   "source_ids": [
-    "source.git.git.manual"
+    "source.git.git.manual",
+    "source.git.git.batch02-docs",
+    "source.git.git.batch02-license"
   ]
 }

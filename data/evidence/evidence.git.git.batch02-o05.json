@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.git.git.batch02-o05",
+  "enabler_id": "enabler.git.git",
+  "capability_id": "C19.version-control",
+  "subject": "O05",
+  "claim": "上流のライセンス原文で GPL-2.0-only（Git 本体の原則。個別ファイルの明記を優先） を確認した。",
+  "level": "E1",
+  "source_ids": [
+    "source.git.git.batch02-license"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。配布版の固定・実行試験なし。",
+    "ローカルリポジトリでのコミット・ブランチ・履歴参照に限る。"
+  ]
+}

@@ -54,5 +54,40 @@
     "repository_id": 36502,
     "source_url": "https://api.github.com/repos/git/git",
     "checked_at": "2026-12-02"
+  },
+  {
+    "enabler_id": "enabler.pytest-dev.pytest",
+    "repository": "pytest-dev/pytest",
+    "repository_id": 37489525,
+    "source_url": "https://api.github.com/repos/pytest-dev/pytest",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "enabler_id": "enabler.python-jsonschema.jsonschema",
+    "repository": "python-jsonschema/jsonschema",
+    "repository_id": 3072629,
+    "source_url": "https://api.github.com/repos/python-jsonschema/jsonschema",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "enabler_id": "enabler.postgres.postgres",
+    "repository": "postgres/postgres",
+    "repository_id": 927442,
+    "source_url": "https://api.github.com/repos/postgres/postgres",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "enabler_id": "enabler.imagemagick.imagemagick",
+    "repository": "ImageMagick/ImageMagick",
+    "repository_id": 35780977,
+    "source_url": "https://api.github.com/repos/ImageMagick/ImageMagick",
+    "checked_at": "2026-12-02"
+  },
+  {
+    "enabler_id": "enabler.ninja-build.ninja",
+    "repository": "ninja-build/ninja",
+    "repository_id": 1335132,
+    "source_url": "https://api.github.com/repos/ninja-build/ninja",
+    "checked_at": "2026-12-02"
   }
 ]

@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.git.git.batch02",
+  "enabler_id": "enabler.git.git",
+  "capability_id": "C19.version-control",
+  "domain_scope": {
+    "type": "unknown",
+    "domain_ids": []
+  },
+  "support_evidence_ids": [
+    "evidence.git.git.batch02-capability-support"
+  ],
+  "ratings": {
+    "A01": {
+      "value": 3,
+      "evidence_ids": [
+        "evidence.git.git.batch02-a01"
+      ]
+    },
+    "A02": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A03": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A04": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A05": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A06": {
+      "value": "unknown",
+      "evidence_ids": []
+    },
+    "A07": {
+      "value": "unknown",
+      "evidence_ids": []
+    }
+  },
+  "operational": {
+    "O01": {
+      "value": "CLI",
+      "evidence_ids": [
+        "evidence.git.git.batch02-o01"
+      ]
+    },
+    "O05": {
+      "value": "GPL-2.0-only（Git 本体の原則。個別ファイルの明記を優先）",
+      "evidence_ids": [
+        "evidence.git.git.batch02-o05"
+      ]
+    }
+  },
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。配布版の固定・実行試験なし。",
+    "ローカルリポジトリでのコミット・ブランチ・履歴参照に限る。"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.pytest-dev.pytest.batch02-capability-support",
+  "enabler_id": "enabler.pytest-dev.pytest",
+  "capability_id": "C13.dynamic-testing",
+  "subject": "capability-support",
+  "claim": "Python のテスト関数を検出・実行し、アサーション結果を報告できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.pytest-dev.pytest.batch02-docs"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。配布版の固定・実行試験なし。",
+    "テストと対象コードが用意された Python 環境での実行に限る。"
+  ]
+}
