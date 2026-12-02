@@ -27,3 +27,5 @@ Public GitHub REST metadata retrieved directly for the six repositories. All ret
 | [temporalio/temporal](https://api.github.com/repos/temporalio/temporal) | 2026-12-01 16:36:17 | MIT |
 
 These are raw API observations, not verified SPDX expressions for the complete distribution. In particular ripgrep's earlier dual-license description is not superseded by GitHub's detected value, and Pandoc's exact license terms remain to be inspected. No automatic changes to product-license records based on API detection. Vulnerability/advisory checks are still pending. Tier 1 remains partial.
+
+See the [Tier 1 follow-up](phase1-tier1-audit.md) for the version-scoped Pandoc license review and public source checks on Docling, Pandoc and Qdrant.

@@ -78,4 +78,5 @@ GitHubを公開データの正本とし、OCIを調査・処理基盤の候補�
 - [x] npm のスコープ付きパッケージを一括照会の実通信試験に追加
 - [x] Batch 01 の CI・マージ（PR #3）
 - [x] Batch 02 の6能力に対応する手段と出典を記録（[調査結果](docs/phase1-batch-02.md)）
+- [x] Docling・Pandoc・Qdrant の版を固定した Tier 1 調査と手動再照会（[調査結果](docs/phase1-tier1-audit.md)）
 - [ ] 残り候補の調査

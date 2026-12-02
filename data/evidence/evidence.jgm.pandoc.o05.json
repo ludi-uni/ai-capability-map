@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.jgm.pandoc.o05",
+  "enabler_id": "enabler.jgm.pandoc",
+  "capability_id": "C20.format-conversion",
+  "subject": "O05",
+  "claim": "上流の固定版 Cabal 定義と COPYRIGHT で GPL-2.0-or-later（3.14 の本体ソース。個別の例外あり） を確認した。",
+  "level": "E1",
+  "source_ids": [
+    "source.jgm.pandoc.3-14-cabal",
+    "source.jgm.pandoc.3-14-copyright"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-02",
+  "conditions": [
+    "公開資料の確認のみ。機能評価の配布版は固定していない。実行試験なし。"
+  ]
+}
