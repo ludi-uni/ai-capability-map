@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.jgm.pandoc.3-14-copyright",
+  "name": {
+    "ja": "Pandoc 3.14 上流の著作権・ライセンス表示"
+  },
+  "url": "https://github.com/jgm/pandoc/blob/3dde36a9ddd68b8677397d9c59c891d9b8763b89/COPYRIGHT",
+  "checked_at": "2026-12-02",
+  "version": "3.14",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

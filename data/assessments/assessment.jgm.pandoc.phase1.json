@@ -49,6 +49,12 @@
       "evidence_ids": [
         "evidence.jgm.pandoc.o01"
       ]
+    },
+    "O05": {
+      "value": "GPL-2.0-or-later（3.14 の本体ソース。個別の例外あり）",
+      "evidence_ids": [
+        "evidence.jgm.pandoc.o05"
+      ]
     }
   },
   "outcome": "not_tested",
@@ -56,6 +62,6 @@
   "tool_version": null,
   "checked_at": "2026-12-02",
   "conditions": [
-    "公開資料の確認のみ。対象版固定・実行試験なし。"
+    "公開資料の確認のみ。機能評価の配布版は固定していない。実行試験なし。"
   ]
 }
