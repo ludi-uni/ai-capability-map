@@ -16,3 +16,9 @@ Validate catalog Run #24 (46765454338) ran 65 tests and reported eight errors in
 Separate registry smoke workflow: three historical positive controls (PyPI urllib3 1.26.17, npm playwright 1.51.1, npm @playwright/test 1.51.1), two synthetic-name 404 controls, invalid-version local check and injected timeout. Positive controls must leave artifact and Enabler identity unverified. Synthetic names are not asserted to be globally nonexistent; if the registry returns something other than 404 the control fails and requires review. No package installation/download, credentials, catalog writes or release trigger. The output artifact is retained for 14 days. Same-repository PR or manual dispatch only. Keep this separate from ordinary offline validation. Actual branch protection settings remain unverified.
 
 Corrected CI and live registry results pending. No new ecosystems, package mapping registry or OSV integration added. Independent review remains pending.
+
+## Initial documented mapping and joined lookup
+
+Previous head d24dd4102dd87a9a2383ab0fc4c0d78a1ef8630a: Validate catalog #26 65/65 PASS; OSV smoke #3 4/4 PASS; package identity smoke #1 7/7 PASS. Logs inspected, artifact upload confirmed (15549626537 and 15550271214); raw artifact contents not separately inspected.
+
+Four documented mapping candidates across three Enablers, from official documentation (2026-12-02), not verified publisher provenance. Qdrant client results must never be attributed to its server. Offline registry validation is in CI. Opt-in joined lookup: `python scripts/package_audit.py --target enabler.microsoft.playwright PyPI playwright 1.51.1`. Explicit version required. Registry failure/mismatch blocks OSV; success does not establish artifact identity or safety. No downloads, automatic writes or new ecosystem. Seven synthetic tests; joined live run and independent review pending.

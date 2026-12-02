@@ -40,3 +40,4 @@ jobs:
       - run: python scripts/validate.py
       - run: python scripts/catalog_coverage.py
       - run: python scripts/repository_identity.py
+      - run: python scripts/package_audit.py

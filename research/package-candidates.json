@@ -1,0 +1,38 @@
+[
+  {
+    "enabler_id": "enabler.docling-project.docling",
+    "ecosystem": "PyPI",
+    "name": "docling",
+    "role": "primary",
+    "source_url": "https://docling-project.github.io/docling/getting_started/installation/",
+    "checked_at": "2026-12-02",
+    "status": "documented_candidate"
+  },
+  {
+    "enabler_id": "enabler.microsoft.playwright",
+    "ecosystem": "PyPI",
+    "name": "playwright",
+    "role": "primary",
+    "source_url": "https://playwright.dev/python/docs/library",
+    "checked_at": "2026-12-02",
+    "status": "documented_candidate"
+  },
+  {
+    "enabler_id": "enabler.qdrant.qdrant",
+    "ecosystem": "PyPI",
+    "name": "qdrant-client",
+    "role": "client",
+    "source_url": "https://qdrant.tech/documentation/interfaces/",
+    "checked_at": "2026-12-02",
+    "status": "documented_candidate"
+  },
+  {
+    "enabler_id": "enabler.qdrant.qdrant",
+    "ecosystem": "npm",
+    "name": "@qdrant/js-client-rest",
+    "role": "client",
+    "source_url": "https://qdrant.tech/documentation/interfaces/",
+    "checked_at": "2026-12-02",
+    "status": "documented_candidate"
+  }
+]
