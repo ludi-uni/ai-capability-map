@@ -1,5 +1,6 @@
 import json
 import unittest
+from email.message import Message
 from unittest.mock import MagicMock
 from scripts.github_advisories import query
 
@@ -8,7 +9,9 @@ def opener(data, link=None):
     r = o.open.return_value.__enter__.return_value
     r.getcode.return_value = 200
     r.read.return_value = json.dumps(data).encode()
-    r.headers = {"Link":link} if link else {}
+    r.headers = Message()
+    if link:
+        r.headers["Link"] = link
     return o
 
 def advisory():
@@ -36,6 +39,10 @@ class GitHubAdvisoryTests(unittest.TestCase):
         o = MagicMock()
         o.open.side_effect = TimeoutError()
         self.assertEqual(query("PyPI","tool","1.0",o)["status"],"unknown")
+    def test_short_body_is_incomplete(self):
+        o = opener([])
+        o.open.return_value.__enter__.return_value.headers["Content-Length"] = "20"
+        self.assertFalse(query("PyPI", "tool", "1.0", o)["complete"])
     def test_repeated_cursor(self):
         link = '<https://api.github.com/advisories?ecosystem=pip&affects=tool%401.0&type=reviewed&per_page=100&after=x>; rel="next"'
         o = opener([advisory()],link)

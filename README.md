@@ -59,3 +59,7 @@ Run `python -m pip install -r requirements-dev.txt`, then `python -m unittest di
 ## Phase 1
 
 [Catalog research protocol](docs/catalog-research-protocol.md) · [Batch 01](docs/phase1-batch-01.md) · [Batch 02](docs/phase1-batch-02.md) · [Tier 1 follow-up](docs/phase1-tier1-audit.md). The two batches document support for additional capabilities. Tier 1 checks remain partial.
+
+## Phase 2
+
+[Weekly research snapshot and diff](docs/weekly-research.md)

@@ -9,6 +9,15 @@
     "status": "documented_candidate"
   },
   {
+    "enabler_id": "enabler.docling-project.docling",
+    "ecosystem": "PyPI",
+    "name": "docling-slim",
+    "role": "primary",
+    "source_url": "https://github.com/docling-project/docling/blob/4335cd36b13d927a3d3bc71d6b08e351251e6ff4/packages/docling/pyproject.toml",
+    "checked_at": "2026-12-02",
+    "status": "documented_candidate"
+  },
+  {
     "enabler_id": "enabler.microsoft.playwright",
     "ecosystem": "PyPI",
     "name": "playwright",

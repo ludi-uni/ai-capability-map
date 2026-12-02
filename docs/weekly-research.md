@@ -1,0 +1,16 @@
+# Phase 2 — 週次調査の取得と差分
+
+前回の [Tier 1 調査](phase1-tier1-audit.md) と同じ5リポジトリ・4配布パッケージを [対象一覧](../research/weekly-targets.json) に固定している。リポジトリの公開リリースと公開アドバイザリ、指定版のレジストリ情報、OSV と GitHub reviewed の照会を記録する。PyPI/npm の照会は配布候補の対応表を使用する。Qdrant サーバー側はリポジトリの公開情報が対象。
+
+```sh
+python scripts/weekly_research.py > first.json
+python scripts/weekly_research.py --baseline first.json > next.json
+```
+
+出力は JSON。初回は `baseline_used` が false。次回は同じ項目の値を比較して `changes` を出す。公開アドバイザリは ID、更新日時、撤回日時を記録する。配布パッケージではレジストリが報告した配布物のハッシュと yanked・deprecated の状態も比較する。取得時刻の変化だけで差分は出ない。
+
+異常やページ取得の中断があれば、取得済みの観測値を出力し、`unavailable` に対象を記録して終了コード 1 を返す。未完了の項目は差分から除外する。再実行では直近の完全な出力を基準にする。`no_longer_tracked` は対象一覧から項目が外れたことを示す。
+
+リポジトリの出典は GitHub の [最新リリース API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release) と [公開アドバイザリ API](https://docs.github.com/en/rest/security-advisories/repository-advisories#list-repository-security-advisories-for-a-repository)。新しいリリースを観測しても照会対象の配布版は固定したままなので、版の対応はレビュー時に確認する。コンテナの digest、ライセンス条件、上流と集約元の記載差は引き続き [Tier 1 の手動確認](phase1-tier1-audit.md#週次再調査の手順) の対象。
+
+この段階は手動実行。カタログ更新候補の生成と定期実行は次の段階で扱う。

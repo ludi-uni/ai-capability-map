@@ -8,16 +8,16 @@ from urllib.parse import urlencode, urlsplit, parse_qs
 from urllib.request import Request, build_opener
 try:
     from .package_identity import release_url, canonical_pypi, NoRedirect
-    from .osv_lookup import strict_json
+    from .osv_lookup import read_complete_response, strict_json
 except ImportError:
     from package_identity import release_url, canonical_pypi, NoRedirect
-    from osv_lookup import strict_json
+    from osv_lookup import read_complete_response, strict_json
 
 URL = "https://api.github.com/advisories"
 MAX_PAGES = 10
 MAX_BYTES = 8 * 1024 * 1024
 
-def next_cursor(headers, params):
+def next_cursor(headers, params, *, path="/advisories"):
     # Never follow a provider-supplied URL directly.
     link = headers.get("Link")
     if not link:
@@ -33,7 +33,7 @@ def next_cursor(headers, params):
     if len(next_links) != 1:
         raise ValueError("ambiguous pagination")
     u = urlsplit(next_links[0])
-    if u.scheme != "https" or u.netloc != "api.github.com" or u.path != "/advisories" or u.fragment:
+    if u.scheme != "https" or u.netloc != "api.github.com" or u.path != path or u.fragment:
         raise ValueError("unexpected pagination endpoint")
     q = parse_qs(u.query, strict_parsing=True, keep_blank_values=True)
     if any(q.get(k) != [str(v)] for k,v in params.items()) or set(q) != set(params) | {"after"}:
@@ -93,12 +93,8 @@ def query(ecosystem, name, version, opener=None):
                 args["after"] = cursor
             req = Request(URL+"?"+urlencode(args), headers={"Accept":"application/vnd.github+json","User-Agent":"AI-Capability-Map-research","X-GitHub-Api-Version":"2026-03-10"})
             with opener.open(req, timeout=20) as response:
-                if response.getcode() != 200:
-                    raise ValueError("unexpected HTTP status")
-                raw = response.read(MAX_BYTES+1)
+                raw = read_complete_response(response, MAX_BYTES)
                 headers = response.headers
-            if len(raw) > MAX_BYTES:
-                raise ValueError("response too large")
             page = strict_json(raw)
             if not isinstance(page,list) or len(page)>100:
                 raise ValueError("invalid advisory page")
