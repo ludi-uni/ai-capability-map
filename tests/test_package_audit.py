@@ -31,6 +31,7 @@ class PackageAuditTests(unittest.TestCase):
     def test_complete(self):
         result = self.run_audit()
         self.assertEqual(result["status"],"provider_lookup_complete")
+        self.assertNotIn("github_advisories", result)
         self.assertFalse(result["artifact_identity_verified"])
         self.assertFalse(result["enabler_identity_verified"])
         self.assertEqual(result["mapping"]["role"],"client")
@@ -38,3 +39,37 @@ class PackageAuditTests(unittest.TestCase):
     def test_incomplete(self):
         self.osv.return_value = {"complete":False,"status":"partial"}
         self.assertEqual(self.run_audit()["status"],"provider_lookup_incomplete")
+
+    def test_both_providers_use_the_registry_confirmed_target(self):
+        github = Mock(return_value={"complete": True, "status": "matches_found", "records": [{}]})
+
+        result = assess(self.rows, "e", "PyPI", "TOOL", "1.0", self.registry, self.osv, github=github)
+
+        self.assertEqual(result["status"], "provider_lookup_complete")
+        self.assertIs(result["osv"], self.osv.return_value)
+        self.assertIs(result["github_advisories"], github.return_value)
+        self.osv.assert_called_once_with("PyPI", "tool", "1.0")
+        github.assert_called_once_with("PyPI", "tool", "1.0")
+
+    def test_one_incomplete_provider_keeps_the_other_result(self):
+        github = Mock(return_value={"complete": True, "status": "matches_found", "records": [{}]})
+        for incomplete in (self.osv, github):
+            with self.subTest(provider=incomplete):
+                original = incomplete.return_value
+                incomplete.return_value = {"complete": False, "status": "partial", "records": [{}]}
+                result = assess(self.rows, "e", "PyPI", "tool", "1.0", self.registry, self.osv, github=github)
+                self.assertEqual(result["status"], "provider_lookup_incomplete")
+                self.assertIs(result["osv"], self.osv.return_value)
+                self.assertIs(result["github_advisories"], github.return_value)
+                incomplete.return_value = original
+
+    def test_registry_mismatch_blocks_both_providers(self):
+        github = Mock()
+        self.registry.return_value["registry_version"] = "2.0"
+
+        result = assess(self.rows, "e", "PyPI", "tool", "1.0", self.registry, self.osv, github=github)
+
+        self.assertEqual(result["status"], "registry_unconfirmed")
+        self.assertIsNone(result["github_advisories"])
+        self.osv.assert_not_called()
+        github.assert_not_called()

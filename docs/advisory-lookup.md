@@ -14,4 +14,14 @@ Separate opt-in/targeted PR network smoke: [controls and limitations](osv-smoke.
 
 ## GitHub provider increment
 
-Public GET /advisories with explicit reviewed scope, ecosystem pip/npm and affects=package@version. See https://docs.github.com/en/rest/security-advisories/global-advisories. No token, fixed HTTPS endpoint, no redirects, 10 pages maximum, 100 records per page, 8 MiB/page, 20s timeout. Reconstruct cursor URLs only after checking endpoint and query; strict pagination may reject legitimate provider link variations (unknown/partial). Preserve source records, ranges and withdrawal information; no independent version evaluator. Excludes malware/unreviewed. Separate provider results, no cross-provider consolidation yet. Seven synthetic tests and a separate smoke workflow for joined Playwright PyPI lookup, urllib3 historical GitHub positive and synthetic npm empty control. Smoke does not prove npm joined lookup or verified artifact identity. All new CI results pending. Previous head 175333f5: normal #28, OSV #4, registry #2 success.
+Public GET /advisories with explicit reviewed scope, ecosystem pip/npm and affects=package@version. See https://docs.github.com/en/rest/security-advisories/global-advisories. No token, fixed HTTPS endpoint, no redirects, 10 pages maximum, 100 records per page, 8 MiB/page, 20s timeout. Reconstruct cursor URLs only after checking endpoint and query; strict pagination may reject legitimate provider link variations (unknown/partial). Preserve source records, ranges and withdrawal information; no independent version evaluator. Excludes malware and unreviewed advisories.
+
+At PR #3 head `530258c`, [Validate catalog #33](https://github.com/ludi-uni/ai-capability-map/actions/runs/46789571683) passed 79 tests and catalog validation. [Joined advisory smoke #3](https://github.com/ludi-uni/ai-capability-map/actions/runs/46789571776) passed the Playwright PyPI registry-to-OSV check and the two standalone GitHub controls. The workflow uploaded [the results artifact](https://github.com/ludi-uni/ai-capability-map/actions/runs/46789571776/artifacts/15561415427).
+
+## Query both providers
+
+```sh
+python scripts/package_audit.py --github-advisories --target enabler.microsoft.playwright PyPI playwright 1.51.0
+```
+
+The command checks exact release metadata first and then queries OSV and GitHub reviewed advisories. Omitting `--github-advisories` uses OSV alone. Without `--target`, the command validates the mapping file offline. The output keeps each provider's status and records. If either requested lookup is incomplete, the command exits nonzero and preserves both reports. Reports may contain overlapping advisories and should be read separately. Completion describes the requested lookups. Artifact identity, publisher linkage, dependencies and installation safety require separate evidence.

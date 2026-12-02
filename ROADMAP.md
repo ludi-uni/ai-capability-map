@@ -63,15 +63,16 @@ GitHubを公開データの正本とし、OCIを調査・処理基盤の候補�
 - [x] 独立レビュー手順・証拠の記録
 - [ ] 独立レビュー実施
 - [x] PyPI/npm配布メタデータ照合初期実装
-- [x] 通常CI Run #24のテスト用Mock不備の修正（再検証待ち）
+- [x] 通常CI Run #24のテスト用Mock不備を修正（Run #26で再検証）
 - [x] PyPI/npm実通信スモーク試験追加
 - [x] 修正後の通常CI #26・レジストリ実通信 #1・OSV #3 PASS
 - [x] 公式文書に基づく配布候補4件・連結照合初期実装
 - [x] 連結照合オフラインCI #28 PASS
 - [x] 連結照合実通信試験追加
-- [ ] 連結実通信結果・配布元独立確認
+- [x] PyPIのレジストリ→OSV連結実通信確認（Joined advisory smoke #3）
+- [ ] 配布元の独立確認
 - [x] GitHub Advisory reviewed照合初期実装
-- [ ] GitHub Advisory CI・実通信結果確認
-- [ ] 複数情報源の統合
+- [x] GitHub Advisory CI・単体実通信結果確認（Validate catalog #33、Joined advisory smoke #3）
+- [x] レジストリ確認済みバージョンに対するOSV・GitHub Advisoryの一括照会
 - [ ] CI・審査・マージ
 - [ ] 残り候補の調査
