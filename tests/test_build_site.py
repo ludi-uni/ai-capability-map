@@ -20,6 +20,9 @@ class StaticSiteTests(unittest.TestCase):
         catalog = Catalog(root)
         self.assertEqual([r["capability"]["id"] for r in rows], sorted(catalog.capabilities))
         for row in rows:
+            capability = catalog.capabilities[row["capability"]["id"]]
+            self.assertEqual(row["capability"]["parent_id"], capability["parent_id"])
+            self.assertEqual(row["capability"]["level"], capability["level"])
             original = catalog.assessments.get(row["capability"]["id"], [])
             self.assertEqual(len(row["matches"]), len(original))
             for exported, match in zip(row["matches"], original):
@@ -32,3 +35,12 @@ class StaticSiteTests(unittest.TestCase):
         self.assertNotIn("<", payload)
         self.assertNotIn("__CATALOG__", page)
         self.assertNotIn("innerHTML", page)
+
+    def test_navigation_markup(self):
+        page = build(SCRIPTS.parent)
+        for view in ("home", "capabilities", "tools", "guide"):
+            self.assertIn(f'data-view="{view}"', page)
+        for element in ("query", "categories", "support", "outcome", "kind", "reset", "more"):
+            self.assertIn(f'id="{element}"', page)
+        self.assertIn("prefers-color-scheme:dark", page)
+        self.assertIn("textContent", page)
