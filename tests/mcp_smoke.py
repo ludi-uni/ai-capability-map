@@ -40,6 +40,9 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                     for args in ({"query": "C10"},
                                  {"query": "C10.browser-operation"},
                                  {"query": "C10", "min_support": "E1"},
+                                 {"query": "PDF"}, {"query": "OCR"},
+                                 {"query": "ベクトル検索"}, {"query": "埋め込み"},
+                                 {"query": "Playwright"},
                                  {"query": "no-such-capability-9f44"}):
                         cli = [sys.executable, str(ROOT / "scripts" / "search.py"),
                                args["query"], "--format", "json"]
