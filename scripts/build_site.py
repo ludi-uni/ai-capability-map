@@ -111,7 +111,7 @@ function shareLink(parent,kind,id,label="この項目へのリンク"){
 const recordLink=(parent,kind,id)=>{const a=append(parent,"a",id);a.href="https://github.com/ludi-uni/ai-capability-map/blob/main/data/"+kind+"/"+encodeURIComponent(id)+".json";};
 function field(dl,label,value){append(dl,"dt",label);append(dl,"dd",value||"未記録");}
 function listLinks(parent,title,kind,ids){append(parent,"h3",title);if(!ids.length){append(parent,"p","未記録");return;}const ul=append(parent,"ul","");for(const id of ids){const li=append(ul,"li","");if(kind==="sources")sourceLink(li,id);else recordLink(li,kind,id);}}
-function linkedEvidence(parent,ids,evidence){if(!ids.length){append(parent,"span","根拠未記録");return;}for(const id of ids){const p=append(parent,"p","");const e=evidence.find(x=>x.id===id);if(e)append(p,"span",levelText(e.level)+" — ");recordLink(p,"evidence",id);for(const source of evidenceSources.get(id)||[]){const line=append(parent,"p","出典： ");sourceLink(line,source);}}
+function linkedEvidence(parent,ids,evidence){if(!ids.length){append(parent,"span","根拠未記録");return;}for(const id of ids){const p=append(parent,"p","");const e=evidence.find(x=>x.id===id);if(e)append(p,"span",levelText(e.level)+" — ");recordLink(p,"evidence",id);for(const source of evidenceSources.get(id)||[]){const line=append(parent,"p","出典： ");sourceLink(line,source);}}}
 
 let view="home", category="", limit=24, selectedId="";
 const roots=data.filter(r=>r.capability.parent_id===null);
