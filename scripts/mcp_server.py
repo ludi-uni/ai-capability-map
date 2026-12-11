@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 from typing import Literal
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from capability_search import Catalog
 
 Level = Literal["E0", "E1", "E2", "E3", "E4", "E5"]
@@ -14,7 +14,7 @@ EnablerType = Literal["executor", "connector", "knowledge", "procedure",
 
 def create_server(root: Path):
     catalog = Catalog(root)
-    server = FastMCP("AI Capability Map")
+    server = MCPServer("AI Capability Map")
 
     @server.tool()
     def search_capabilities(query: str, min_support: Level | None = None,
