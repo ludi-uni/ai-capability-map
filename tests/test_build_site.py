@@ -1,0 +1,34 @@
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+from build_site import build
+from capability_search import Catalog
+
+
+class StaticSiteTests(unittest.TestCase):
+    def test_real_catalog_export(self):
+        root = SCRIPTS.parent
+        page = build(root)
+        self.assertEqual(page, build(root))
+        payload = re.search(r'<script id="catalog" type="application/json">(.*?)</script>', page).group(1)
+        rows = json.loads(payload)
+        catalog = Catalog(root)
+        self.assertEqual([r["capability"]["id"] for r in rows], sorted(catalog.capabilities))
+        for row in rows:
+            original = catalog.assessments.get(row["capability"]["id"], [])
+            self.assertEqual(len(row["matches"]), len(original))
+            for exported, match in zip(row["matches"], original):
+                ids = set(match["assessment"]["support_evidence_ids"])
+                self.assertEqual(exported["support_levels"], sorted({
+                    e["level"] for e in match["evidence"] if e["id"] in ids
+                }))
+                self.assertEqual(exported["assessment"]["outcome"], match["assessment"]["outcome"])
+                self.assertTrue(all(set(e) == {"id", "level", "subject"} for e in exported["evidence"]))
+        self.assertNotIn("<", payload)
+        self.assertNotIn("__CATALOG__", page)
+        self.assertNotIn("innerHTML", page)
