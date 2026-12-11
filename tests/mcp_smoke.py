@@ -20,10 +20,16 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                     await session.initialize()
                     tools = await session.list_tools()
                     self.assertEqual([t.name for t in tools.tools], ["search_capabilities"])
+                    schema = tools.tools[0].output_schema
+                    self.assertIsNotNone(schema, "Tool must publish an output schema")
+                    self.assertIn("results", schema["properties"])
                     result = await session.call_tool("search_capabilities",
                                                      {"query": "C10", "limit": 1})
                     self.assertFalse(result.is_error)
                     value = result.structured_content
+                    self.assertIsNotNone(value, "Expected structured MCP response")
+                    self.assertEqual(value["format_version"], "0.1.0")
+                    self.assertEqual(value["offset"], 0)
                     self.assertEqual(len(value["results"]), 1)
                     self.assertGreaterEqual(value["total"], 1)
                     if value["total"] > 1:
