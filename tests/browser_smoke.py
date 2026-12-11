@@ -47,6 +47,9 @@ def run(path):
                         ("OCR", ["C11.text-recognition"]),
                         ("ベクトル検索", ["C02.semantic-search"]),
                         ("埋め込み", ["C02.semantic-search"]),
+                        ("vector", ["C02.semantic-search"]),
+                        ("vector search", ["C02.semantic-search"]),
+                        ("vector-search", ["C02.semantic-search"]),
                         ("Playwright", ["C10.browser-operation"]),
                     ):
                         page.locator("#query").fill(query)

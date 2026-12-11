@@ -75,6 +75,9 @@ class SearchTests(unittest.TestCase):
             ("OCR", {"C11.text-recognition"}),
             ("ベクトル検索", {"C02.semantic-search"}),
             ("埋め込み", {"C02.semantic-search"}),
+            ("vector", {"C02.semantic-search"}),
+            ("vector search", {"C02.semantic-search"}),
+            ("vector-search", {"C02.semantic-search"}),
             ("Playwright", {"C10.browser-operation"}),
         ):
             with self.subTest(query=query):
@@ -84,3 +87,30 @@ class SearchTests(unittest.TestCase):
         record = next(r for r in results if r["capability"]["id"] == "C11.text-recognition")
         self.assertEqual(record["matches"], catalog.assessments.get("C11.text-recognition", []))
         self.assertEqual(catalog.search("no-such-capability-9f44"), [])
+
+    def test_exact_details_and_relations(self):
+        self.put("capabilities", {"id": "C10", "name": {"ja": "操作"}, "parent_id": None})
+        self.put("capabilities", {"id": "C10.browser", "name": {"ja": "ブラウザ操作"},
+                 "parent_id": "C10", "related_ids": ["C11.other"], "requires_ids": ["C11.other"]})
+        self.put("enablers", {"id": "enabler.unmapped", "name": {"ja": "Unmapped"}})
+        catalog = Catalog(self.root)
+        detail = catalog.get_capability("C10.browser")
+        self.assertEqual(detail["capability"]["id"], "C10.browser")
+        self.assertEqual(detail["matches"][0]["enabler"]["id"], "enabler.test")
+        self.assertIsNone(catalog.get_capability("C10.brow"))
+        self.assertEqual(catalog.get_enabler("enabler.test")["matches"][0]["capability"]["id"], "C10.browser")
+        self.assertEqual(catalog.get_enabler("enabler.unmapped")["matches"], [])
+        self.assertIsNone(catalog.get_enabler("unknown"))
+        rel = catalog.get_capability_relations("C10.browser")
+        self.assertEqual(rel["parent"]["id"], "C10")
+        self.assertEqual([x["id"] for x in rel["requires"]], ["C11.other"])
+        self.assertEqual([x["id"] for x in rel["related"]], ["C11.other"])
+        self.assertEqual(rel["children"], [])
+        root = catalog.get_capability_relations("C10")
+        self.assertEqual([x["id"] for x in root["children"]], ["C10.browser"])
+        self.assertEqual(root["requires"], [])
+        reverse = catalog.get_capability_relations("C11.other")
+        self.assertEqual([x["id"] for x in reverse["required_by"]], ["C10.browser"])
+        self.assertEqual([x["id"] for x in reverse["related_from"]], ["C10.browser"])
+        self.assertNotIn("requires_ids", reverse["recorded_fields"])
+        self.assertIsNone(catalog.get_capability_relations("unknown"))
