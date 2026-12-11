@@ -1,0 +1,30 @@
+"""Curated discovery vocabulary for the human-facing browser.
+
+Aliases are search hints, not evidence of capability support.
+Keys use exact Japanese taxonomy names; no fuzzy inference is performed.
+"""
+
+ALIASES = {
+    "ブラウザ操作": ("Web操作", "ウェブ操作", "browser automation", "Webサイトを操作", "クリック", "フォーム入力"),
+    "文書取り込み": ("PDF", "PDFを読む", "文書を読む", "document ingestion", "ファイルを読み込む"),
+    "文書・文字認識": ("OCR", "文字起こし", "画像の文字", "スキャン文書", "PDF"),
+    "外部情報検索": ("Web検索", "ウェブ検索", "ネット検索", "インターネット検索"),
+    "意味検索": ("semantic search", "ベクトル検索", "類似検索", "RAG"),
+    "データ形式変換": ("ファイル変換", "フォーマット変換", "PDF変換", "形式変換"),
+    "差分取得": ("diff", "差分確認", "変更比較"),
+    "版管理": ("version control", "Git", "バージョン管理"),
+    "シミュレーション": ("simulation", "動作シミュレーション", "回路シミュレーション"),
+    "コード生成・編集": ("プログラミング", "コーディング", "code generation"),
+    "音声認識": ("ASR", "speech recognition", "音声文字起こし"),
+    "音声生成・編集": ("TTS", "音声合成", "読み上げ"),
+    "画像生成・編集": ("画像生成", "image generation", "画像編集"),
+    "3Dモデル制作": ("3Dモデリング", "3Dモデルを作る"),
+    "文献・論文探索": ("論文検索", "文献検索", "paper search"),
+    "脆弱性検査": ("脆弱性スキャン", "vulnerability scan"),
+    "隔離実行": ("sandbox", "サンドボックス", "隔離環境"),
+    "データ可視化": ("グラフ", "チャート", "visualization"),
+}
+
+
+def aliases_for(capability):
+    return list(ALIASES.get(capability["name"]["ja"], ()))
