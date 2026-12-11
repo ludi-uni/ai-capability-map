@@ -1,7 +1,7 @@
 """Read-only AI Capability Map MCP adapter (local stdio)."""
 import argparse
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal, TypedDict
 
 from mcp.server.mcpserver import MCPServer
 from capability_search import Catalog
@@ -12,15 +12,23 @@ EnablerType = Literal["executor", "connector", "knowledge", "procedure",
                       "observer", "verifier", "runtime", "controller"]
 
 
+class SearchResponse(TypedDict):
+    format_version: str
+    total: int
+    offset: int
+    next_offset: int | None
+    results: list[dict[str, Any]]
+
+
 def create_server(root: Path):
     catalog = Catalog(root)
     server = MCPServer("AI Capability Map")
 
-    @server.tool()
+    @server.tool(structured_output=True)
     def search_capabilities(query: str, min_support: Level | None = None,
                             outcome: Outcome | None = None,
                             enabler_type: EnablerType | None = None,
-                            limit: int = 10, offset: int = 0) -> dict:
+                            limit: int = 10, offset: int = 0) -> SearchResponse:
         """Find documented capabilities and matching assessment/enabler/evidence records.
         Support evidence and recorded outcomes are not guarantees of local availability.
         A missing assessment means no recorded match, not inability.
