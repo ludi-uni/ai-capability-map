@@ -1,0 +1,41 @@
+"""Search capabilities and their documented support."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from capability_search import Catalog
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("query")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--format", choices=("text", "json"), default="text")
+    args = parser.parse_args(argv)
+    try:
+        results = Catalog(args.root).search(args.query)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        parser.exit(1, f"Catalog search error: {exc}\n")
+    if args.format == "json":
+        print(json.dumps({"format_version": "0.1.0", "results": results},
+                         ensure_ascii=True, indent=2))
+    else:
+        for result in results:
+            cap = result["capability"]
+            print(f'{cap["id"]}: {cap["name"]["ja"]} [{cap["status"]}]')
+            if not result["matches"]:
+                print("  No recorded assessments")
+            for match in result["matches"]:
+                a = match["assessment"]
+                levels = {e["id"]: e["level"] for e in match["evidence"]}
+                support = ", ".join(levels[i] for i in a["support_evidence_ids"])
+                print(f'  {match["enabler"]["id"]} | {a["id"]} | '
+                      f'support: {support} | outcome: {a["outcome"]}')
+        if not results:
+            print("No matching capabilities")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
