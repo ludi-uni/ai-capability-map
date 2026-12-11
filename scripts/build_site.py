@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from capability_search import Catalog
+from capability_search import Catalog, load_records
 from web_search_terms import aliases_for
 
 TEMPLATE = r"""<!doctype html>
@@ -28,12 +28,14 @@ h2{font-size:1.25rem}h3{font-size:1.05rem}small,.muted{color:var(--muted)}a{colo
 .categories button{text-align:left;flex:1 1 220px}.categories button[aria-pressed="true"]{border:2px solid var(--accent)}
 article p{margin:6px 0}summary{cursor:pointer;color:var(--accent)}dl{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,3fr);gap:8px 16px;margin:12px 0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:8px;overflow-wrap:anywhere}details{margin-top:8px} @media(max-width:480px){dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:8px}}
 #more{display:block;margin:auto}[hidden]{display:none!important}.pair{border-top:1px solid var(--line);padding:12px 0}
+button,select{min-height:44px}summary{padding:8px 0}article{overflow-wrap:anywhere} .item-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.item-actions a{display:inline-block;padding:8px 0}.skip{position:absolute;left:12px;top:8px;padding:10px;background:var(--panel);color:var(--ink);transform:translateY(-200%)}.skip:focus{transform:none}.categories button[aria-pressed="true"]{background:var(--accent);color:var(--panel)} @media(max-width:600px){main{padding:16px 12px}header{padding:12px}nav button{flex:1 1 42%}.hero,article,.panel{padding:14px}.categories button{flex:1 1 44%}.controls label{flex:1 1 100%}.controls select{width:100%}#more{width:100%}}
 </style>
+<a class="skip" href="#main-content">本文へ移動</a>
 <header><strong>AI Capability Map</strong> · <a href="https://github.com/ludi-uni/ai-capability-map">GitHub</a>
 <nav aria-label="メインナビゲーション">
 <button data-view="home">ホーム</button><button data-view="capabilities">能力一覧</button><button data-view="tools">ツール一覧</button><button data-view="guide">評価基準</button>
 </nav></header>
-<main>
+<main id="main-content" tabindex="-1">
 <section class="hero" id="hero"><h1 id="heading">AIに、何をさせたいですか？</h1>
 <p id="intro">必要な能力と、それを実現する手段を探す。</p>
 <label for="query">キーワード検索（やりたいこと・ツール名）</label><input id="query" type="search" placeholder="例：Web操作、PDFを読む、Playwright">
@@ -47,7 +49,7 @@ article p{margin:6px 0}summary{cursor:pointer;color:var(--accent)}dl{display:gri
 <label>実現手段<select id="kind"><option value="">指定なし</option><option value="executor">実行</option><option value="connector">接続</option><option value="knowledge">知識</option><option value="procedure">手順</option><option value="observer">観測</option><option value="verifier">検証</option><option value="runtime">実行環境</option><option value="controller">制御</option></select></label>
 </div></details><button id="reset">検索条件をリセット</button></section>
 <section id="guide" class="panel" hidden>
-<h1>評価基準 — 何を確認しているの？</h1>
+<h1 tabindex="-1">評価基準 — 何を確認しているの？</h1>
 <p>このサイトでは、AIが使える手段を探すために「どんな機能があるか」「どこまで確かめたか」「どう使えるか」を分けて記録しています。ツールに総合点を付けたり、安全性を保証したりするものではありません。</p>
 <h2>1. 根拠の水準：どこまで調べたか</h2>
 <p>例えば、ブラウザを操作できるツールを見つけた場合、公式説明に書いてあるだけなのか、実際に操作して成功条件を確認したのかでは、根拠が異なります。</p>
@@ -71,10 +73,12 @@ article p{margin:6px 0}summary{cursor:pointer;color:var(--accent)}dl{display:gri
 <p>対応OS、必要な権限、費用、ライセンス、外部通信、隔離などを確認します。実際に使う前に、対象バージョンと確認条件を照らし合わせてください。記録がないことは、利用できないという意味ではありません。</p>
 <p><a href="https://github.com/ludi-uni/ai-capability-map/blob/main/docs/capability-assessment.md">詳しい評価基準（原文）</a></p>
 </section>
-<section id="listing"><h2 id="list-heading">探索結果</h2><p id="count" role="status"></p><div id="results"></div><button id="more" hidden>さらに表示</button></section>
+<section id="listing"><h2 id="list-heading" tabindex="-1">探索結果</h2><p id="count" role="status"></p><div id="results"></div><button id="more" hidden>さらに表示</button></section>
 </main>
 <script id="catalog" type="application/json">__CATALOG__</script>
 <script id="enabler-catalog" type="application/json">__ENABLERS__</script>
+<script id="source-catalog" type="application/json">__SOURCES__</script>
+<script id="evidence-source-index" type="application/json">__EVIDENCE_SOURCES__</script>
 <script>
 "use strict";
 const data=JSON.parse(document.getElementById("catalog").textContent);
@@ -88,12 +92,28 @@ const axes={A01:"利用しやすさ",A02:"操作の自由度",A03:"結果の観�
 const operational={O01:"利用インターフェース",O02:"実行環境",O03:"配置方法",O04:"費用",O05:"ライセンス",O06:"保守状況",O07:"権限",O08:"副作用",O09:"プライバシー",O10:"隔離"};
 const levelText=l=>l+" "+(levels[l]||"");
 const typeText=t=>types[t]||t;
+const sources=new Map(JSON.parse(get("source-catalog").textContent).map(s=>[s.id,s]));
+const evidenceSources=new Map(Object.entries(JSON.parse(get("evidence-source-index").textContent)));
+function externalLink(parent,url,label){
+ if(!url)return false;
+ try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol)||u.username||u.password)return false;
+ const a=append(parent,"a",label);a.href=u.href;a.rel="noopener noreferrer";a.target="_blank";return true;}catch{return false;}
+}
+function sourceLink(parent,id){
+ const s=sources.get(id);
+ if(s&&externalLink(parent,s.url,s.name.ja)){append(parent,"span","（確認日："+s.checked_at+"）");}
+ else recordLink(parent,"sources",id);
+}
+function shareHref(kind,id){return "#"+new URLSearchParams({view:kind,id}).toString();}
+function shareLink(parent,kind,id,label="この項目へのリンク"){
+ const a=append(parent,"a",label);a.href=shareHref(kind,id);return a;
+}
 const recordLink=(parent,kind,id)=>{const a=append(parent,"a",id);a.href="https://github.com/ludi-uni/ai-capability-map/blob/main/data/"+kind+"/"+encodeURIComponent(id)+".json";};
 function field(dl,label,value){append(dl,"dt",label);append(dl,"dd",value||"未記録");}
-function listLinks(parent,title,kind,ids){append(parent,"h3",title);if(!ids.length){append(parent,"p","未記録");return;}const ul=append(parent,"ul","");for(const id of ids)recordLink(append(ul,"li",""),kind,id);}
-function linkedEvidence(parent,ids,evidence){if(!ids.length){append(parent,"span","根拠未記録");return;}for(const id of ids){const p=append(parent,"p","");const e=evidence.find(x=>x.id===id);if(e)append(p,"span",levelText(e.level)+" — ");recordLink(p,"evidence",id);}}
+function listLinks(parent,title,kind,ids){append(parent,"h3",title);if(!ids.length){append(parent,"p","未記録");return;}const ul=append(parent,"ul","");for(const id of ids){const li=append(ul,"li","");if(kind==="sources")sourceLink(li,id);else recordLink(li,kind,id);}}
+function linkedEvidence(parent,ids,evidence){if(!ids.length){append(parent,"span","根拠未記録");return;}for(const id of ids){const p=append(parent,"p","");const e=evidence.find(x=>x.id===id);if(e)append(p,"span",levelText(e.level)+" — ");recordLink(p,"evidence",id);for(const source of evidenceSources.get(id)||[]){const line=append(parent,"p","出典： ");sourceLink(line,source);}}
 
-let view="home", category="", limit=24;
+let view="home", category="", limit=24, selectedId="";
 const roots=data.filter(r=>r.capability.parent_id===null);
 const tools=new Map(JSON.parse(get("enabler-catalog").textContent).map(e=>[e.id,{enabler:e,links:[]}]));
 for(const row of data) for(const m of row.matches){
@@ -113,7 +133,7 @@ function exactFields(c){return [c.id,...Object.values(c.name),c.description||""]
 function showPair(parent,m,label){
  const p=append(parent,"div","");p.className="pair";
  const a=m.assessment;
- append(p,"strong",label);
+ shareLink(p,view==="tools"?"capabilities":"tools",view==="tools"?a.capability_id:m.enabler.id,label);
  append(p,"p","動作検証： "+(outcomes[a.outcome]||a.outcome)+" / 根拠： "+(m.support_levels.map(levelText).join(", ")||"記録なし"));
  append(p,"small","対象版： "+(a.tool_version||"未記録")+" · 確認日： "+a.checked_at);
  const d=append(p,"details","");append(d,"summary","評価の詳細");
@@ -158,13 +178,14 @@ function render(){
  get("query").placeholder=isTools?"例：Playwright、Qdrant":"例：ブラウザ、PDF、Playwright";
  const cats=get("categories");cats.replaceChildren();
  for(const r of roots){
-  const c=r.capability,n=button(cats,c.name.ja,()=>{category=category===c.id?"":c.id;limit=24;render();});
-  n.setAttribute("aria-pressed",String(category===c.id));
+  const c=r.capability,n=button(cats,c.name.ja,()=>{clearSelection();category=category===c.id?"":c.id;limit=24;render();const replacement=[...get("categories").querySelectorAll("button")].find(b=>b.dataset.category===c.id);if(replacement)replacement.focus();});
+  n.dataset.category=c.id;n.setAttribute("aria-pressed",String(category===c.id));
  }
  const root=get("results");root.replaceChildren();
  let rows=[];
  if(isTools){
   for(const t of tools.values()){
+   if(selectedId&&t.enabler.id!==selectedId)continue;
    const own=matches(toolFields(t.enabler));
    const links=t.links.filter(l=>matchPair(l.m)&&(own||matches(textFields(l.c))));
    if(get("kind").value&&!t.enabler.types.includes(get("kind").value))continue;
@@ -174,7 +195,7 @@ function render(){
   rows.sort((a,b)=>a.t.enabler.id.localeCompare(b.t.enabler.id));
  }else{
   for(const row of data){
-   const c=row.capability;if(!inCategory(c))continue;
+   const c=row.capability;if(selectedId&&c.id!==selectedId)continue;if(!inCategory(c))continue;
    const pairs=row.matches.filter(matchPair);
    if(filtered&&!pairs.length)continue;
    const own=matches(textFields(c));
@@ -188,32 +209,42 @@ function render(){
   rows.sort((a,b)=>a.rank-b.rank||a.c.id.localeCompare(b.c.id));
  }
  get("list-heading").textContent=isTools?"ツール一覧":view==="home"&&!query&&!category&&!filtered?"対応手段が記録されている能力":"能力一覧";
- get("count").textContent=rows.length+"件 · "+Math.min(limit,rows.length)+"件表示";
+ get("count").textContent=(selectedId?"個別表示 · ":"")+rows.length+"件 · "+Math.min(limit,rows.length)+"件表示";
+ if(selectedId)button(root,"一覧に戻る",()=>{selectedId="";history.replaceState(null,"", "#"+new URLSearchParams({view}).toString());render();get("list-heading").focus();});
  for(const row of rows.slice(0,limit)){
   const a=append(root,"article","");
   if(isTools){
    append(a,"h3",row.t.enabler.name.ja);append(a,"small",row.t.enabler.id+" · "+row.t.enabler.types.map(typeText).join("、"));
+   const actions=append(a,"div","");actions.className="item-actions";shareLink(actions,"tools",row.t.enabler.id);externalLink(actions,row.t.enabler.homepage,"公式サイト");
    if(row.t.enabler.description)append(a,"p",row.t.enabler.description);
    if(!row.links.length)append(a,"p","対応能力は未記録です。");
    for(const l of row.links)showPair(a,l.m,l.c.name.ja+" ("+l.c.id+")");
   }else{
    append(a,"h3",row.c.name.ja);append(a,"small",[row.c.id,row.c.name.en].filter(Boolean).join(" · "));
+   const actions=append(a,"div","");actions.className="item-actions";shareLink(actions,"capabilities",row.c.id);
    if(row.c.description)append(a,"p",row.c.description);
    if(query&&!matches(exactFields(row.c))&&matches(textFields(row.c)))append(a,"small","関連キーワードで一致");
    if(!row.pairs.length)append(a,"p","対応手段は未記録です。実現不可能という意味ではありません。");
    for(const m of row.pairs)showPair(a,m,m.enabler.name.ja);
   }
  }
- if(!rows.length){append(root,"p","該当する記録がありません。短いキーワードに変えるか、絞り込みを解除してください。");button(root,"検索条件をリセット",()=>{reset();render();});}
+ if(!rows.length){append(root,"p","該当する記録がありません。短いキーワードに変えるか、絞り込みを解除してください。");button(root,"検索条件をリセット",()=>{clearSelection();reset();render();get("query").focus();});}
  get("more").hidden=rows.length<=limit;
 }
-function reset(){category="";limit=24;for(const id of ["query","support","outcome","kind"])get(id).value="";}
-for(const n of document.querySelectorAll("[data-view]"))n.addEventListener("click",()=>{view=n.dataset.view;reset();render();});
-for(const n of document.querySelectorAll("[data-query]"))n.addEventListener("click",()=>{get("query").value=n.dataset.query;limit=24;render();});
-for(const id of ["query","support","outcome","kind"])get(id).addEventListener("input",()=>{limit=24;render();});
-get("reset").addEventListener("click",()=>{reset();render();});
+function reset(){category="";selectedId="";limit=24;for(const id of ["query","support","outcome","kind"])get(id).value="";}
+function readRoute(){
+ const p=new URLSearchParams(location.hash.slice(1)),next=p.get("view"),id=p.get("id");
+ if(!["home","capabilities","tools","guide"].includes(next))return false;
+ reset();view=next;selectedId=(view==="tools"||view==="capabilities")&&id?id:"";render();return true;
+}
+function clearSelection(){if(selectedId){selectedId="";history.replaceState(null,"","#"+new URLSearchParams({view}).toString());}}
+for(const n of document.querySelectorAll("[data-view]"))n.addEventListener("click",()=>{const next="#"+new URLSearchParams({view:n.dataset.view}).toString();if(location.hash===next){reset();render();}else location.hash=next;});
+window.addEventListener("hashchange",()=>{if(readRoute()){if(view!=="guide")get("list-heading").focus();else get("guide").querySelector("h1").focus();}else if(!location.hash){reset();view="home";render();}});
+for(const n of document.querySelectorAll("[data-query]"))n.addEventListener("click",()=>{clearSelection();get("query").value=n.dataset.query;limit=24;render();});
+for(const id of ["query","support","outcome","kind"])get(id).addEventListener("input",()=>{clearSelection();limit=24;render();});
+get("reset").addEventListener("click",()=>{clearSelection();reset();render();});
 get("more").addEventListener("click",()=>{limit+=24;render();});
-render();
+if(!readRoute())render();
 </script></html>
 """
 
@@ -228,18 +259,26 @@ def build(root):
             support = set(a["support_evidence_ids"])
             # Publish only selected structured metadata, not source documents or evidence prose.
             pairs.append({
-                "assessment": {**{k: a[k] for k in ("id", "status", "outcome", "tool_version", "checked_at", "domain_scope", "support_evidence_ids", "outcome_evidence_ids", "conditions", "ratings")}, "operational": a.get("operational", {})},
-                "enabler": {k: e[k] for k in ("id", "name", "types", "status", "source_ids", "description") if k in e},
+                "assessment": {**{k: a[k] for k in ("id", "capability_id", "status", "outcome", "tool_version", "checked_at", "domain_scope", "support_evidence_ids", "outcome_evidence_ids", "conditions", "ratings")}, "operational": a.get("operational", {})},
+                "enabler": {k: e[k] for k in ("id", "name", "types", "status", "source_ids", "description", "homepage") if k in e},
                 "support_levels": sorted({v["level"] for v in match["evidence"] if v["id"] in support}),
                 "evidence": [{k: v[k] for k in ("id", "level", "subject")} for v in match["evidence"]],
             })
         rows.append({"capability": {**{k: c[k] for k in ("id", "name", "status", "description", "parent_id", "level") if k in c}, "search_aliases": aliases_for(c)}, "matches": pairs})
     # Prevent catalog text from ending the inert JSON script element.
     payload = json.dumps(rows, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
-    enablers = [{k: e[k] for k in ("id", "name", "types", "status", "source_ids", "description") if k in e}
+    enablers = [{k: e[k] for k in ("id", "name", "types", "status", "source_ids", "description", "homepage") if k in e}
                 for _, e in sorted(catalog.enablers.items())]
     enabler_payload = json.dumps(enablers, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
-    return TEMPLATE.replace("__ENABLERS__", enabler_payload).replace("__CATALOG__", payload)
+    source_records = load_records(root, "sources")
+    sources = [{k: source[k] for k in ("id", "name", "url", "checked_at")}
+               for _, source in sorted(source_records.items())]
+    evidence_sources = {key: value["source_ids"] for key, value in sorted(catalog.evidence.items())}
+    def safe_payload(value):
+        return json.dumps(value, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
+    return (TEMPLATE.replace("__SOURCES__", safe_payload(sources))
+            .replace("__EVIDENCE_SOURCES__", safe_payload(evidence_sources))
+            .replace("__ENABLERS__", enabler_payload).replace("__CATALOG__", payload))
 
 
 def main():
