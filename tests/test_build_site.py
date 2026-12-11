@@ -7,7 +7,7 @@ from pathlib import Path
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 from build_site import build
-from capability_search import Catalog
+from capability_search import Catalog, load_records
 from web_search_terms import aliases_for
 
 
@@ -71,3 +71,26 @@ class StaticSiteTests(unittest.TestCase):
         self.assertIn("Web操作", aliases_for({"name": {"ja": "ブラウザ操作"}}))
         self.assertIn("PDFを読む", aliases_for({"name": {"ja": "文書取り込み"}}))
         self.assertEqual(aliases_for({"name": {"ja": "未知の能力"}}), [])
+
+    def test_source_index_and_record_routes(self):
+        root = SCRIPTS.parent
+        page = build(root)
+        def extract(element):
+            payload = re.search(r'<script id="' + element + r'" type="application/json">(.*?)</script>', page).group(1)
+            self.assertNotIn("<", payload)
+            return json.loads(payload)
+        sources = load_records(root, "sources")
+        self.assertEqual(extract("source-catalog"), [
+            {k: source[k] for k in ("id", "name", "url", "checked_at")}
+            for _, source in sorted(sources.items())
+        ])
+        self.assertEqual(extract("evidence-source-index"), {
+            key: value["source_ids"] for key, value in Catalog(root).evidence.items()
+        })
+        self.assertIn("function readRoute()", page)
+        self.assertIn('addEventListener("hashchange"', page)
+        self.assertIn('["http:","https:"]', page)
+        self.assertIn('rel="noopener noreferrer"', page)
+        self.assertIn('id="main-content"', page)
+        self.assertNotIn("__SOURCES__", page)
+        self.assertNotIn("__EVIDENCE_SOURCES__", page)
