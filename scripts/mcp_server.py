@@ -20,6 +20,16 @@ class SearchResponse(TypedDict):
     results: list[dict[str, Any]]
 
 
+class DetailResponse(TypedDict):
+    format_version: str
+    found: bool
+    result: dict[str, Any] | None
+
+
+def detail_response(result) -> DetailResponse:
+    return {"format_version": "0.1.0", "found": result is not None, "result": result}
+
+
 def create_server(root: Path):
     catalog = Catalog(root)
     server = MCPServer("AI Capability Map")
@@ -44,6 +54,30 @@ def create_server(root: Path):
         return {"format_version": "0.1.0", "total": len(results),
                 "offset": offset, "next_offset": end if end < len(results) else None,
                 "results": results[offset:end]}
+
+    @server.tool(structured_output=True)
+    def get_capability(capability_id: str) -> DetailResponse:
+        """Get an exact capability ID and its recorded assessments, tools and evidence.
+        Missing assessments do not imply inability or verified local availability.
+        """
+        return detail_response(catalog.get_capability(capability_id))
+
+    @server.tool(structured_output=True)
+    def get_enabler(enabler_id: str) -> DetailResponse:
+        """Get an exact enabler ID and all recorded capability assessments.
+        A found tool with no assessments is different from an unknown tool.
+        """
+        return detail_response(catalog.get_enabler(enabler_id))
+
+    @server.tool(structured_output=True)
+    def get_capability_relations(capability_id: str) -> DetailResponse:
+        """Get direct recorded hierarchy, related and prerequisite edges.
+        Parent/child taxonomy is not dependency. related_from and required_by
+        are reverse lookups of explicit records. Empty edges do not prove
+        that no dependencies exist. A null edge capability indicates a missing record.
+        No transitive or inferred links are generated.
+        """
+        return detail_response(catalog.get_capability_relations(capability_id))
 
     return server
 
