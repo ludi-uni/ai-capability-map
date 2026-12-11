@@ -21,8 +21,9 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                 async with ClientSession(read, write) as session:
                     await session.initialize()
                     tools = await session.list_tools()
-                    self.assertEqual([t.name for t in tools.tools], ["search_capabilities"])
-                    schema = tools.tools[0].output_schema
+                    self.assertEqual({t.name for t in tools.tools}, {"search_capabilities", "get_capability",
+                                     "get_enabler", "get_capability_relations"})
+                    schema = next(t.output_schema for t in tools.tools if t.name == "search_capabilities")
                     self.assertIsNotNone(schema, "Tool must publish an output schema")
                     self.assertIn("results", schema["properties"])
                     result = await session.call_tool("search_capabilities",
@@ -42,7 +43,8 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                                  {"query": "C10", "min_support": "E1"},
                                  {"query": "PDF"}, {"query": "OCR"},
                                  {"query": "ベクトル検索"}, {"query": "埋め込み"},
-                                 {"query": "Playwright"},
+                                 {"query": "Playwright"}, {"query": "vector"},
+                                 {"query": "vector search"}, {"query": "vector-search"},
                                  {"query": "no-such-capability-9f44"}):
                         cli = [sys.executable, str(ROOT / "scripts" / "search.py"),
                                args["query"], "--format", "json"]
@@ -65,6 +67,27 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                             self.assertEqual(payload["next_offset"], offset + 2)
                             offset = payload["next_offset"]
                         self.assertEqual(observed, expected)
+                    for tool_name, args, field, expected_id in (
+                        ("get_capability", {"capability_id": "C10.browser-operation"}, "capability", "C10.browser-operation"),
+                        ("get_enabler", {"enabler_id": "enabler.microsoft.playwright"}, "enabler", "enabler.microsoft.playwright"),
+                    ):
+                        response = await session.call_tool(tool_name, args)
+                        self.assertFalse(response.is_error)
+                        detail = response.structured_content
+                        self.assertTrue(detail["found"])
+                        self.assertEqual(detail["result"][field]["id"], expected_id)
+                        self.assertTrue(detail["result"]["matches"])
+                    response = await session.call_tool("get_capability_relations", {"capability_id": "C10.browser-operation"})
+                    self.assertFalse(response.is_error)
+                    self.assertTrue(response.structured_content["found"])
+                    self.assertEqual(response.structured_content["result"]["parent"]["id"], "C10")
+                    for tool_name, key in (("get_capability", "capability_id"),
+                                           ("get_enabler", "enabler_id"),
+                                           ("get_capability_relations", "capability_id")):
+                        response = await session.call_tool(tool_name, {key: "no-such-id"})
+                        self.assertFalse(response.is_error)
+                        self.assertEqual(response.structured_content,
+                                         {"format_version": "0.1.0", "found": False, "result": None})
                     invalid = await session.call_tool("search_capabilities",
                                                       {"query": "C10", "limit": 0})
                     self.assertTrue(invalid.is_error)
