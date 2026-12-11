@@ -1,0 +1,54 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+from capability_search import Catalog
+
+
+class SearchTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        for kind in ("capabilities", "assessments", "enablers", "evidence"):
+            (self.root / "data" / kind).mkdir(parents=True)
+        self.put("capabilities", {"id": "C10.browser", "name": {"ja": "ブラウザ操作", "en": "Browser operation"}, "description": "Navigate pages", "status": "draft"})
+        self.put("capabilities", {"id": "C11.other", "name": {"ja": "別能力"}, "description": "Browser related", "status": "draft"})
+        self.put("enablers", {"id": "enabler.test", "name": {"ja": "Test"}})
+        self.put("evidence", {"id": "evidence.test", "level": "E1"})
+        self.put("assessments", {"id": "assessment.test", "capability_id": "C10.browser", "enabler_id": "enabler.test", "support_evidence_ids": ["evidence.test"], "outcome_evidence_ids": [], "outcome": "not_tested"})
+
+    def put(self, kind, record):
+        (self.root / "data" / kind / (record["id"] + ".json")).write_text(
+            json.dumps(record), encoding="utf-8")
+
+    def test_search_and_join(self):
+        catalog = Catalog(self.root)
+        results = catalog.search("ＢＲＯＷＳＥＲ")
+        self.assertEqual([r["capability"]["id"] for r in results], ["C10.browser", "C11.other"])
+        match = results[0]["matches"][0]
+        self.assertEqual(match["enabler"]["id"], "enabler.test")
+        self.assertEqual(match["evidence"][0]["level"], "E1")
+        self.assertEqual(match["assessment"]["outcome"], "not_tested")
+        self.assertEqual(results[1]["matches"], [])
+        self.assertEqual(len(catalog.search("ブラウザ")), 1)
+        self.assertEqual(len(catalog.search("navigate pages")), 1)
+        self.assertEqual(len(catalog.search("C10.browser")), 1)
+        self.assertEqual(catalog.search("missing"), [])
+        with self.assertRaises(ValueError):
+            catalog.search(" ")
+
+    def test_cli(self):
+        proc = subprocess.run([sys.executable, str(SCRIPTS / "search.py"),
+                               "--root", str(self.root), "--format", "json", "C10.browser"],
+                              capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(proc.stdout)["results"][0]["capability"]["id"], "C10.browser")
+
+    def test_real_catalog(self):
+        catalog = Catalog(SCRIPTS.parent)
+        self.assertTrue(catalog.search("C10"))
