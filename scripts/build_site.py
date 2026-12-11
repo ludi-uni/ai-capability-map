@@ -25,12 +25,12 @@ h2{font-size:1.25rem}h3{font-size:1.05rem}small,.muted{color:var(--muted)}a{colo
 .controls,.categories,.quick{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .controls label{display:flex;flex-direction:column;max-width:100%}select{max-width:100%}
 .categories button{text-align:left;flex:1 1 220px}.categories button[aria-pressed="true"]{border:2px solid var(--accent)}
-article p{margin:6px 0}summary{cursor:pointer;color:var(--accent)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+article p{margin:6px 0}summary{cursor:pointer;color:var(--accent)}dl{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,3fr);gap:8px 16px;margin:12px 0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:8px;overflow-wrap:anywhere}details{margin-top:8px} @media(max-width:480px){dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:8px}}
 #more{display:block;margin:auto}[hidden]{display:none!important}.pair{border-top:1px solid var(--line);padding:12px 0}
 </style>
 <header><strong>AI Capability Map</strong> · <a href="https://github.com/ludi-uni/ai-capability-map">GitHub</a>
 <nav aria-label="メインナビゲーション">
-<button data-view="home">ホーム</button><button data-view="capabilities">能力一覧</button><button data-view="tools">実現手段一覧</button><button data-view="guide">評価基準</button>
+<button data-view="home">ホーム</button><button data-view="capabilities">能力一覧</button><button data-view="tools">ツール一覧</button><button data-view="guide">評価基準</button>
 </nav></header>
 <main>
 <section class="hero" id="hero"><h1 id="heading">AIに、何をさせたいですか？</h1>
@@ -41,11 +41,35 @@ article p{margin:6px 0}summary{cursor:pointer;color:var(--accent)}pre{white-spac
 </section>
 <section id="browse"><h2>能力領域から探す</h2><div class="categories" id="categories"></div></section>
 <section id="advanced"><details><summary>詳細な絞り込み</summary><div class="controls">
-<label>最低根拠水準<select id="support"><option value="">指定なし</option><option>E0</option><option>E1</option><option>E2</option><option>E3</option><option>E4</option><option>E5</option></select></label>
+<label>最低根拠水準<select id="support"><option value="">指定なし</option><option value="E0">E0 発見</option><option value="E1">E1 資料確認</option><option value="E2">E2 実装確認</option><option value="E3">E3 実行確認</option><option value="E4">E4 条件検証</option><option value="E5">E5 再現確認</option></select></label>
 <label>動作検証結果<select id="outcome"><option value="">指定なし</option><option value="pass">合格</option><option value="fail">不合格</option><option value="partial">部分確認</option><option value="not_tested">未検証</option></select></label>
-<label>実現手段<select id="kind"><option value="">指定なし</option><option>executor</option><option>connector</option><option>knowledge</option><option>procedure</option><option>observer</option><option>verifier</option><option>runtime</option><option>controller</option></select></label>
+<label>実現手段<select id="kind"><option value="">指定なし</option><option value="executor">実行</option><option value="connector">接続</option><option value="knowledge">知識</option><option value="procedure">手順</option><option value="observer">観測</option><option value="verifier">検証</option><option value="runtime">実行環境</option><option value="controller">制御</option></select></label>
 </div></details><button id="reset">検索条件をリセット</button></section>
-<section id="guide" class="panel" hidden><h1>評価基準</h1><p>根拠水準は個別の主張に対する証拠の水準です。動作検証結果とは別の情報です。</p><p>未検証・対応評価なしは、実行できないという意味ではありません。記録された版・条件を確認してください。</p><a href="https://github.com/ludi-uni/ai-capability-map/blob/main/docs/capability-assessment.md">評価基準の原文</a></section>
+<section id="guide" class="panel" hidden>
+<h1>評価基準 — 何を確認しているの？</h1>
+<p>このサイトでは、AIが使える手段を探すために「どんな機能があるか」「どこまで確かめたか」「どう使えるか」を分けて記録しています。ツールに総合点を付けたり、安全性を保証したりするものではありません。</p>
+<h2>1. 根拠の水準：どこまで調べたか</h2>
+<p>例えば、ブラウザを操作できるツールを見つけた場合、公式説明に書いてあるだけなのか、実際に操作して成功条件を確認したのかでは、根拠が異なります。</p>
+<table><thead><tr><th scope="col">水準</th><th scope="col">意味</th></tr></thead><tbody>
+<tr><th scope="row">E0 発見</th><td>候補の名前やURLを見つけた段階。機能は未確認。</td></tr>
+<tr><th scope="row">E1 資料確認</th><td>公式資料などに対象機能の記載を確認した。</td></tr>
+<tr><th scope="row">E2 実装確認</th><td>ソースコードや実装情報から対象機能を確認した。</td></tr>
+<tr><th scope="row">E3 実行確認</th><td>特定の環境で実行した証拠がある。</td></tr>
+<tr><th scope="row">E4 条件検証</th><td>事前に示した成功条件と実行結果を照合した。</td></tr>
+<tr><th scope="row">E5 再現確認</th><td>独立した再試験などで評価結果の再現を確認した。</td></tr>
+</tbody></table>
+<p>水準は個別の主張に対する根拠であり、ツール全体の品質点ではありません。E3以上に進むために必ずE2が必要というわけでもありません。</p>
+<h2>2. 動作検証：試した結果はどうだったか</h2>
+<dl><dt>合格</dt><dd>設定した成功条件を満たした。</dd><dt>不合格</dt><dd>設定した成功条件を満たさなかった。</dd><dt>部分確認</dt><dd>条件の一部のみ確認できた。</dd><dt>未検証</dt><dd>動作検証の結果がまだ記録されていない。</dd></dl>
+<p>例えばE1・未検証なら、資料で機能は確認したものの実行結果は未記録です。E4・不合格なら、成功条件と照合した結果が不合格だったという意味です。根拠が強いことと成功したことは別です。</p>
+<h2>3. AIからの使いやすさ：7つの観点</h2>
+<p>能力とツールの組み合わせごとに、次の観点を0〜3で記録します。未確認と対象外は点数とは別に扱います。</p>
+<dl><dt>利用しやすさ</dt><dd>人間の介入なしでCLIやAPIなどから使えるか。</dd><dt>操作の自由度</dt><dd>操作の条件や手順をどこまで指定できるか。</dd><dt>結果の観測</dt><dd>実行結果やログを取得できるか。</dd><dt>結果の検証</dt><dd>成功したか客観的・機械的に確認できるか。</dd><dt>自動化</dt><dd>許可された範囲でどこまで人間の介入なしに実行できるか。</dd><dt>連携</dt><dd>他のツールとデータや操作をつなげられるか。</dd><dt>復旧</dt><dd>失敗を検出し再試行・復元できるか。</dd></dl>
+<p>0は確認された非対応、1〜3は各観点の対応段階です。未確認は0ではありません。総合点への換算は行いません。</p>
+<h2>4. 利用条件：自分の環境で使えるか</h2>
+<p>対応OS、必要な権限、費用、ライセンス、外部通信、隔離などを確認します。実際に使う前に、対象バージョンと確認条件を照らし合わせてください。記録がないことは、利用できないという意味ではありません。</p>
+<p><a href="https://github.com/ludi-uni/ai-capability-map/blob/main/docs/capability-assessment.md">詳しい評価基準（原文）</a></p>
+</section>
 <section id="listing"><h2 id="list-heading">探索結果</h2><p id="count" role="status"></p><div id="results"></div><button id="more" hidden>さらに表示</button></section>
 </main>
 <script id="catalog" type="application/json">__CATALOG__</script>
@@ -55,6 +79,18 @@ const data=JSON.parse(document.getElementById("catalog").textContent);
 const get=id=>document.getElementById(id);
 const norm=v=>v.normalize("NFKC").toLowerCase().trim();
 const outcomes={pass:"合格",fail:"不合格",partial:"部分確認",not_tested:"未検証"};
+const levels={E0:"発見",E1:"資料確認",E2:"実装確認",E3:"実行確認",E4:"条件検証",E5:"再現確認"};
+const types={executor:"実行",connector:"接続",knowledge:"知識",procedure:"手順",observer:"観測",verifier:"検証",runtime:"実行環境",controller:"制御"};
+const statuses={draft:"暫定",active:"有効",deprecated:"非推奨"};
+const axes={A01:"利用しやすさ",A02:"操作の自由度",A03:"結果の観測",A04:"結果の検証",A05:"自動化",A06:"連携",A07:"復旧"};
+const operational={O01:"利用インターフェース",O02:"実行環境",O03:"配置方法",O04:"費用",O05:"ライセンス",O06:"保守状況",O07:"権限",O08:"副作用",O09:"プライバシー",O10:"隔離"};
+const levelText=l=>l+" "+(levels[l]||"");
+const typeText=t=>types[t]||t;
+const recordLink=(parent,kind,id)=>{const a=append(parent,"a",id);a.href="https://github.com/ludi-uni/ai-capability-map/blob/main/data/"+kind+"/"+encodeURIComponent(id)+".json";};
+function field(dl,label,value){append(dl,"dt",label);append(dl,"dd",value||"未記録");}
+function listLinks(parent,title,kind,ids){append(parent,"h3",title);if(!ids.length){append(parent,"p","未記録");return;}const ul=append(parent,"ul","");for(const id of ids)recordLink(append(ul,"li",""),kind,id);}
+function linkedEvidence(parent,ids,evidence){if(!ids.length){append(parent,"span","根拠未記録");return;}for(const id of ids){const p=append(parent,"p","");const e=evidence.find(x=>x.id===id);if(e)append(p,"span",levelText(e.level)+" — ");recordLink(p,"evidence",id);}}
+
 let view="home", category="", limit=24;
 const roots=data.filter(r=>r.capability.parent_id===null);
 const tools=new Map();
@@ -72,10 +108,37 @@ function inCategory(c){return !category||c.id===category||c.id.startsWith(catego
 function textFields(c){return [c.id,...Object.values(c.name),c.description||""];}
 function showPair(parent,m,label){
  const p=append(parent,"div","");p.className="pair";
+ const a=m.assessment;
  append(p,"strong",label);
- append(p,"p","動作検証： "+(outcomes[m.assessment.outcome]||m.assessment.outcome)+" / 根拠： "+(m.support_levels.join(", ")||"記録なし"));
- append(p,"small","対象版： "+(m.assessment.tool_version||"未記録")+" · 確認日： "+m.assessment.checked_at);
- const d=append(p,"details","");append(d,"summary","評価データを確認");append(d,"pre",JSON.stringify(m,null,2));
+ append(p,"p","動作検証： "+(outcomes[a.outcome]||a.outcome)+" / 根拠： "+(m.support_levels.map(levelText).join(", ")||"記録なし"));
+ append(p,"small","対象版： "+(a.tool_version||"未記録")+" · 確認日： "+a.checked_at);
+ const d=append(p,"details","");append(d,"summary","評価の詳細");
+ const dl=append(d,"dl","");
+ field(dl,"評価の状態",statuses[a.status]||a.status);
+ field(dl,"ツールの種類",m.enabler.types.map(typeText).join("、"));
+ field(dl,"対象バージョン",a.tool_version);
+ field(dl,"確認日",a.checked_at);
+ field(dl,"適用範囲",a.domain_scope.type==="cross-domain"?"分野横断":a.domain_scope.type==="specific"?a.domain_scope.domain_ids.join("、"):"不明");
+ field(dl,"確認条件",(a.conditions||[]).join(" / "));
+ append(d,"h3","能力に対応する根拠");linkedEvidence(d,a.support_evidence_ids,m.evidence);
+ append(d,"h3","動作検証の根拠");linkedEvidence(d,a.outcome_evidence_ids,m.evidence);
+ append(d,"h3","AIからの使いやすさ");
+ const scores=append(d,"dl","");
+ for(const [id,name] of Object.entries(axes)){
+   const v=(a.ratings||{})[id];
+   append(scores,"dt",name);
+   const dd=append(scores,"dd",!v||v.value==="unknown"?"未確認":v.value==="not_applicable"?"対象外":String(v.value)+" / 3");
+   if(v&&v.reason)append(dd,"p",v.reason);
+   if(v)linkedEvidence(dd,v.evidence_ids,m.evidence);
+ }
+ append(d,"h3","運用上の条件");
+ const ops=append(d,"dl","");
+ for(const [id,name] of Object.entries(operational)){
+   const v=(a.operational||{})[id];append(ops,"dt",name);const dd=append(ops,"dd",v?v.value:"未記録");
+   if(v)linkedEvidence(dd,v.evidence_ids,m.evidence);
+ }
+ listLinks(d,"出典レコード","sources",m.enabler.source_ids);
+ const raw=append(d,"p","元の評価レコード： ");recordLink(raw,"assessments",a.id);
 }
 function render(){
  const query=norm(get("query").value),terms=query?query.split(/\s+/):[];
@@ -86,7 +149,7 @@ function render(){
  for(const id of ["hero","advanced","listing"])get(id).hidden=isGuide;
  get("guide").hidden=!isGuide;get("browse").hidden=isGuide||isTools;get("quick").hidden=view!=="home";
  if(isGuide)return;
- get("heading").textContent=view==="home"?"AIに、何をさせたいですか？":isTools?"実現手段から探す":"能力一覧";
+ get("heading").textContent=view==="home"?"AIに、何をさせたいですか？":isTools?"ツール一覧":"能力一覧";
  get("intro").textContent=isTools?"登録されたツール・知識・手順と対応能力を確認する。":"必要な能力と、それを実現する手段を探す。";
  get("query").placeholder=isTools?"例：Playwright、Qdrant":"例：ブラウザ、PDF、Playwright";
  const cats=get("categories");cats.replaceChildren();
@@ -118,12 +181,12 @@ function render(){
   }
   rows.sort((a,b)=>a.rank-b.rank||a.c.id.localeCompare(b.c.id));
  }
- get("list-heading").textContent=isTools?"実現手段":view==="home"&&!query&&!category&&!filtered?"対応手段が記録されている能力":"能力一覧";
+ get("list-heading").textContent=isTools?"ツール一覧":view==="home"&&!query&&!category&&!filtered?"対応手段が記録されている能力":"能力一覧";
  get("count").textContent=rows.length+"件 · "+Math.min(limit,rows.length)+"件表示";
  for(const row of rows.slice(0,limit)){
   const a=append(root,"article","");
   if(isTools){
-   append(a,"h3",row.t.enabler.name.ja);append(a,"small",row.t.enabler.id+" · "+row.t.enabler.types.join(", "));
+   append(a,"h3",row.t.enabler.name.ja);append(a,"small",row.t.enabler.id+" · "+row.t.enabler.types.map(typeText).join("、"));
    for(const l of row.links)showPair(a,l.m,l.c.name.ja+" ("+l.c.id+")");
   }else{
    append(a,"h3",row.c.name.ja);append(a,"small",[row.c.id,row.c.name.en].filter(Boolean).join(" · "));
@@ -156,7 +219,7 @@ def build(root):
             support = set(a["support_evidence_ids"])
             # Publish only selected structured metadata, not source documents or evidence prose.
             pairs.append({
-                "assessment": {k: a[k] for k in ("id", "status", "outcome", "tool_version", "checked_at", "domain_scope", "support_evidence_ids", "outcome_evidence_ids")},
+                "assessment": {**{k: a[k] for k in ("id", "status", "outcome", "tool_version", "checked_at", "domain_scope", "support_evidence_ids", "outcome_evidence_ids", "conditions", "ratings")}, "operational": a.get("operational", {})},
                 "enabler": {k: e[k] for k in ("id", "name", "types", "status", "source_ids")},
                 "support_levels": sorted({v["level"] for v in match["evidence"] if v["id"] in support}),
                 "evidence": [{k: v[k] for k in ("id", "level", "subject")} for v in match["evidence"]],
