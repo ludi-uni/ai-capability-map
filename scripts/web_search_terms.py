@@ -9,7 +9,7 @@ ALIASES = {
     "文書取り込み": ("PDF", "PDFを読む", "文書を読む", "document ingestion", "ファイルを読み込む"),
     "文書・文字認識": ("OCR", "画像の文字", "スキャン文書", "PDF"),
     "外部情報検索": ("Web検索", "ウェブ検索", "ネット検索", "インターネット検索"),
-    "意味検索": ("semantic search", "ベクトル検索", "類似検索", "RAG", "埋め込み", "embedding"),
+    "意味検索": ("semantic search", "vector search", "vector-search", "ベクトル検索", "類似検索", "RAG", "埋め込み", "embedding"),
     "データ形式変換": ("ファイル変換", "フォーマット変換", "PDF変換", "形式変換"),
     "差分取得": ("diff", "差分確認", "変更比較"),
     "版管理": ("version control", "Git", "バージョン管理"),
