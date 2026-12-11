@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from capability_search import Catalog
+from capability_search import Catalog, LEVELS, OUTCOMES, ENABLER_TYPES
 
 
 def main(argv=None):
@@ -12,9 +12,14 @@ def main(argv=None):
     parser.add_argument("query")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--format", choices=("text", "json"), default="text")
+    parser.add_argument("--min-support", choices=LEVELS,
+                        help="Minimum level of at least one capability-support claim")
+    parser.add_argument("--outcome", choices=OUTCOMES)
+    parser.add_argument("--enabler-type", choices=ENABLER_TYPES)
     args = parser.parse_args(argv)
     try:
-        results = Catalog(args.root).search(args.query)
+        results = Catalog(args.root).search(args.query, min_support=args.min_support,
+                                            outcome=args.outcome, enabler_type=args.enabler_type)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(1, f"Catalog search error: {exc}\n")
     if args.format == "json":

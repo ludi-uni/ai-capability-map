@@ -23,6 +23,27 @@ def load_records(root, kind):
     return records
 
 
+OUTCOMES = ("pass", "fail", "partial", "not_tested")
+ENABLER_TYPES = ("executor", "connector", "knowledge", "procedure",
+                 "observer", "verifier", "runtime", "controller")
+LEVELS = tuple(f"E{i}" for i in range(6))
+
+
+def matches_filters(match, min_support, outcome, enabler_type):
+    assessment = match["assessment"]
+    if outcome is not None and assessment["outcome"] != outcome:
+        return False
+    if enabler_type is not None and enabler_type not in match["enabler"].get("types", []):
+        return False
+    if min_support is not None:
+        support_ids = set(assessment["support_evidence_ids"])
+        if not any(e["id"] in support_ids and e["level"] in LEVELS
+                   and LEVELS.index(e["level"]) >= LEVELS.index(min_support)
+                   for e in match["evidence"]):
+            return False
+    return True
+
+
 class Catalog:
     def __init__(self, root):
         self.capabilities = load_records(root, "capabilities")
@@ -44,7 +65,12 @@ class Catalog:
                 "evidence": [self.evidence[key] for key in sorted(ids)],
             })
 
-    def search(self, query):
+    def search(self, query, *, min_support=None, outcome=None, enabler_type=None):
+        for value, choices in ((min_support, LEVELS), (outcome, OUTCOMES),
+                               (enabler_type, ENABLER_TYPES)):
+            if value is not None and value not in choices:
+                raise ValueError(f"Invalid filter: {value}")
+        filtered = any(v is not None for v in (min_support, outcome, enabler_type))
         query = normalize(query)
         if not query:
             raise ValueError("Search query must not be empty")
@@ -60,8 +86,12 @@ class Catalog:
             rank = (0 if query == identifier else
                     1 if query in names else
                     2 if any(query in field for field in fields[:-1]) else 3)
+            support = [m for m in self.assessments.get(key, [])
+                       if matches_filters(m, min_support, outcome, enabler_type)]
+            if filtered and not support:
+                continue
             matches.append((rank, key, {
                 "capability": capability,
-                "matches": self.assessments.get(key, []),
+                "matches": support,
             }))
         return [item for _, _, item in sorted(matches, key=lambda x: x[:2])]

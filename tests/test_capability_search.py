@@ -19,7 +19,7 @@ class SearchTests(unittest.TestCase):
             (self.root / "data" / kind).mkdir(parents=True)
         self.put("capabilities", {"id": "C10.browser", "name": {"ja": "ブラウザ操作", "en": "Browser operation"}, "description": "Navigate pages", "status": "draft"})
         self.put("capabilities", {"id": "C11.other", "name": {"ja": "別能力"}, "description": "Browser related", "status": "draft"})
-        self.put("enablers", {"id": "enabler.test", "name": {"ja": "Test"}})
+        self.put("enablers", {"id": "enabler.test", "name": {"ja": "Test"}, "types": ["executor"]})
         self.put("evidence", {"id": "evidence.test", "level": "E1"})
         self.put("assessments", {"id": "assessment.test", "capability_id": "C10.browser", "enabler_id": "enabler.test", "support_evidence_ids": ["evidence.test"], "outcome_evidence_ids": [], "outcome": "not_tested"})
 
@@ -43,9 +43,24 @@ class SearchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             catalog.search(" ")
 
+    def test_filters(self):
+        self.put("evidence", {"id": "evidence.outcome", "level": "E5"})
+        self.put("assessments", {"id": "assessment.test", "capability_id": "C10.browser",
+                 "enabler_id": "enabler.test", "support_evidence_ids": ["evidence.test"],
+                 "outcome_evidence_ids": ["evidence.outcome"], "outcome": "not_tested"})
+        catalog = Catalog(self.root)
+        self.assertEqual(len(catalog.search("browser", min_support="E1",
+                         outcome="not_tested", enabler_type="executor")), 1)
+        self.assertEqual(catalog.search("browser", min_support="E2"), [])
+        self.assertEqual(catalog.search("browser", outcome="pass"), [])
+        self.assertEqual(catalog.search("browser", enabler_type="connector"), [])
+        self.assertEqual(len(catalog.search("browser")), 2)
+        with self.assertRaises(ValueError):
+            catalog.search("browser", min_support="E6")
+
     def test_cli(self):
         proc = subprocess.run([sys.executable, str(SCRIPTS / "search.py"),
-                               "--root", str(self.root), "--format", "json", "C10.browser"],
+                               "--root", str(self.root), "--format", "json", "--min-support", "E1", "C10.browser"],
                               capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(proc.stdout)["results"][0]["capability"]["id"], "C10.browser")
 
