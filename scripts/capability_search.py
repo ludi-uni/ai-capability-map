@@ -66,6 +66,54 @@ class Catalog:
                 "evidence": [self.evidence[key] for key in sorted(ids)],
             })
 
+    def get_capability(self, capability_id):
+        """Exact stable ID lookup; no inferred support or fuzzy matching."""
+        capability = self.capabilities.get(capability_id)
+        if capability is None:
+            return None
+        return {"capability": capability,
+                "matches": list(self.assessments.get(capability_id, []))}
+
+    def get_enabler(self, enabler_id):
+        """Exact lookup, including enablers without recorded assessments."""
+        enabler = self.enablers.get(enabler_id)
+        if enabler is None:
+            return None
+        matches = []
+        for capability_id in sorted(self.assessments):
+            for match in self.assessments[capability_id]:
+                if match["assessment"]["enabler_id"] == enabler_id:
+                    matches.append({"capability": self.capabilities[capability_id],
+                                    "assessment": match["assessment"],
+                                    "evidence": match["evidence"]})
+        return {"enabler": enabler, "matches": matches}
+
+    def get_capability_relations(self, capability_id):
+        """Return direct recorded edges only; hierarchy is not dependency."""
+        capability = self.capabilities.get(capability_id)
+        if capability is None:
+            return None
+
+        def resolve(ids):
+            return [{"id": key, "capability": self.capabilities.get(key)}
+                    for key in sorted(set(ids))]
+
+        parent_id = capability.get("parent_id")
+        return {
+            "capability_id": capability_id,
+            "parent": resolve([parent_id])[0] if parent_id else None,
+            "children": resolve(key for key, value in self.capabilities.items()
+                                if value.get("parent_id") == capability_id),
+            "related": resolve(capability.get("related_ids", [])),
+            "requires": resolve(capability.get("requires_ids", [])),
+            "required_by": resolve(key for key, value in self.capabilities.items()
+                                   if capability_id in value.get("requires_ids", [])),
+            "related_from": resolve(key for key, value in self.capabilities.items()
+                                    if capability_id in value.get("related_ids", [])),
+            "recorded_fields": [field for field in ("parent_id", "related_ids", "requires_ids")
+                                if field in capability],
+        }
+
     def search(self, query, *, min_support=None, outcome=None, enabler_type=None):
         for value, choices in ((min_support, LEVELS), (outcome, OUTCOMES),
                                (enabler_type, ENABLER_TYPES)):
