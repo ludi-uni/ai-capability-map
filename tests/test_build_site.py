@@ -8,6 +8,7 @@ SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 from build_site import build
 from capability_search import Catalog
+from web_search_terms import aliases_for
 
 
 class StaticSiteTests(unittest.TestCase):
@@ -23,6 +24,7 @@ class StaticSiteTests(unittest.TestCase):
             capability = catalog.capabilities[row["capability"]["id"]]
             self.assertEqual(row["capability"]["parent_id"], capability["parent_id"])
             self.assertEqual(row["capability"]["level"], capability["level"])
+            self.assertEqual(row["capability"]["search_aliases"], aliases_for(capability))
             original = catalog.assessments.get(row["capability"]["id"], [])
             self.assertEqual(len(row["matches"]), len(original))
             for exported, match in zip(row["matches"], original):
@@ -56,3 +58,16 @@ class StaticSiteTests(unittest.TestCase):
         self.assertIn("評価の詳細", page)
         self.assertIn("AIからの使いやすさ", page)
         self.assertNotIn("JSON.stringify(m", page)
+
+    def test_discovery_vocabulary_and_tool_index(self):
+        root = SCRIPTS.parent
+        page = build(root)
+        payload = re.search(r'<script id="enabler-catalog" type="application/json">(.*?)</script>', page).group(1)
+        enablers = json.loads(payload)
+        catalog = Catalog(root)
+        self.assertEqual([e["id"] for e in enablers], sorted(catalog.enablers))
+        self.assertNotIn("<", payload)
+        self.assertNotIn("__ENABLERS__", page)
+        self.assertIn("Web操作", aliases_for({"name": {"ja": "ブラウザ操作"}}))
+        self.assertIn("PDFを読む", aliases_for({"name": {"ja": "文書取り込み"}}))
+        self.assertEqual(aliases_for({"name": {"ja": "未知の能力"}}), [])
