@@ -16,3 +16,7 @@ python scripts/search.py C10 --min-support E1 --outcome not_tested --enabler-typ
 ```
 
 Filters are ANDed on the same assessment/enabler pair. A minimum support level matches when at least one referenced capability-support claim meets the threshold; unrelated rating or outcome evidence does not count. Outcome is the recorded value, not a new verification. Type is an exact enabler type. When any filter is supplied, capabilities with no matching pairs are omitted; without filters the original behavior and JSON format remain unchanged. E0–E5 are evidence levels, not rankings or guarantees.
+
+## Phase 3.3: static browser
+
+Build from the repository root with `python scripts/build_site.py --output dist/index.html`. Open the generated HTML in a browser; no server, external JavaScript or network is required. An empty query lists all capabilities. The same assessment-level filter semantics apply; JavaScript lowercase normalization approximates Python casefold for uncommon Unicode characters. The page exports selected capability and assessment metadata and evidence IDs/levels/subjects, not third-party source documents or evidence prose. JSON CLI remains the detailed interface. GitHub Pages deployment is a separate step after CI and publication review; publish only the generated output directory, not the repository root.
