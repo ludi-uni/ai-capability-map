@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from capability_search import Catalog
+from web_search_terms import aliases_for
 
 TEMPLATE = r"""<!doctype html>
 <html lang="ja"><meta charset="utf-8">
@@ -35,7 +36,7 @@ article p{margin:6px 0}summary{cursor:pointer;color:var(--accent)}dl{display:gri
 <main>
 <section class="hero" id="hero"><h1 id="heading">AIに、何をさせたいですか？</h1>
 <p id="intro">必要な能力と、それを実現する手段を探す。</p>
-<label for="query">キーワード検索</label><input id="query" type="search" placeholder="例：ブラウザ、PDF、Playwright">
+<label for="query">キーワード検索（やりたいこと・ツール名）</label><input id="query" type="search" placeholder="例：Web操作、PDFを読む、Playwright">
 <div class="quick" id="quick"><button data-query="ブラウザ">ブラウザ</button><button data-query="PDF">PDF</button><button data-query="検索">検索</button></div>
 <p class="muted">カタログは調査中です。記録の有無は、現在の環境での実行可否を保証しません。</p>
 </section>
@@ -73,6 +74,7 @@ article p{margin:6px 0}summary{cursor:pointer;color:var(--accent)}dl{display:gri
 <section id="listing"><h2 id="list-heading">探索結果</h2><p id="count" role="status"></p><div id="results"></div><button id="more" hidden>さらに表示</button></section>
 </main>
 <script id="catalog" type="application/json">__CATALOG__</script>
+<script id="enabler-catalog" type="application/json">__ENABLERS__</script>
 <script>
 "use strict";
 const data=JSON.parse(document.getElementById("catalog").textContent);
@@ -93,7 +95,7 @@ function linkedEvidence(parent,ids,evidence){if(!ids.length){append(parent,"span
 
 let view="home", category="", limit=24;
 const roots=data.filter(r=>r.capability.parent_id===null);
-const tools=new Map();
+const tools=new Map(JSON.parse(get("enabler-catalog").textContent).map(e=>[e.id,{enabler:e,links:[]}]));
 for(const row of data) for(const m of row.matches){
  if(!tools.has(m.enabler.id)) tools.set(m.enabler.id,{enabler:m.enabler,links:[]});
  tools.get(m.enabler.id).links.push({c:row.capability,m});
@@ -105,7 +107,9 @@ function matchPair(m){
  return (!o||m.assessment.outcome===o)&&(!k||m.enabler.types.includes(k))&&(!l||m.support_levels.some(e=>Number(e.slice(1))>=Number(l.slice(1))));
 }
 function inCategory(c){return !category||c.id===category||c.id.startsWith(category+".");}
-function textFields(c){return [c.id,...Object.values(c.name),c.description||""];}
+function textFields(c){return [c.id,...Object.values(c.name),c.description||"",...(c.search_aliases||[])];}
+function toolFields(e){return [e.id,...Object.values(e.name),e.description||""];}
+function exactFields(c){return [c.id,...Object.values(c.name),c.description||""];}
 function showPair(parent,m,label){
  const p=append(parent,"div","");p.className="pair";
  const a=m.assessment;
@@ -161,9 +165,11 @@ function render(){
  let rows=[];
  if(isTools){
   for(const t of tools.values()){
-   if(!matches([t.enabler.id,...Object.values(t.enabler.name)]))continue;
-   const links=t.links.filter(l=>matchPair(l.m));
-   if(links.length)rows.push({t,links});
+   const own=matches(toolFields(t.enabler));
+   const links=t.links.filter(l=>matchPair(l.m)&&(own||matches(textFields(l.c))));
+   if(get("kind").value&&!t.enabler.types.includes(get("kind").value))continue;
+   if(!links.length&&(!own||get("support").value||get("outcome").value||t.links.length&&filtered))continue;
+   rows.push({t,links});
   }
   rows.sort((a,b)=>a.t.enabler.id.localeCompare(b.t.enabler.id));
  }else{
@@ -172,11 +178,11 @@ function render(){
    const pairs=row.matches.filter(matchPair);
    if(filtered&&!pairs.length)continue;
    const own=matches(textFields(c));
-   const found=pairs.filter(m=>matches([m.enabler.id,...Object.values(m.enabler.name)]));
+   const found=pairs.filter(m=>matches(toolFields(m.enabler)));
    if(!own&&!found.length)continue;
    if(view==="home"&&!query&&!category&&!filtered&&!pairs.length)continue;
    const id=norm(c.id),names=Object.values(c.name).map(norm);
-   const rank=query===id?0:names.includes(query)?1:own?2:3;
+   const rank=query===id?0:names.includes(query)?1:matches(exactFields(c))?2:own?3:4;
    rows.push({c,pairs:own?pairs:found,rank});
   }
   rows.sort((a,b)=>a.rank-b.rank||a.c.id.localeCompare(b.c.id));
@@ -187,15 +193,18 @@ function render(){
   const a=append(root,"article","");
   if(isTools){
    append(a,"h3",row.t.enabler.name.ja);append(a,"small",row.t.enabler.id+" · "+row.t.enabler.types.map(typeText).join("、"));
+   if(row.t.enabler.description)append(a,"p",row.t.enabler.description);
+   if(!row.links.length)append(a,"p","対応能力は未記録です。");
    for(const l of row.links)showPair(a,l.m,l.c.name.ja+" ("+l.c.id+")");
   }else{
    append(a,"h3",row.c.name.ja);append(a,"small",[row.c.id,row.c.name.en].filter(Boolean).join(" · "));
    if(row.c.description)append(a,"p",row.c.description);
+   if(query&&!matches(exactFields(row.c))&&matches(textFields(row.c)))append(a,"small","関連キーワードで一致");
    if(!row.pairs.length)append(a,"p","対応手段は未記録です。実現不可能という意味ではありません。");
    for(const m of row.pairs)showPair(a,m,m.enabler.name.ja);
   }
  }
- if(!rows.length)append(root,"p","該当する記録がありません。検索条件を変更してください。");
+ if(!rows.length){append(root,"p","該当する記録がありません。短いキーワードに変えるか、絞り込みを解除してください。");button(root,"検索条件をリセット",()=>{reset();render();});}
  get("more").hidden=rows.length<=limit;
 }
 function reset(){category="";limit=24;for(const id of ["query","support","outcome","kind"])get(id).value="";}
@@ -220,14 +229,17 @@ def build(root):
             # Publish only selected structured metadata, not source documents or evidence prose.
             pairs.append({
                 "assessment": {**{k: a[k] for k in ("id", "status", "outcome", "tool_version", "checked_at", "domain_scope", "support_evidence_ids", "outcome_evidence_ids", "conditions", "ratings")}, "operational": a.get("operational", {})},
-                "enabler": {k: e[k] for k in ("id", "name", "types", "status", "source_ids")},
+                "enabler": {k: e[k] for k in ("id", "name", "types", "status", "source_ids", "description") if k in e},
                 "support_levels": sorted({v["level"] for v in match["evidence"] if v["id"] in support}),
                 "evidence": [{k: v[k] for k in ("id", "level", "subject")} for v in match["evidence"]],
             })
-        rows.append({"capability": {k: c[k] for k in ("id", "name", "status", "description", "parent_id", "level") if k in c}, "matches": pairs})
+        rows.append({"capability": {**{k: c[k] for k in ("id", "name", "status", "description", "parent_id", "level") if k in c}, "search_aliases": aliases_for(c)}, "matches": pairs})
     # Prevent catalog text from ending the inert JSON script element.
     payload = json.dumps(rows, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
-    return TEMPLATE.replace("__CATALOG__", payload)
+    enablers = [{k: e[k] for k in ("id", "name", "types", "status", "source_ids", "description") if k in e}
+                for _, e in sorted(catalog.enablers.items())]
+    enabler_payload = json.dumps(enablers, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
+    return TEMPLATE.replace("__ENABLERS__", enabler_payload).replace("__CATALOG__", payload)
 
 
 def main():

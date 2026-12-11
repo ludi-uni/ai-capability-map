@@ -38,3 +38,7 @@ Manual review after deployment: check initial home view, category selection and 
 ## Web UX: readable evaluations
 
 The tools navigation is labeled ツール一覧, covering all mapped enabler types including knowledge and procedures. Evaluation disclosures present version, date, scope, conditions, claim evidence, outcome evidence, the seven assessment axes and operational characteristics as readable fields. Missing values remain unknown; no composite score is calculated. Original record links are available for traceability. The guide explains E0–E5, outcomes and assessment axes in plain Japanese. The export includes existing assessment metadata but not source documents or evidence prose; CLI/MCP outputs are unchanged. Direct links to original external source documents and domain name resolution remain follow-ups.
+
+## Web UX 2: keyword discovery
+
+The browser adds curated search aliases for selected capabilities (e.g. Web操作, PDFを読む, OCR, RAG). These are discovery hints, not new capability mappings or verified support claims. Exact ID/name and original text matches precede alias matches in capability results. The tools view includes all registered enablers, even those without assessments, and can search by tool name, description or linked capability keywords. Evidence and outcome filters still require a matching assessment. Empty results offer a reset action. This is keyword search, not semantic or unrestricted natural-language understanding. CLI/MCP search and catalog records are unchanged. Browser smoke testing remains required.
