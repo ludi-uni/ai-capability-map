@@ -67,3 +67,20 @@ class SearchTests(unittest.TestCase):
     def test_real_catalog(self):
         catalog = Catalog(SCRIPTS.parent)
         self.assertTrue(catalog.search("C10"))
+
+    def test_shared_discovery(self):
+        catalog = Catalog(SCRIPTS.parent)
+        for query, ids in (
+            ("PDF", {"C02.document-ingestion", "C11.text-recognition"}),
+            ("OCR", {"C11.text-recognition"}),
+            ("ベクトル検索", {"C02.semantic-search"}),
+            ("埋め込み", {"C02.semantic-search"}),
+            ("Playwright", {"C10.browser-operation"}),
+        ):
+            with self.subTest(query=query):
+                results = catalog.search(query)
+                self.assertTrue(ids <= {r["capability"]["id"] for r in results})
+        results = catalog.search("OCR")
+        record = next(r for r in results if r["capability"]["id"] == "C11.text-recognition")
+        self.assertEqual(record["matches"], catalog.assessments.get("C11.text-recognition", []))
+        self.assertEqual(catalog.search("no-such-capability-9f44"), [])

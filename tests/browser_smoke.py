@@ -42,6 +42,16 @@ def run(path):
                         page.locator("#more").click()
                         expect(cards).to_have_count(min(48, len(data)))
 
+                    for query, ids in (
+                        ("PDF", ["C02.document-ingestion", "C11.text-recognition"]),
+                        ("OCR", ["C11.text-recognition"]),
+                        ("ベクトル検索", ["C02.semantic-search"]),
+                        ("埋め込み", ["C02.semantic-search"]),
+                        ("Playwright", ["C10.browser-operation"]),
+                    ):
+                        page.locator("#query").fill(query)
+                        for expected in ids:
+                            expect(cards.filter(has=page.locator("small", has_text=expected)).first).to_be_visible()
                     page.locator("#query").fill("no-such-capability-9f44")
                     expect(cards).to_have_count(0)
                     page.locator("#results button").click()

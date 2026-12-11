@@ -3,6 +3,7 @@ import json
 import unicodedata
 from collections import defaultdict
 from pathlib import Path
+from web_search_terms import aliases_for
 
 
 def normalize(value):
@@ -81,15 +82,29 @@ class Catalog:
             names = [normalize(name) for name in capability["name"].values()]
             description = normalize(capability.get("description", ""))
             fields = [identifier, *names, description]
-            if not all(any(term in field for field in fields) for term in terms):
-                continue
-            rank = (0 if query == identifier else
-                    1 if query in names else
-                    2 if any(query in field for field in fields[:-1]) else 3)
+            def contains_all(values):
+                return all(any(term in field for field in values) for term in terms)
+
+            direct = contains_all(fields)
+            own = contains_all(fields + [normalize(a) for a in aliases_for(capability)])
             support = [m for m in self.assessments.get(key, [])
                        if matches_filters(m, min_support, outcome, enabler_type)]
             if filtered and not support:
                 continue
+            found = []
+            for match in support:
+                enabler = match["enabler"]
+                tool_fields = [enabler["id"], *enabler["name"].values(),
+                               enabler.get("description", "")]
+                if contains_all([normalize(v) for v in tool_fields]):
+                    found.append(match)
+            if not own and not found:
+                continue
+            rank = (0 if query == identifier else
+                    1 if query in names else
+                    2 if direct else 3 if own else 4)
+            if not own:
+                support = found
             matches.append((rank, key, {
                 "capability": capability,
                 "matches": support,
