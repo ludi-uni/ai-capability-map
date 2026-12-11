@@ -20,3 +20,7 @@ Filters are ANDed on the same assessment/enabler pair. A minimum support level m
 ## Phase 3.3: static browser
 
 Build from the repository root with `python scripts/build_site.py --output dist/index.html`. Open the generated HTML in a browser; no server, external JavaScript or network is required. An empty query lists all capabilities. The same assessment-level filter semantics apply; JavaScript lowercase normalization approximates Python casefold for uncommon Unicode characters. The page exports selected capability and assessment metadata and evidence IDs/levels/subjects, not third-party source documents or evidence prose. JSON CLI remains the detailed interface. GitHub Pages deployment is a separate step after CI and publication review; publish only the generated output directory, not the repository root.
+
+## Phase 3.4: GitHub Pages publication
+
+After reviewing the exported metadata for publication, a repository administrator selects **Settings → Pages → Build and deployment → Source → GitHub Actions**. The `Publish capability browser` workflow builds and validates the catalog from main, uploads only `dist/`, and deploys via the `github-pages` environment. If the first push occurred before Pages was enabled, run the workflow manually from main. Check the deployment URL in the Actions environment output and smoke-test search and filters in a browser. The workflow never deploys PR branches. Keep source documents and unrelated repository files out of the output. No custom domain or paid infrastructure is required.
