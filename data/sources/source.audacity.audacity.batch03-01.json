@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.audacity.audacity.batch03-01",
+  "name": {
+    "ja": "Audacity Manual — Generate Menu"
+  },
+  "url": "https://manual.audacityteam.org/man/generate_menu.html",
+  "checked_at": "2026-12-12",
+  "version": "オンラインマニュアル",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

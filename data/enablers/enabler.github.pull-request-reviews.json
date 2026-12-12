@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.github.pull-request-reviews",
+  "name": {
+    "ja": "GitHub Pull Request Reviews"
+  },
+  "types": [
+    "connector"
+  ],
+  "source_ids": [
+    "source.github.pull-request-reviews.batch03-01"
+  ],
+  "homepage": "https://docs.github.com/en/pull-requests/reference/pull-request-reviews"
+}

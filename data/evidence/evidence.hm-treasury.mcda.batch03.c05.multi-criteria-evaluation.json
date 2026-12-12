@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.hm-treasury.mcda.batch03.c05.multi-criteria-evaluation",
+  "enabler_id": "enabler.hm-treasury.mcda",
+  "capability_id": "C05.multi-criteria-evaluation",
+  "subject": "capability-support",
+  "claim": "選択肢、基準、尺度、重み、感度を明示して多基準の比較を行う手順を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.hm-treasury.mcda.batch03-01"
+  ],
+  "tool_version": "2024-06-24",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§4 Steps for undertaking a robust and valid MCDA analysis／Swing weighting",
+    "英国の公的事業の候補を絞る段階の概要。経験者による進行と感度分析を考慮し、絞り込み後の費用便益分析の代用にはしない。"
+  ]
+}

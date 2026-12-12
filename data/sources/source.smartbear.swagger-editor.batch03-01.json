@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.smartbear.swagger-editor.batch03-01",
+  "name": {
+    "ja": "Swagger Editor"
+  },
+  "url": "https://swagger.io/open-source/swagger-editor/",
+  "checked_at": "2026-12-12",
+  "version": "Web版（版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

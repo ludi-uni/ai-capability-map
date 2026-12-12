@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.acrl.information-literacy.batch03.c01.source-evaluation",
+  "enabler_id": "enabler.acrl.information-literacy",
+  "capability_id": "C01.source-evaluation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D12.education"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.acrl.information-literacy.batch03.c01.source-evaluation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "2026-09-02",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Authority Is Constructed and Contextual — Knowledge Practices",
+    "高等教育向けの評価観点。参照するだけで資料の信頼性や事実関係は確定しない。"
+  ]
+}

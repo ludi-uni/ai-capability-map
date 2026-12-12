@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.google.sensitive-data-protection.batch03.c22.privacy-protection",
+  "enabler_id": "enabler.google.sensitive-data-protection",
+  "capability_id": "C22.privacy-protection",
+  "subject": "capability-support",
+  "claim": "テキストや表に含まれる対象情報を変換し、文字の一部または全体を置き換えるマスキングを支援する。",
+  "level": "E1",
+  "source_ids": [
+    "source.google.sensitive-data-protection.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　De-identifying sensitive data、マスキングの説明",
+    "データを取り扱う権限と処理対象の選定が必要。再識別の可能性、利用目的への適合や法的な匿名性は別に判断する。"
+  ]
+}

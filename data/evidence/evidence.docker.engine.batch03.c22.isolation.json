@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.docker.engine.batch03.c22.isolation",
+  "enabler_id": "enabler.docker.engine",
+  "capability_id": "C22.isolation",
+  "subject": "capability-support",
+  "claim": "Linuxコンテナでプロセスなどの可視範囲を分け、資源使用量を制限・計測する仕組みを提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.docker.engine.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Kernel namespaces、Control groups",
+    "Linuxのコンテナ環境が対象。共有範囲や構成により隔離は不完全になり得る。資源制限だけで他のデータへのアクセスを防ぐとはみなさない。"
+  ]
+}

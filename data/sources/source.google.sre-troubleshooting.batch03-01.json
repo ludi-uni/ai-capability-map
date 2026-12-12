@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.google.sre-troubleshooting.batch03-01",
+  "name": {
+    "ja": "Effective Troubleshooting"
+  },
+  "url": "https://sre.google/sre-book/effective-troubleshooting/",
+  "checked_at": "2026-12-12",
+  "version": "2016",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

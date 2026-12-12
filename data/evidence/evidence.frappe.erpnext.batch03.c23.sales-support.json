@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.frappe.erpnext.batch03.c23.sales-support",
+  "enabler_id": "enabler.frappe.erpnext",
+  "capability_id": "C23.sales-support",
+  "subject": "capability-support",
+  "claim": "顧客や見込み客を指定し、商品・数量・価格などの条件をまとめた見積もりを作成できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.frappe.erpnext.batch03-02"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Create a Quotation、Items",
+    "案件情報と提供条件の設定が必要。提案内容の承認、顧客との合意、受注の成立は別に確認する。"
+  ]
+}

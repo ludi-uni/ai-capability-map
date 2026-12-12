@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.ukgov.retiring-service.batch03.c15.retirement",
+  "enabler_id": "enabler.ukgov.retiring-service",
+  "capability_id": "C15.retirement",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D14.public-administration"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.ukgov.retiring-service.batch03.c15.retirement"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "2025-08-26",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Consider user needs / Telling your users",
+    "個別の法的保存義務、技術停止、データ移行又は通知到達は保証しない。"
+  ]
+}

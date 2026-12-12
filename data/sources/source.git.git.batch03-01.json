@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.git.git.batch03-01",
+  "name": {
+    "ja": "git-log"
+  },
+  "url": "https://git-scm.com/docs/git-log/2.50.0",
+  "checked_at": "2026-12-12",
+  "version": "2.50.0",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

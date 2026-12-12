@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.aws.dms",
+  "name": {
+    "ja": "AWS Database Migration Service"
+  },
+  "types": [
+    "connector"
+  ],
+  "source_ids": [
+    "source.aws.dms.batch03-01",
+    "source.aws.dms.batch03-02",
+    "source.aws.dms.batch03-03"
+  ]
+}

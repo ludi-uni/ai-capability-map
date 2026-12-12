@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.python.pathlib.batch03-01",
+  "name": {
+    "ja": "Python — pathlib: Object-oriented filesystem paths"
+  },
+  "url": "https://docs.python.org/3.12/library/pathlib.html",
+  "checked_at": "2026-12-12",
+  "version": "Python 3.12.16",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.docker.engine",
+  "name": {
+    "ja": "Docker Engine"
+  },
+  "types": [
+    "runtime"
+  ],
+  "source_ids": [
+    "source.docker.engine.batch03-01"
+  ],
+  "homepage": "https://docs.docker.com/engine/security/"
+}

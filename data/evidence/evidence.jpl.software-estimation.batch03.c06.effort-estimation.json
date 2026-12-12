@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.jpl.software-estimation.batch03.c06.effort-estimation",
+  "enabler_id": "enabler.jpl.software-estimation",
+  "capability_id": "C06.effort-estimation",
+  "subject": "capability-support",
+  "claim": "ソフトウェア規模と類似案件の生産性から開発工数を見積もる手順を示す。",
+  "level": "E1",
+  "source_ids": [
+    "source.jpl.software-estimation.batch03-01"
+  ],
+  "tool_version": "JPL D-26303 Rev. 0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§4.4.1 Convert the Software Size to Software Development Effort",
+    "過去のソフトウェア開発向け手順。掲載された生産性の数値を現在の案件に流用せず、規模の定義と類似条件を確認する。"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.stately.xstate",
+  "name": {
+    "ja": "XState"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.stately.xstate.batch03-01"
+  ],
+  "homepage": "https://stately.ai/docs/xstate/v5/transitions"
+}

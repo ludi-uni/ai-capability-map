@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.scikit-learn.scikit-learn.batch03.c02.information-classification",
+  "enabler_id": "enabler.scikit-learn.scikit-learn",
+  "capability_id": "C02.information-classification",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D02.data-science"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.scikit-learn.scikit-learn.batch03.c02.information-classification"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "1.10.0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　文書の特徴量抽出、分類器の学習とテスト文書の予測例",
+    "教師ありテキスト分類の例。別の分類体系での正解率や分類理由の説明は保証されない。"
+  ]
+}

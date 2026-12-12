@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.google.forms.batch03.c18.feedback-collection",
+  "enabler_id": "enabler.google.forms",
+  "capability_id": "C18.feedback-collection",
+  "domain_scope": {
+    "type": "unknown",
+    "domain_ids": []
+  },
+  "support_evidence_ids": [
+    "evidence.google.forms.batch03.c18.feedback-collection"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Create a new form or quiz; Review & analyze responses",
+    "フォーム公開条件と回答者への送付が必要であり、回答率、偏りの把握、回答内容の妥当性は未検証。"
+  ]
+}

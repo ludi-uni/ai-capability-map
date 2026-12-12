@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.google.docs.batch03.c16.stakeholder-coordination",
+  "enabler_id": "enabler.google.docs",
+  "capability_id": "C16.stakeholder-coordination",
+  "domain_scope": {
+    "type": "unknown",
+    "domain_ids": []
+  },
+  "support_evidence_ids": [
+    "evidence.google.docs.batch03.c16.stakeholder-coordination"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Use comments & action items",
+    "共有権限が必要であり、関係者間の合意成立又は未解決対立の解消は保証しない。"
+  ]
+}

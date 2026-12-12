@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.github.wiki",
+  "name": {
+    "ja": "GitHub Wiki"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.github.wiki.batch03-01"
+  ],
+  "homepage": "https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages"
+}

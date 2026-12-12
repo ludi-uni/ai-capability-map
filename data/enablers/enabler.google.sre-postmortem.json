@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.google.sre-postmortem",
+  "name": {
+    "ja": "Google SRE 障害振り返りガイド"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.google.sre-postmortem.batch03-01"
+  ],
+  "homepage": "https://sre.google/sre-book/postmortem-culture/"
+}

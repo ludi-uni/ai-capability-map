@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.scikit-learn.scikit-learn.batch03.c12.prediction-causal-analysis",
+  "enabler_id": "enabler.scikit-learn.scikit-learn",
+  "capability_id": "C12.prediction-causal-analysis",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D02.data-science"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.scikit-learn.scikit-learn.batch03.c12.prediction-causal-analysis"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "1.10.0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　fit、predict",
+    "予測の部分だけを支援する。要因に介入した場合の因果効果を示すものではなく、予測誤差は別途評価する。"
+  ]
+}

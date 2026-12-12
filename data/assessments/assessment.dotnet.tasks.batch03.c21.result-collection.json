@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.dotnet.tasks.batch03.c21.result-collection",
+  "enabler_id": "enabler.dotnet.tasks",
+  "capability_id": "C21.result-collection",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.dotnet.tasks.batch03.c21.result-collection"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": ".NET 10",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　WhenAll<TResult>、Remarks",
+    "全タスク成功時の集約に限定。失敗・取消し時には成功配列が得られず、個別タスクの状態確認や外部結果の照合が別途必要。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.postman.collection-runner.batch03.c13.integration-testing",
+  "enabler_id": "enabler.postman.collection-runner",
+  "capability_id": "C13.integration-testing",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.web-mobile"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.postman.collection-runner.batch03.c13.integration-testing"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Collection Runner の実行順序、条件分岐、テスト結果の記録",
+    "接続可能な試験環境と検査条件が必要。ここではHTTP APIを通じた連携に限定し、未試験のシステム全体には一般化しない。"
+  ]
+}

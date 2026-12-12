@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.microsoft.powershell.batch03.c22.unsafe-operation-prevention",
+  "enabler_id": "enabler.microsoft.powershell",
+  "capability_id": "C22.unsafe-operation-prevention",
+  "subject": "capability-support",
+  "claim": "対応している操作について、変更予定の確認や実施前の確認要求を扱う仕組みを提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.microsoft.powershell.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Using -WhatIf、Confirm の説明",
+    "この機能を正しく実装した処理に限定。全ての操作を自動的に止めたり、影響や権限を完全に評価したりする仕組みではない。"
+  ]
+}

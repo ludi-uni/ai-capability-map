@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.restic.restic.batch03-02",
+  "name": {
+    "ja": "Restoring from backup"
+  },
+  "url": "https://restic.readthedocs.io/en/stable/050_restore.html",
+  "checked_at": "2026-12-12",
+  "version": "0.20.0",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

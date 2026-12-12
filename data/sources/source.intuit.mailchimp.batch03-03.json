@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.intuit.mailchimp.batch03-03",
+  "name": {
+    "ja": "Mailchimp — Getting Started with Segments"
+  },
+  "url": "https://mailchimp.com/help/getting-started-with-segments/",
+  "checked_at": "2026-12-12",
+  "version": "Web版（版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

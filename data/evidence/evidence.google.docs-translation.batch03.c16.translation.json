@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.google.docs-translation.batch03.c16.translation",
+  "enabler_id": "enabler.google.docs-translation",
+  "capability_id": "C16.translation",
+  "subject": "capability-support",
+  "claim": "文書を選択した言語へ翻訳したコピーとして作成する機能を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.google.docs-translation.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Translate a document",
+    "Google Docs形式と対応言語が必要であり、用途・用語・地域条件への適合や訳文品質は未検証。"
+  ]
+}

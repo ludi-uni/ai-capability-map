@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.crossref.rest-api.batch03.c01.literature-search",
+  "enabler_id": "enabler.crossref.rest-api",
+  "capability_id": "C01.literature-search",
+  "domain_scope": {
+    "type": "unknown",
+    "domain_ids": []
+  },
+  "support_evidence_ids": [
+    "evidence.crossref.rest-api.batch03.c01.literature-search"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Use filter and query parameters、Be selective with fields",
+    "Crossref収録メタデータの探索に限定。本文の取得、索引の網羅性や採用判断は含まない。"
+  ]
+}

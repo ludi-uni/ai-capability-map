@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.acrl.information-literacy",
+  "name": {
+    "ja": "ACRL 情報リテラシー・フレームワーク"
+  },
+  "types": [
+    "knowledge"
+  ],
+  "source_ids": [
+    "source.acrl.information-literacy.batch03-01"
+  ],
+  "homepage": "https://www.ala.org/acrl/standards/ilframework"
+}

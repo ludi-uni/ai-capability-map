@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.google.cloud-billing.batch03.c07.cost-measurement",
+  "enabler_id": "enabler.google.cloud-billing",
+  "capability_id": "C07.cost-measurement",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.infrastructure-networking"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.google.cloud-billing.batch03.c07.cost-measurement"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Group by、利用日と請求月の違い",
+    "閲覧権限が必要。課金記録の反映遅れや利用日と請求月のずれがあり、任意の社内配賦基準への適合は未確認。"
+  ]
+}

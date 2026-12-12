@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.slsa.provenance",
+  "name": {
+    "ja": "SLSA Provenance"
+  },
+  "types": [
+    "knowledge"
+  ],
+  "source_ids": [
+    "source.slsa.provenance.batch03-01"
+  ],
+  "homepage": "https://slsa.dev/spec/v1.2/provenance"
+}

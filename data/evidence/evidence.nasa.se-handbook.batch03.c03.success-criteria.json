@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.nasa.se-handbook.batch03.c03.success-criteria",
+  "enabler_id": "enabler.nasa.se-handbook",
+  "capability_id": "C03.success-criteria",
+  "subject": "capability-support",
+  "claim": "期待する効果を測る尺度と、目的・活動・検証方法を対応付ける検証行列の考え方を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.nasa.se-handbook.batch03-01"
+  ],
+  "tool_version": "NASA/SP-2016-6105 Rev 2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§4.1.1.2.6 Measures of Effectiveness、Appendix E Validation Requirements Matrix",
+    "NASA製品の検証・妥当性確認向けであり、関係者の合意、個別の判定値、試験結果や成功達成は証明しない。"
+  ]
+}

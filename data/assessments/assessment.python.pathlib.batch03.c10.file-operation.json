@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.python.pathlib.batch03.c10.file-operation",
+  "enabler_id": "enabler.python.pathlib",
+  "capability_id": "C10.file-operation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.python.pathlib.batch03.c10.file-operation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "3.12.16",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Reading and writing files、Path.read_text、Path.write_text",
+    "対象パスの識別と権限が前提。上書き範囲、復元手段や文字コードは利用側で管理する。"
+  ]
+}

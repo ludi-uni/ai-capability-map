@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.hm-treasury.mcda",
+  "name": {
+    "ja": "Use of Multi-Criteria Decision Analysis in options appraisal of economic cases"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.hm-treasury.mcda.batch03-01"
+  ],
+  "homepage": "https://www.gov.uk/government/publications/green-book-supplementary-guidance-use-of-multi-criteria-decision-analysis/use-of-multi-criteria-decision-analysis-in-options-appraisal-of-economic-cases"
+}

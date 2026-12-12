@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.frappe.erpnext.batch03-02",
+  "name": {
+    "ja": "ERPNext — Quotation"
+  },
+  "url": "https://docs.frappe.io/erpnext/quotation",
+  "checked_at": "2026-12-12",
+  "version": "Web版（版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

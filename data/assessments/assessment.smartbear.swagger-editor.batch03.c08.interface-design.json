@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.smartbear.swagger-editor.batch03.c08.interface-design",
+  "enabler_id": "enabler.smartbear.swagger-editor",
+  "capability_id": "C08.interface-design",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.web-mobile"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.smartbear.swagger-editor.batch03.c08.interface-design"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Swagger Editor、Smart Feedback、Instant Visualization",
+    "API仕様の設計に限定。対象の仕様版や編集機能の利用条件、実装済みサービスの適合性は別途確認する。"
+  ]
+}

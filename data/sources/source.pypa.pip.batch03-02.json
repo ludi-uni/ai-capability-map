@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.pypa.pip.batch03-02",
+  "name": {
+    "ja": "pip — Dependency Resolution"
+  },
+  "url": "https://pip.pypa.io/en/stable/topics/dependency-resolution/",
+  "checked_at": "2026-12-12",
+  "version": "pip 26.3.1",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

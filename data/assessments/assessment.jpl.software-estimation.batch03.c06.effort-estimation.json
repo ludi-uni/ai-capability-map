@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.jpl.software-estimation.batch03.c06.effort-estimation",
+  "enabler_id": "enabler.jpl.software-estimation",
+  "capability_id": "C06.effort-estimation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.jpl.software-estimation.batch03.c06.effort-estimation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "JPL D-26303 Rev. 0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§4.4.1 Convert the Software Size to Software Development Effort",
+    "過去のソフトウェア開発向け手順。掲載された生産性の数値を現在の案件に流用せず、規模の定義と類似条件を確認する。"
+  ]
+}

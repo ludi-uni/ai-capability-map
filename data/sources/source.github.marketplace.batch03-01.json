@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.github.marketplace.batch03-01",
+  "name": {
+    "ja": "About using GitHub Apps"
+  },
+  "url": "https://docs.github.com/en/apps/using-github-apps/about-using-github-apps",
+  "checked_at": "2026-12-12",
+  "version": "Web版（版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

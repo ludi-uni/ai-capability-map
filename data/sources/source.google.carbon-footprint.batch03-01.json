@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.google.carbon-footprint.batch03-01",
+  "name": {
+    "ja": "Google Cloud Carbon Footprint — View Carbon Footprint data"
+  },
+  "url": "https://docs.cloud.google.com/carbon-footprint/docs/view-carbon-data",
+  "checked_at": "2026-12-12",
+  "version": "2026-12-10 更新",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

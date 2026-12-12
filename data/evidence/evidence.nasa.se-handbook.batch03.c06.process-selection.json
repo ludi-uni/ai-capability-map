@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.nasa.se-handbook.batch03.c06.process-selection",
+  "enabler_id": "enabler.nasa.se-handbook",
+  "capability_id": "C06.process-selection",
+  "subject": "capability-support",
+  "claim": "プロジェクトの特性とリスクに合わせて要求・手順の適用を調整し、変更と承認を記録する手順を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.nasa.se-handbook.batch03-01"
+  ],
+  "tool_version": "NASA/SP-2016-6105 Rev 2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§3.11 Tailoring and Customization of NPR 7123.1 Requirements",
+    "NASAのNPR要求のtailoring向けであり、任意の手順省略、選択の有効性、他組織での承認やリスク受容を保証しない。"
+  ]
+}

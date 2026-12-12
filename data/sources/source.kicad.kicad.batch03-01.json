@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.kicad.kicad.batch03-01",
+  "name": {
+    "ja": "KiCad 9.0 — Schematic Editor"
+  },
+  "url": "https://docs.kicad.org/9.0/en/eeschema/eeschema.html",
+  "checked_at": "2026-12-12",
+  "version": "マニュアルの基準版 9.0.9",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

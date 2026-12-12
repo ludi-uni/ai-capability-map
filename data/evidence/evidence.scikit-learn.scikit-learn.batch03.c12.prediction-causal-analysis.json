@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.scikit-learn.scikit-learn.batch03.c12.prediction-causal-analysis",
+  "enabler_id": "enabler.scikit-learn.scikit-learn",
+  "capability_id": "C12.prediction-causal-analysis",
+  "subject": "capability-support",
+  "claim": "説明変数と目的変数から回帰モデルを学習し、新たな入力に対する数値を予測できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.scikit-learn.scikit-learn.batch03-03"
+  ],
+  "tool_version": "1.10.0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　fit、predict",
+    "予測の部分だけを支援する。要因に介入した場合の因果効果を示すものではなく、予測誤差は別途評価する。"
+  ]
+}

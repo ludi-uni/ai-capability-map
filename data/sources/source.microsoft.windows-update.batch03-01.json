@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.microsoft.windows-update.batch03-01",
+  "name": {
+    "ja": "Microsoft Learn — Windows client updates, channels, and tools"
+  },
+  "url": "https://learn.microsoft.com/en-us/windows/deployment/update/get-started-updates-channels-tools",
+  "checked_at": "2026-12-12",
+  "version": "2026-11-06 更新",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

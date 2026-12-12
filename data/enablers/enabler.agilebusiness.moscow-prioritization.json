@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.agilebusiness.moscow-prioritization",
+  "name": {
+    "ja": "What is MoSCoW Prioritization?"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.agilebusiness.moscow-prioritization.batch03-01"
+  ],
+  "homepage": "https://www.agilebusiness.org/resource/what-is-moscow-prioritization/"
+}

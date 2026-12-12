@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.nist.baldrige.batch03.c18.self-assessment",
+  "enabler_id": "enabler.nist.baldrige",
+  "capability_id": "C18.self-assessment",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.management-strategy"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.nist.baldrige.batch03.c18.self-assessment"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "2013-08-29",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Seven steps 1-7",
+    "Baldrige基準向けの自己評価であり、独立保証、客観性又は基準充足の結論は未検証。"
+  ]
+}

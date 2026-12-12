@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.python.socket",
+  "name": {
+    "ja": "Python socket"
+  },
+  "types": [
+    "connector"
+  ],
+  "source_ids": [
+    "source.python.socket.batch03-01"
+  ],
+  "homepage": "https://docs.python.org/3.12/library/socket.html"
+}

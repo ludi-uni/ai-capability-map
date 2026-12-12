@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.dotnet.tasks.batch03.c21.cancellation",
+  "enabler_id": "enabler.dotnet.tasks",
+  "capability_id": "C21.cancellation",
+  "subject": "capability-support",
+  "claim": "CancellationTokenSource は token の全コピーへキャンセル要求を送信し、各リスナーが適切に応答する協調的キャンセルを提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.dotnet.tasks.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Cancellation in Managed Threads",
+    "停止要求の通知に限定。受け取り側の協調が必要で、要求の受理や停止完了の確認、既存の副作用の取消しは別に扱う。"
+  ]
+}

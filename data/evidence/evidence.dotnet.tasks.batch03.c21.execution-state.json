@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.dotnet.tasks.batch03.c21.execution-state",
+  "enabler_id": "enabler.dotnet.tasks",
+  "capability_id": "C21.execution-state",
+  "subject": "capability-support",
+  "claim": "TaskStatus は Task の現段階を表し、Created、WaitingToRun、Running、RanToCompletion、Canceled、Faulted などを区別する。",
+  "level": "E1",
+  "source_ids": [
+    "source.dotnet.tasks.batch03-02"
+  ],
+  "tool_version": ".NET 10",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Fields",
+    "参照時点のタスクの状態に限定。遷移の履歴、時刻や理由は別途記録する必要がある。"
+  ]
+}

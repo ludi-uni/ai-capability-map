@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.ffmpeg.ffmpeg.batch03.c09.video-editing",
+  "enabler_id": "enabler.ffmpeg.ffmpeg",
+  "capability_id": "C09.video-editing",
+  "subject": "capability-support",
+  "claim": "単色映像を生成し、映像の時間範囲を切り出す処理や、複数の区間をつなぐ処理を構成できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.ffmpeg.ffmpeg.batch03-01"
+  ],
+  "tool_version": "8.0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　フィルター文書内の color、trim、concat",
+    "映像の生成・編集処理の一部。区間の時刻、形式、音声の同期や出力品質は別に検査する。"
+  ]
+}

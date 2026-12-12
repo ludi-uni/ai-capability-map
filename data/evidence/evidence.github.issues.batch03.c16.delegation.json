@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.github.issues.batch03.c16.delegation",
+  "enabler_id": "enabler.github.issues",
+  "capability_id": "C16.delegation",
+  "subject": "capability-support",
+  "claim": "IssueまたはPull Requestに担当者を割り当て、誰が作業するかを明示する機能を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.github.issues.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　About issue and pull request assignees",
+    "書込権限と対象リポジトリが必要であり、担当者の受諾、権限移管、完了条件の充足は未検証。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.psf.requests.batch03-01",
+  "name": {
+    "ja": "Requests — Quickstart"
+  },
+  "url": "https://requests.readthedocs.io/en/latest/user/quickstart/",
+  "checked_at": "2026-12-12",
+  "version": "Requests 2.34.2",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

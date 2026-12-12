@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.acrl.information-literacy.batch03.c01.source-evaluation",
+  "enabler_id": "enabler.acrl.information-literacy",
+  "capability_id": "C01.source-evaluation",
+  "subject": "capability-support",
+  "claim": "作成主体の専門性や立場、情報の出所と利用目的を照合して信頼性を検討する観点を示す。",
+  "level": "E1",
+  "source_ids": [
+    "source.acrl.information-literacy.batch03-01"
+  ],
+  "tool_version": "2026-09-02",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Authority Is Constructed and Contextual — Knowledge Practices",
+    "高等教育向けの評価観点。参照するだけで資料の信頼性や事実関係は確定しない。"
+  ]
+}

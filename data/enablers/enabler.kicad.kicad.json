@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.kicad.kicad",
+  "name": {
+    "ja": "KiCad Schematic Editor"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.kicad.kicad.batch03-01"
+  ],
+  "homepage": "https://docs.kicad.org/9.0/en/eeschema/eeschema.html"
+}

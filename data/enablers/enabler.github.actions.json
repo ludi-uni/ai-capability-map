@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.github.actions",
+  "name": {
+    "ja": "GitHub Actions"
+  },
+  "types": [
+    "controller"
+  ],
+  "source_ids": [
+    "source.github.actions.batch03-01"
+  ],
+  "homepage": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+}

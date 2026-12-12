@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.python.socket.batch03.c10.network-operation",
+  "enabler_id": "enabler.python.socket",
+  "capability_id": "C10.network-operation",
+  "subject": "capability-support",
+  "claim": "ソケットによる通信で、接続やデータの送受信を扱うインターフェースを提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.python.socket.batch03-01"
+  ],
+  "tool_version": "3.12.16",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Socket Objects、connect、send、recv",
+    "対象の通信方式やOS、許可された接続範囲に依存する。配送や相手側処理の完了は別の確認対象。"
+  ]
+}

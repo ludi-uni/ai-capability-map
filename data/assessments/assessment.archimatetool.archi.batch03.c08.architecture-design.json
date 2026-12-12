@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.archimatetool.archi.batch03.c08.architecture-design",
+  "enabler_id": "enabler.archimatetool.archi",
+  "capability_id": "C08.architecture-design",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.archimatetool.archi.batch03.c08.architecture-design"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "5.12.0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Creating a New View、Viewpoints",
+    "モデルの作成・表現を支援する。設計判断、要求との整合性や実装の妥当性を自動で保証しない。"
+  ]
+}

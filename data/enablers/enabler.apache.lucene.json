@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.apache.lucene",
+  "name": {
+    "ja": "Apache Lucene"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.apache.lucene.batch03-01"
+  ],
+  "homepage": "https://lucene.apache.org/core/9_12_1/core/org/apache/lucene/index/IndexWriter.html"
+}

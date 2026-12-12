@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.moodle.lesson",
+  "name": {
+    "ja": "Moodle Lesson"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.moodle.lesson.batch03-01"
+  ],
+  "homepage": "https://docs.moodle.org/501/en/Lesson_activity"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.nasa.se-handbook.batch03.c03.requirements-tracing",
+  "enabler_id": "enabler.nasa.se-handbook",
+  "capability_id": "C03.requirements-tracing",
+  "subject": "capability-support",
+  "claim": "要求・親子要求・設計文書・試験計画の双方向追跡を記録する工程の参照枠を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.nasa.se-handbook.batch03-02"
+  ],
+  "tool_version": "NASA/SP-2016-6105 Rev 2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§6.2.1.2.2–3 Requirements Management、Traceability",
+    "NASAの要求管理向けであり、未記録の関係を推定したり、変更影響の完全性や成果物の正しさを保証しない。"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.github.rulesets.batch03.c17.policy-management",
+  "enabler_id": "enabler.github.rulesets",
+  "capability_id": "C17.policy-management",
+  "subject": "capability-support",
+  "claim": "リポジトリのブランチまたはタグに適用する規則セットを作成、変更、監視する機能を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.github.rulesets.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　About rulesets; Managing rulesets",
+    "リポジトリ権限と対象プランに依存し、組織規則全般の版・発効・周知状態を管理できることは未検証。"
+  ]
+}

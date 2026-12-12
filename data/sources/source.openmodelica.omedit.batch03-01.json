@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.openmodelica.omedit.batch03-01",
+  "name": {
+    "ja": "OMEdit — OpenModelica Connection Editor"
+  },
+  "url": "https://openmodelica.org/doc/OpenModelicaUsersGuide/v1.27.1/omedit.html",
+  "checked_at": "2026-12-12",
+  "version": "OpenModelica User’s Guide 1.27.1",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

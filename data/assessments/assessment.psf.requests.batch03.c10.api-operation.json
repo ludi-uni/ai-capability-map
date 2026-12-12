@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.psf.requests.batch03.c10.api-operation",
+  "enabler_id": "enabler.psf.requests",
+  "capability_id": "C10.api-operation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.web-mobile"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.psf.requests.batch03.c10.api-operation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "2.34.2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Make a Request、Response Status Codes、JSON Response Content",
+    "HTTPを使うAPIの呼び出しに限定。対象サービスの利用権限や応答内容が業務上の成功を意味するかは別に確認する。"
+  ]
+}

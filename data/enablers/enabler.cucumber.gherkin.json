@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.cucumber.gherkin",
+  "name": {
+    "ja": "Gherkin シナリオ記述ガイド"
+  },
+  "types": [
+    "knowledge"
+  ],
+  "source_ids": [
+    "source.cucumber.gherkin.batch03-01"
+  ],
+  "homepage": "https://cucumber.io/docs/gherkin/reference/"
+}

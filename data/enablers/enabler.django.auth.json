@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.django.auth",
+  "name": {
+    "ja": "Django 認証システム"
+  },
+  "types": [
+    "controller"
+  ],
+  "source_ids": [
+    "source.django.auth.batch03-01"
+  ],
+  "homepage": "https://docs.djangoproject.com/en/5.2/topics/auth/default/"
+}

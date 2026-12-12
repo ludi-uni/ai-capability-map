@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.wipo.ip-audit.batch03.c17.legal-contract-ip",
+  "enabler_id": "enabler.wipo.ip-audit",
+  "capability_id": "C17.legal-contract-ip",
+  "subject": "capability-support",
+  "claim": "知的財産と関連文書、契約、所有や利用の権利を棚卸しして対応付ける際の確認項目と進め方を示す。",
+  "level": "E1",
+  "source_ids": [
+    "source.wipo.ip-audit.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Inventory; Ownership and other rights",
+    "法的助言又は権利の有効性判断ではなく、個別の法令・契約解釈と義務充足は未検証。"
+  ]
+}

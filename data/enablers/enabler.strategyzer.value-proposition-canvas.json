@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.strategyzer.value-proposition-canvas",
+  "name": {
+    "ja": "Value Proposition Canvas"
+  },
+  "types": [
+    "knowledge"
+  ],
+  "source_ids": [
+    "source.strategyzer.value-proposition-canvas.batch03-01"
+  ],
+  "homepage": "https://www.strategyzer.com/library/the-value-proposition-canvas"
+}

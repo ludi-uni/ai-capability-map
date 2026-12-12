@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.moodle.lesson.batch03.c16.education",
+  "enabler_id": "enabler.moodle.lesson",
+  "capability_id": "C16.education",
+  "subject": "capability-support",
+  "claim": "教材の提示と設問を組み合わせ、学習者の回答に応じて次のページを分岐させる演習を構成できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.moodle.lesson.batch03-01"
+  ],
+  "tool_version": "5.1",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　What is the Lesson activity?、How does it work?／Student view",
+    "コースの編集権限と教材が必要。演習の成績だけで実務上の習得を認定しない。"
+  ]
+}

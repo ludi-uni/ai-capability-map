@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.github.marketplace.batch03.c18.capability-discovery",
+  "enabler_id": "enabler.github.marketplace",
+  "capability_id": "C18.capability-discovery",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.github.marketplace.batch03.c18.capability-discovery"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Finding GitHub Apps",
+    "候補の導入、実行、権限付与又は実能力の確認は行わず、Marketplace外の手段全般を網羅するものではない。"
+  ]
+}

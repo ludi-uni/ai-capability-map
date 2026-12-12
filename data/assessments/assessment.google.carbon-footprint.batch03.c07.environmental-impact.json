@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.google.carbon-footprint.batch03.c07.environmental-impact",
+  "enabler_id": "enabler.google.carbon-footprint",
+  "capability_id": "C07.environmental-impact",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.infrastructure-networking",
+      "D08.environment"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.google.carbon-footprint.batch03.c07.environmental-impact"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Carbon emissions by project",
+    "対象の請求先と対応サービスに限定。個別の報告は第三者保証を受けたものとは扱わず、製品全体や排出以外の負荷を含まない。"
+  ]
+}

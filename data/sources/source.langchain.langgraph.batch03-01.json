@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.langchain.langgraph.batch03-01",
+  "name": {
+    "ja": "LangGraph — Memory overview"
+  },
+  "url": "https://docs.langchain.com/oss/python/langgraph/memory",
+  "checked_at": "2026-12-12",
+  "version": "Python版オンラインガイド",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

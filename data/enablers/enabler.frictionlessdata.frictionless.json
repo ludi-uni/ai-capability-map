@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.frictionlessdata.frictionless",
+  "name": {
+    "ja": "Frictionless Framework"
+  },
+  "types": [
+    "verifier"
+  ],
+  "source_ids": [
+    "source.frictionlessdata.frictionless.batch03-01"
+  ],
+  "homepage": "https://framework.frictionlessdata.io/docs/guides/validating-data.html"
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.github.rulesets.batch03-01",
+  "name": {
+    "ja": "Managing rulesets for a repository"
+  },
+  "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets",
+  "checked_at": "2026-12-12",
+  "version": "Web版（版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

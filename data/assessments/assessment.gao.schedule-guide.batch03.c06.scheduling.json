@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.gao.schedule-guide.batch03.c06.scheduling",
+  "enabler_id": "enabler.gao.schedule-guide",
+  "capability_id": "C06.scheduling",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.management-strategy"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.gao.schedule-guide.batch03.c06.scheduling"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "GAO-16-89G",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Best Practice 4 Establishing the Duration of All Activities／Calendars",
+    "米国政府プログラムの統合工程表向けであり、期限達成、日程の現実性、資源可用性や将来の完了を保証しない。"
+  ]
+}

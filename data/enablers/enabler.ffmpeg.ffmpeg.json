@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.ffmpeg.ffmpeg",
+  "name": {
+    "ja": "FFmpeg"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.ffmpeg.ffmpeg.batch03-01"
+  ],
+  "homepage": "https://github.com/FFmpeg/FFmpeg/blob/n8.0/doc/filters.texi"
+}

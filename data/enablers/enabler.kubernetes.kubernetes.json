@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.kubernetes.kubernetes",
+  "name": {
+    "ja": "Kubernetes"
+  },
+  "types": [
+    "controller"
+  ],
+  "source_ids": [
+    "source.kubernetes.kubernetes.batch03-01",
+    "source.kubernetes.kubernetes.batch03-02"
+  ]
+}

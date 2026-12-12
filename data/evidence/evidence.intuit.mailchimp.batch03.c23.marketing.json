@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.intuit.mailchimp.batch03.c23.marketing",
+  "enabler_id": "enabler.intuit.mailchimp",
+  "capability_id": "C23.marketing",
+  "subject": "capability-support",
+  "claim": "メール施策の対象者と内容を設定し、開封やクリックなどを測定するための設定を管理できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.intuit.mailchimp.batch03-02"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　配信先の選択、メール内容の作成、追跡設定",
+    "メール施策に限定。実際の配信には必要な同意・権限と送信操作が別途必要で、売上への因果効果は未確認。"
+  ]
+}

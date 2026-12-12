@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.python.json.batch03.c09.structured-data-generation",
+  "enabler_id": "enabler.python.json",
+  "capability_id": "C09.structured-data-generation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.python.json.batch03.c09.structured-data-generation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "3.12.16",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Basic Usage、dump、dumps",
+    "構造化した値の直列化に限定。規格外の数値の扱いや利用側のスキーマ・意味上の制約は別途確認する。"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.mrdoob.threejs",
+  "name": {
+    "ja": "Three.js"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.mrdoob.threejs.batch03-01"
+  ],
+  "homepage": "https://threejs.org/docs/pages/BoxGeometry.html"
+}

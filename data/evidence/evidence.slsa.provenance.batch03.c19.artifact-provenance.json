@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.slsa.provenance.batch03.c19.artifact-provenance",
+  "enabler_id": "enabler.slsa.provenance",
+  "capability_id": "C19.artifact-provenance",
+  "subject": "capability-support",
+  "claim": "ビルド成果物の由来をソースへ、ソースの由来を変更履歴へたどるための来歴情報の区分を示す。",
+  "level": "E1",
+  "source_ids": [
+    "source.slsa.provenance.batch03-01"
+  ],
+  "tool_version": "v1.2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Provenance、Build provenance と Source provenance",
+    "来歴を記述するための仕様知識。情報の収集・署名・内容の検証は別途必要。"
+  ]
+}

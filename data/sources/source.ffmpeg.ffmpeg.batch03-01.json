@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.ffmpeg.ffmpeg.batch03-01",
+  "name": {
+    "ja": "FFmpeg Filters Documentation"
+  },
+  "url": "https://github.com/FFmpeg/FFmpeg/blob/n8.0/doc/filters.texi",
+  "checked_at": "2026-12-12",
+  "version": "n8.0",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.psf.requests",
+  "name": {
+    "ja": "Requests"
+  },
+  "types": [
+    "connector"
+  ],
+  "source_ids": [
+    "source.psf.requests.batch03-01"
+  ],
+  "homepage": "https://requests.readthedocs.io/en/latest/user/quickstart/"
+}

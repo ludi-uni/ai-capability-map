@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.iterative.dvc.batch03.c13.reproducibility",
+  "enabler_id": "enabler.iterative.dvc",
+  "capability_id": "C13.reproducibility",
+  "subject": "capability-support",
+  "claim": "記録されたデータ処理パイプラインの依存関係から、結果の再生成に必要な段階を順に処理できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.iterative.dvc.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Description、再実行の対象と依存グラフ",
+    "再現性検証のうち再実施を支援する。保存済み結果の再利用や入力・環境の差を確認し、結果の一致基準は別途適用する。"
+  ]
+}

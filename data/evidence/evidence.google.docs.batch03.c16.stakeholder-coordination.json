@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.google.docs.batch03.c16.stakeholder-coordination",
+  "enabler_id": "enabler.google.docs",
+  "capability_id": "C16.stakeholder-coordination",
+  "subject": "capability-support",
+  "claim": "コメント、返信、アクション項目を関係者に割り当て、議論の終了を記録する機能を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.google.docs.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Use comments & action items",
+    "共有権限が必要であり、関係者間の合意成立又は未解決対立の解消は保証しない。"
+  ]
+}

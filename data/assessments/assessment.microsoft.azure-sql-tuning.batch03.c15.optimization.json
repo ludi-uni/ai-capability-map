@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.microsoft.azure-sql-tuning.batch03.c15.optimization",
+  "enabler_id": "enabler.microsoft.azure-sql-tuning",
+  "capability_id": "C15.optimization",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.infrastructure-networking"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.microsoft.azure-sql-tuning.batch03.c15.optimization"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Automatic tuning options、CREATE INDEX の効果検証",
+    "対応するAzure SQL Databaseで自動調整を有効にした場合の機能。検証には実際の負荷が必要で、本調査では設定や変更を行っていない。"
+  ]
+}

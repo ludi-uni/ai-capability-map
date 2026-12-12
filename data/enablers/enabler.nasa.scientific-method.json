@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.nasa.scientific-method",
+  "name": {
+    "ja": "The scientific method and climate change: How scientists know"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.nasa.scientific-method.batch03-01"
+  ],
+  "homepage": "https://science.nasa.gov/earth/climate-change/the-scientific-method-and-climate-change-how-scientists-know/"
+}

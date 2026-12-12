@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.openjs.node-red",
+  "name": {
+    "ja": "Node-RED"
+  },
+  "types": [
+    "connector"
+  ],
+  "source_ids": [
+    "source.openjs.node-red.batch03-01"
+  ],
+  "homepage": "https://nodered.org/docs/user-guide/editor/workspace/wires"
+}

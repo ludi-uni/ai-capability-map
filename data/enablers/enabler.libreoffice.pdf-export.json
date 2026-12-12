@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.libreoffice.pdf-export",
+  "name": {
+    "ja": "LibreOffice PDF Export"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.libreoffice.pdf-export.batch03-01"
+  ],
+  "homepage": "https://help.libreoffice.org/latest/en-US/text/shared/01/ref_pdf_export_general.html"
+}

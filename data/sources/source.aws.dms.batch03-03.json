@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.aws.dms.batch03-03",
+  "name": {
+    "ja": "Enabling and working with premigration assessments for a task"
+  },
+  "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Tasks.AssessmentReport.html",
+  "checked_at": "2026-12-12",
+  "version": "Web版（版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

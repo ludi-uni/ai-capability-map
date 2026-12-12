@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.aws.dms.batch03.c20.system-integration",
+  "enabler_id": "enabler.aws.dms",
+  "capability_id": "C20.system-integration",
+  "subject": "capability-support",
+  "claim": "対応する二つのデータストアに対し、各方向の変更を反映する二つのタスクを構成して双方向のデータ連携を行える。",
+  "level": "E1",
+  "source_ids": [
+    "source.aws.dms.batch03-02"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Bidirectional replication",
+    "対象ストアと設定に制限があり、競合の検出・解消は含まない。システム全体の一貫性や障害時の挙動は未確認。"
+  ]
+}

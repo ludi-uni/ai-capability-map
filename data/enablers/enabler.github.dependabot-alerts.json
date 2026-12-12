@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.github.dependabot-alerts",
+  "name": {
+    "ja": "GitHub Dependabot alerts"
+  },
+  "types": [
+    "observer"
+  ],
+  "source_ids": [
+    "source.github.dependabot-alerts.batch03-01"
+  ],
+  "homepage": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts"
+}

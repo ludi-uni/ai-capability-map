@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.github.projects.batch03.c16.reporting",
+  "enabler_id": "enabler.github.projects",
+  "capability_id": "C16.reporting",
+  "subject": "capability-support",
+  "claim": "プロジェクト項目を基に進捗、完了及び残作業を時系列チャートで示す機能を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.github.projects.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　About historical charts",
+    "対象プロジェクトの記録と閲覧権限が必要。アーカイブ・削除された項目は追跡されず、未確定事項の説明は別に行う。"
+  ]
+}

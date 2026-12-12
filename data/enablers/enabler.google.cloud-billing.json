@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.google.cloud-billing",
+  "name": {
+    "ja": "Google Cloud Billing"
+  },
+  "types": [
+    "observer"
+  ],
+  "source_ids": [
+    "source.google.cloud-billing.batch03-01",
+    "source.google.cloud-billing.batch03-02"
+  ]
+}

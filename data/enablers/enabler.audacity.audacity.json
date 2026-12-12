@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.audacity.audacity",
+  "name": {
+    "ja": "Audacity"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.audacity.audacity.batch03-01"
+  ],
+  "homepage": "https://manual.audacityteam.org/man/generate_menu.html"
+}

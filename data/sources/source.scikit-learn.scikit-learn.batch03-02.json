@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.scikit-learn.scikit-learn.batch03-02",
+  "name": {
+    "ja": "scikit-learn — StandardScaler"
+  },
+  "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html",
+  "checked_at": "2026-12-12",
+  "version": "1.10.0",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

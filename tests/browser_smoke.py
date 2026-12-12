@@ -181,6 +181,27 @@ def run(path):
                         page.locator("#query").fill(query)
                         for expected in ids:
                             expect(cards.filter(has=page.locator("small", has_text=expected)).first).to_be_visible()
+                    for query, name, role in (
+                        ("OCR Tesseract", "Tesseract OCR", "実行"),
+                        ("WBS NASA", "NASA Work Breakdown Structure Handbook", "手順"),
+                        ("Gherkin 試験設計", "Gherkin シナリオ記述ガイド", "知識"),
+                    ):
+                        page.locator("#query").fill(query)
+                        pair = cards.locator(".pair").filter(has=page.get_by_role("link", name=name))
+                        expect(pair.locator("details")).not_to_have_attribute("open", "")
+                        summary = pair.locator(":scope > p")
+                        expect(summary).to_be_visible()
+                        for label in (f"種類： {role}", "動作検証： 未検証", "E1 資料確認"):
+                            expect(summary).to_contain_text(label)
+                    page.locator("#advanced summary").click()
+                    page.locator("#kind").select_option("executor")
+                    expect(cards).to_have_count(0)
+                    page.locator("#kind").select_option("knowledge")
+                    expect(cards.first).to_be_visible()
+                    page.locator("#support").select_option("E2")
+                    expect(cards).to_have_count(0)
+                    page.locator("#reset").click()
+                    page.locator("#advanced summary").click()
                     page.locator("#query").fill("no-such-capability-9f44")
                     expect(cards).to_have_count(0)
                     page.locator("#results button").click()

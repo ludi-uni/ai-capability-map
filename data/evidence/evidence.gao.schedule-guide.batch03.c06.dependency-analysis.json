@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.gao.schedule-guide.batch03.c06.dependency-analysis",
+  "enabler_id": "enabler.gao.schedule-guide",
+  "capability_id": "C06.dependency-analysis",
+  "subject": "capability-support",
+  "claim": "活動の先行・後続論理、未接続・不完全な論理、日付制約を点検する手順を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.gao.schedule-guide.batch03-01"
+  ],
+  "tool_version": "GAO-16-89G",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Best Practice 2 Sequencing All Activities／Predecessor and Successor Logic",
+    "米国政府プログラムの統合工程表向けであり、実際の依存関係、並行可能性、所要日数や遅延の因果を保証しない。"
+  ]
+}

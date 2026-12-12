@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.home-assistant.core.batch03-01",
+  "name": {
+    "ja": "Home Assistant Contributors — REST API"
+  },
+  "url": "https://contributors.home-assistant.io/core/internals/rest-api/",
+  "checked_at": "2026-12-12",
+  "version": "Web版（版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

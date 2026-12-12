@@ -96,6 +96,9 @@ class CodexTests(unittest.IsolatedAsyncioTestCase):
                 ("Playwright ブラウザ", "C10.browser-operation", "enabler.microsoft.playwright"),
                 ("Qdrant ベクトル検索", "C02.semantic-search", "enabler.qdrant.qdrant"),
                 ("Git 差分", "C19.diff-retrieval", "enabler.git.git"),
+                ("OCR Tesseract", "C11.text-recognition", "enabler.tesseract-ocr.tesseract"),
+                ("WBS NASA", "C06.task-decomposition", "enabler.nasa.wbs-handbook"),
+                ("Gherkin 試験設計", "C13.test-design", "enabler.cucumber.gherkin"),
             ):
                 result = await self.call("search_capabilities", query=query)
                 self.assertEqual(result["results"], await asyncio.to_thread(cli_results, query))

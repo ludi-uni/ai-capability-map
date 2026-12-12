@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.python.pathlib",
+  "name": {
+    "ja": "Python pathlib"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.python.pathlib.batch03-01"
+  ],
+  "homepage": "https://docs.python.org/3.12/library/pathlib.html"
+}

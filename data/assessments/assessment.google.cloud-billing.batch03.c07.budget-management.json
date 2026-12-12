@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.google.cloud-billing.batch03.c07.budget-management",
+  "enabler_id": "enabler.google.cloud-billing",
+  "capability_id": "C07.budget-management",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.infrastructure-networking"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.google.cloud-billing.batch03.c07.budget-management"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　予算の対象範囲・期間、実績と予測に基づく通知条件",
+    "対象の請求先と権限設定が必要。通知のみの予算では、通知によってサービスの利用や支出が自動停止するとは限らない。"
+  ]
+}

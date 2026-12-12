@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.google.carbon-footprint",
+  "name": {
+    "ja": "Google Cloud Carbon Footprint"
+  },
+  "types": [
+    "observer"
+  ],
+  "source_ids": [
+    "source.google.carbon-footprint.batch03-01"
+  ],
+  "homepage": "https://docs.cloud.google.com/carbon-footprint/docs/view-carbon-data"
+}

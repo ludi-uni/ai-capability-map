@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.intuit.mailchimp.batch03.c23.marketing",
+  "enabler_id": "enabler.intuit.mailchimp",
+  "capability_id": "C23.marketing",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.marketing-sales"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.intuit.mailchimp.batch03.c23.marketing"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　配信先の選択、メール内容の作成、追跡設定",
+    "メール施策に限定。実際の配信には必要な同意・権限と送信操作が別途必要で、売上への因果効果は未確認。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.jpl.software-estimation.batch03-01",
+  "name": {
+    "ja": "Handbook for Software Cost Estimation"
+  },
+  "url": "https://swehb.nasa.gov/download/attachments/16450436/Handbook_for_Software_Cost_Estimation.pdf?api=v2",
+  "checked_at": "2026-12-12",
+  "version": "JPL D-26303 Rev. 0（2003-05-30）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

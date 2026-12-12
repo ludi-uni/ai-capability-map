@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.microsoft.azure-sql-tuning",
+  "name": {
+    "ja": "Azure SQL Database 自動チューニング"
+  },
+  "types": [
+    "controller"
+  ],
+  "source_ids": [
+    "source.microsoft.azure-sql-tuning.batch03-01"
+  ],
+  "homepage": "https://learn.microsoft.com/en-us/azure/azure-sql/database/automatic-tuning-overview?view=azuresql"
+}

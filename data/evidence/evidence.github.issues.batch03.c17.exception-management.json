@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.github.issues.batch03.c17.exception-management",
+  "enabler_id": "enabler.github.issues",
+  "capability_id": "C17.exception-management",
+  "subject": "capability-support",
+  "claim": "不具合などの事象をIssueとして記録し、種類、ラベル、マイルストーンなどで分類して扱える。",
+  "level": "E1",
+  "source_ids": [
+    "source.github.issues.batch03-02"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Metadata on issues、Efficient communication",
+    "Issueとして登録した事象の追跡に限定。規則上の例外を自動検知したり、例外承認や解決を保証したりする機能とは区別する。"
+  ]
+}

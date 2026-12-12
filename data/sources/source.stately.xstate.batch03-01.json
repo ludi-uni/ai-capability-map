@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.stately.xstate.batch03-01",
+  "name": {
+    "ja": "Events and transitions — Stately"
+  },
+  "url": "https://stately.ai/docs/xstate/v5/transitions",
+  "checked_at": "2026-12-12",
+  "version": "XState v5 stable",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

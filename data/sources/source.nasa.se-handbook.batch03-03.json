@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.nasa.se-handbook.batch03-03",
+  "name": {
+    "ja": "6.8 Decision Analysis"
+  },
+  "url": "https://www.nasa.gov/reference/6-8-decision-analysis/",
+  "checked_at": "2026-12-12",
+  "version": "Rev 2（Web版 2023-07-26 更新）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

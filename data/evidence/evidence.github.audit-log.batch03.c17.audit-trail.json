@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.github.audit-log.batch03.c17.audit-trail",
+  "enabler_id": "enabler.github.audit-log",
+  "capability_id": "C17.audit-trail",
+  "subject": "capability-support",
+  "claim": "組織内の操作について実行者、対象、操作、日時を監査ログから確認する機能を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.github.audit-log.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Searching the audit log",
+    "組織所有者権限と保持期間の範囲に依存し、全業務の経緯を再構成できることは未検証。"
+  ]
+}

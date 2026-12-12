@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.google.sre-postmortem.batch03.c18.failure-analysis",
+  "enabler_id": "enabler.google.sre-postmortem",
+  "capability_id": "C18.failure-analysis",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.infrastructure-networking"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.google.sre-postmortem.batch03.c18.failure-analysis"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "2016",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Google’s Postmortem Philosophy",
+    "サービス運用事例をもとにした手順。記録だけで原因が確定するとは限らず、個別の調査と確認を要する。"
+  ]
+}

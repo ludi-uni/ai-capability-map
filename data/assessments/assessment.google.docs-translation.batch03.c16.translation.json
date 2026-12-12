@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.google.docs-translation.batch03.c16.translation",
+  "enabler_id": "enabler.google.docs-translation",
+  "capability_id": "C16.translation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D11.language-translation"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.google.docs-translation.batch03.c16.translation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Translate a document",
+    "Google Docs形式と対応言語が必要であり、用途・用語・地域条件への適合や訳文品質は未検証。"
+  ]
+}

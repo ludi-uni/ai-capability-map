@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.pypa.pip.batch03.c19.configuration-pinning",
+  "enabler_id": "enabler.pypa.pip",
+  "capability_id": "C19.configuration-pinning",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.pypa.pip.batch03.c19.configuration-pinning"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "26.3.1",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Pinning the package versions",
+    "Pythonパッケージの版指定に限る。配布物の同一性、OSや実行環境全体の一致は別に確認する。"
+  ]
+}

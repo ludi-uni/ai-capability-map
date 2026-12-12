@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.openmodelica.omedit",
+  "name": {
+    "ja": "OpenModelica OMEdit"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.openmodelica.omedit.batch03-01"
+  ],
+  "homepage": "https://openmodelica.org/doc/OpenModelicaUsersGuide/v1.27.1/omedit.html"
+}

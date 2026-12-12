@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.astral-sh.ruff",
+  "name": {
+    "ja": "Ruff"
+  },
+  "types": [
+    "verifier"
+  ],
+  "source_ids": [
+    "source.astral-sh.ruff.batch03-01"
+  ],
+  "homepage": "https://docs.astral.sh/ruff/linter/"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.microsoft.vscode.batch03.c09.code-editing",
+  "enabler_id": "enabler.microsoft.vscode",
+  "capability_id": "C09.code-editing",
+  "subject": "capability-support",
+  "claim": "ソースファイル内で対象文字列を検索し、指定範囲で置換する編集を支援する。",
+  "level": "E1",
+  "source_ids": [
+    "source.microsoft.vscode.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Find and replace、Advanced find and replace options",
+    "ソース編集の一部が対象。仕様からのコード自動生成、実行結果、変更が意図どおりかの確認は含まない。"
+  ]
+}

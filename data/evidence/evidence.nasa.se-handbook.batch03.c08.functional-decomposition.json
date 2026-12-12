@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.nasa.se-handbook.batch03.c08.functional-decomposition",
+  "enabler_id": "enabler.nasa.se-handbook",
+  "capability_id": "C08.functional-decomposition",
+  "subject": "capability-support",
+  "claim": "上位の要求や機能を下位の機能とその関係へ分解し、設計へ渡すモデルを整理する手順を示す。",
+  "level": "E1",
+  "source_ids": [
+    "source.nasa.se-handbook.batch03-01"
+  ],
+  "tool_version": "NASA/SP-2016-6105 Rev 2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§4.3 Logical Decomposition",
+    "システム工学の論理分解と導出要求の検証を扱う。分解の完全性や最終設計の妥当性を自動で保証しない。"
+  ]
+}

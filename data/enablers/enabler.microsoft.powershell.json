@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.microsoft.powershell",
+  "name": {
+    "ja": "PowerShell"
+  },
+  "types": [
+    "controller"
+  ],
+  "source_ids": [
+    "source.microsoft.powershell.batch03-01"
+  ],
+  "homepage": "https://learn.microsoft.com/en-us/powershell/scripting/learn/deep-dives/everything-about-shouldprocess?view=powershell-7.5"
+}

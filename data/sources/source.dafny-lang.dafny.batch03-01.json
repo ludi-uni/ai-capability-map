@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.dafny-lang.dafny.batch03-01",
+  "name": {
+    "ja": "Dafny Reference Manual"
+  },
+  "url": "https://dafny.org/v4.9.1/DafnyRef/DafnyRef",
+  "checked_at": "2026-12-12",
+  "version": "4.9.1",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

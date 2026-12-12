@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.frappe.erpnext.batch03.c23.sales-support",
+  "enabler_id": "enabler.frappe.erpnext",
+  "capability_id": "C23.sales-support",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.marketing-sales"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.frappe.erpnext.batch03.c23.sales-support"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Create a Quotation、Items",
+    "案件情報と提供条件の設定が必要。提案内容の承認、顧客との合意、受注の成立は別に確認する。"
+  ]
+}

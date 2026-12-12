@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.google.docs.batch03.c16.collaborative-editing",
+  "enabler_id": "enabler.google.docs",
+  "capability_id": "C16.collaborative-editing",
+  "subject": "capability-support",
+  "claim": "スクリーンリーダーを介して共同編集者の参加や編集を把握し、提案の承認・却下で文書の変更を管理できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.google.docs.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Work with other people at the same time; Suggest edits",
+    "Google Docs文書への権限とスクリーンリーダーの利用設定が必要。共同編集者の通知は有効時のみ。競合解消や内容の妥当性は別途確認する。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.nasa.wbs-handbook.batch03.c06.task-decomposition",
+  "enabler_id": "enabler.nasa.wbs-handbook",
+  "capability_id": "C06.task-decomposition",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.management-strategy"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.nasa.wbs-handbook.batch03.c06.task-decomposition"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "NASA/SP-20250006071",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§3.4 WBS Development Techniques、§3.4.3–4",
+    "NASAプロジェクトの分解手法を参照する。個別作業の担当割り当てや見積もりの自動実行は含まない。"
+  ]
+}

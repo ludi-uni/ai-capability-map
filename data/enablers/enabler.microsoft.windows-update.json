@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.microsoft.windows-update",
+  "name": {
+    "ja": "Windows Update"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.microsoft.windows-update.batch03-01"
+  ],
+  "homepage": "https://learn.microsoft.com/en-us/windows/deployment/update/get-started-updates-channels-tools"
+}

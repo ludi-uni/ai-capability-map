@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.google.docs.batch03-01",
+  "name": {
+    "ja": "Collaborate & comment with a screen reader"
+  },
+  "url": "https://support.google.com/docs/answer/6239410",
+  "checked_at": "2026-12-12",
+  "version": "Web版（版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

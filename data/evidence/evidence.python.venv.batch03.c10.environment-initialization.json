@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.python.venv.batch03.c10.environment-initialization",
+  "enabler_id": "enabler.python.venv",
+  "capability_id": "C10.environment-initialization",
+  "subject": "capability-support",
+  "claim": "指定した場所に、基となるPythonと独立したパッケージの配置先を持つ仮想環境を作成できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.python.venv.batch03-01"
+  ],
+  "tool_version": "3.12.16",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Creating virtual environments、How venvs work",
+    "Python実行環境の準備に限定。個別プロジェクトの依存関係やOSレベルの隔離は自動的に保証されない。"
+  ]
+}

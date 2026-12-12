@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.github.releases",
+  "name": {
+    "ja": "GitHub Releases"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.github.releases.batch03-01"
+  ],
+  "homepage": "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.pandas-dev.pandas",
+  "name": {
+    "ja": "pandas"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.pandas-dev.pandas.batch03-01",
+    "source.pandas-dev.pandas.batch03-02"
+  ]
+}

@@ -21,3 +21,8 @@ A candidate with verified documented support and provenance may be listed even i
 
 ## First batch
 Six new resources; all E1, no execution. Tier 0 completed on the documented claims. Tier 1 partial: license information for five, maintenance and vulnerability checks not completed for any, Pandoc license not confirmed in this batch. See phase1-batch-01.md. No automatic scheduler added.
+
+## Later batches
+
+- [Batch 02](phase1-batch-02.md) covers six additional mappings and the scope of the license and repository checks.
+- [Batch 03](phase1-batch-03.md) covers the remaining 149 general capabilities. See the individual claims, limits, source references and outstanding Tier 1 checks before selecting a candidate.

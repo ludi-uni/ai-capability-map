@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.github.marketplace",
+  "name": {
+    "ja": "GitHub Marketplace"
+  },
+  "types": [
+    "connector"
+  ],
+  "source_ids": [
+    "source.github.marketplace.batch03-01"
+  ],
+  "homepage": "https://docs.github.com/en/apps/using-github-apps/about-using-github-apps"
+}

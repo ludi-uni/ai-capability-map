@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.kicad.kicad.batch03.c09.circuit-data-generation",
+  "enabler_id": "enabler.kicad.kicad",
+  "capability_id": "C09.circuit-data-generation",
+  "subject": "capability-support",
+  "claim": "回路記号を配置し、接続関係を記述して回路図を作成・編集できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.kicad.kicad.batch03-01"
+  ],
+  "tool_version": "9.0.9",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Introduction to the KiCad Schematic Editor、Schematic Creation and Editing",
+    "回路図データの作成範囲に限定。製造工程での受入れや実機の動作は別に検証する。"
+  ]
+}

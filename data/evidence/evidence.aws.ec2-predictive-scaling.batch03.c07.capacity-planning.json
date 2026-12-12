@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.aws.ec2-predictive-scaling.batch03.c07.capacity-planning",
+  "enabler_id": "enabler.aws.ec2-predictive-scaling",
+  "capability_id": "C07.capacity-planning",
+  "subject": "capability-support",
+  "claim": "過去の負荷パターンを分析し、必要なキャパシティーの予測を、実際のスケーリングと分けて確認できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.aws.ec2-predictive-scaling.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　メトリクスの分析と forecast only モード",
+    "対象はEC2 Auto Scalingグループ。履歴と予測に適した負荷指標が必要で、未知の需要変化やサービス水準の維持は別途評価する。"
+  ]
+}

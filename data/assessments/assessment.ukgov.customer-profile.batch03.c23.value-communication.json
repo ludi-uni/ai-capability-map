@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.ukgov.customer-profile.batch03.c23.value-communication",
+  "enabler_id": "enabler.ukgov.customer-profile",
+  "capability_id": "C23.value-communication",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.marketing-sales"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.ukgov.customer-profile.batch03.c23.value-communication"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "2025-12-02",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Ideal Customer Profile、課題と便益の説明と受け手別の訴求",
+    "説明の準備を支援する資料。実際の発信、受け手の理解や成約の実証は含まない。"
+  ]
+}

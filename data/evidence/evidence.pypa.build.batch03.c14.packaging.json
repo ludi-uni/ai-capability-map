@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.pypa.build.batch03.c14.packaging",
+  "enabler_id": "enabler.pypa.build",
+  "capability_id": "C14.packaging",
+  "subject": "capability-support",
+  "claim": "build は既定でソース配布物と wheel を生成し、wheel を sdist から作成する。",
+  "level": "E1",
+  "source_ids": [
+    "source.pypa.build.batch03-01"
+  ],
+  "tool_version": "1.6.1",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Building both source and wheel distributions",
+    "バックエンド、依存関係、対象 Python・プラットフォーム及び配布物の内容は別途検証が必要。"
+  ]
+}

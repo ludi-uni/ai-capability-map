@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.pact-foundation.pact",
+  "name": {
+    "ja": "Pact"
+  },
+  "types": [
+    "verifier"
+  ],
+  "source_ids": [
+    "source.pact-foundation.pact.batch03-01"
+  ],
+  "homepage": "https://docs.pact.io/getting_started/how_pact_works"
+}

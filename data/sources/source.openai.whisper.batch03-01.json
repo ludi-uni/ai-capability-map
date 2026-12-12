@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.openai.whisper.batch03-01",
+  "name": {
+    "ja": "OpenAI Whisper — README"
+  },
+  "url": "https://github.com/openai/whisper",
+  "checked_at": "2026-12-12",
+  "version": "README（main、参照時点）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

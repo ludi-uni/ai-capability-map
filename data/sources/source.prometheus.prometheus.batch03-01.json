@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.prometheus.prometheus.batch03-01",
+  "name": {
+    "ja": "Prometheus — Alerting rules"
+  },
+  "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/",
+  "checked_at": "2026-12-12",
+  "version": "latest（オンライン版）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

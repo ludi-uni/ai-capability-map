@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.prometheus.prometheus.batch03.c11.event-detection",
+  "enabler_id": "enabler.prometheus.prometheus",
+  "capability_id": "C11.event-detection",
+  "subject": "capability-support",
+  "claim": "時系列に対する条件式と継続時間を設定し、条件成立を待つ状態とアラートが発生した状態を区別できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.prometheus.prometheus.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Defining alerting rules、for・keep_firing_for",
+    "指標の収集と判定式の設定が必要。発生原因の特定や通知の到達確認は対象外。"
+  ]
+}

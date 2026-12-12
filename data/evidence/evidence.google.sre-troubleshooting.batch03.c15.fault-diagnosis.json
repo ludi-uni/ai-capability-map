@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.google.sre-troubleshooting.batch03.c15.fault-diagnosis",
+  "enabler_id": "enabler.google.sre-troubleshooting",
+  "capability_id": "C15.fault-diagnosis",
+  "subject": "capability-support",
+  "claim": "観測値やログから障害の原因候補を立て、根拠と照合して候補を絞り込む手順を示す。",
+  "level": "E1",
+  "source_ids": [
+    "source.google.sre-troubleshooting.batch03-01"
+  ],
+  "tool_version": "2016",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Theory",
+    "個別システムの知識が必要で、原因確定又は自動修復は保証しない。"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.formlabs.form4.batch03.c09.physical-manufacturing",
+  "enabler_id": "enabler.formlabs.form4",
+  "capability_id": "C09.physical-manufacturing",
+  "subject": "capability-support",
+  "claim": "指定された三次元形状をもとに、樹脂の試作品などの物理的な成果物を造形する装置として案内されている。",
+  "level": "E1",
+  "source_ids": [
+    "source.formlabs.form4.batch03-01"
+  ],
+  "tool_version": "Form 4",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　How the Form 4 Resin 3D Printer Works",
+    "実機、対応材料、設備と適切な管理体制が必要。造形・加工は実施しておらず、完成品の精度や用途適合は評価していない。"
+  ]
+}

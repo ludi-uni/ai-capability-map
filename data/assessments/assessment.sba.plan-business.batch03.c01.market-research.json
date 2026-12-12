@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.sba.plan-business.batch03.c01.market-research",
+  "enabler_id": "enabler.sba.plan-business",
+  "capability_id": "C01.market-research",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.marketing-sales"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.sba.plan-business.batch03.c01.market-research"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Market research and competitive analysis",
+    "米国の小規模事業向けの調査手順。市場データの自動取得や個別市場の予測は含まない。"
+  ]
+}

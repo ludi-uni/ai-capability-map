@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.microsoft.azure-sql-tuning.batch03-01",
+  "name": {
+    "ja": "Microsoft Learn — Automatic Tuning Overview"
+  },
+  "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/automatic-tuning-overview?view=azuresql",
+  "checked_at": "2026-12-12",
+  "version": "2025-03-19 更新",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

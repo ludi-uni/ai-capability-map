@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.gentner.structure-mapping.batch03-01",
+  "name": {
+    "ja": "Structure-Mapping: A Theoretical Framework for Analogy"
+  },
+  "url": "https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog0702_3",
+  "checked_at": "2026-12-12",
+  "version": "1983年4月",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

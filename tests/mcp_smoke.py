@@ -46,6 +46,9 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                                  {"query": "Playwright"}, {"query": "vector"},
                                  {"query": "vector search"}, {"query": "vector-search"},
                                  {"query": "Qdrant ベクトル検索"},
+                                 {"query": "OCR Tesseract", "enabler_type": "executor"},
+                                 {"query": "WBS NASA", "enabler_type": "procedure"},
+                                 {"query": "Gherkin 試験設計", "enabler_type": "knowledge"},
                                  {"query": "要件定義"}, {"query": "WBS"},
                                  {"query": "ガントチャート"},
                                  {"query": "no-such-capability-9f44"}):
@@ -53,6 +56,8 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                                args["query"], "--format", "json"]
                         if "min_support" in args:
                             cli += ["--min-support", args["min_support"]]
+                        if "enabler_type" in args:
+                            cli += ["--enabler-type", args["enabler_type"]]
                         expected = json.loads(subprocess.check_output(cli, encoding="utf-8"))["results"]
                         offset = 0
                         observed = []
@@ -70,6 +75,12 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                             self.assertEqual(payload["next_offset"], offset + 2)
                             offset = payload["next_offset"]
                         self.assertEqual(observed, expected)
+                        if "enabler_type" in args:
+                            self.assertTrue(observed)
+                            for row in observed:
+                                self.assertTrue(row["matches"])
+                                for match in row["matches"]:
+                                    self.assertIn(args["enabler_type"], match["enabler"]["types"])
                         if args["query"] == "WBS":
                             self.assertIn("C06.task-decomposition",
                                           {row["capability"]["id"] for row in observed})

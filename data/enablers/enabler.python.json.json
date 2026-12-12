@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.python.json",
+  "name": {
+    "ja": "Python json"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.python.json.batch03-01"
+  ],
+  "homepage": "https://docs.python.org/3.12/library/json.html"
+}

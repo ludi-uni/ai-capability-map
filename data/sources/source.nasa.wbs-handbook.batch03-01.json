@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.nasa.wbs-handbook.batch03-01",
+  "name": {
+    "ja": "NASA Work Breakdown Structure Handbook"
+  },
+  "url": "https://www.nasa.gov/wp-content/uploads/2025/06/nasa-wbs-handbook.pdf",
+  "checked_at": "2026-12-12",
+  "version": "NASA/SP-20250006071（2025年6月）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

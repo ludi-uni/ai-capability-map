@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.github.actions.batch03.c17.approval-management",
+  "enabler_id": "enabler.github.actions",
+  "capability_id": "C17.approval-management",
+  "subject": "capability-support",
+  "claim": "環境を参照するジョブについて指定レビューアの承認を必要条件として管理する機能を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.github.actions.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Required reviewers",
+    "GitHubの環境設定、プラン及び権限に依存し、承認判断の妥当性や一般の変更承認への適用は未検証。"
+  ]
+}

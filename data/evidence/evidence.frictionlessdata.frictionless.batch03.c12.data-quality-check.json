@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.frictionlessdata.frictionless.batch03.c12.data-quality-check",
+  "enabler_id": "enabler.frictionlessdata.frictionless",
+  "capability_id": "C12.data-quality-check",
+  "subject": "capability-support",
+  "claim": "表形式のデータを検査し、行・項目に関するエラーの種類や位置を含む検査結果を返せる。",
+  "level": "E1",
+  "source_ids": [
+    "source.frictionlessdata.frictionless.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Validating Data、Data Errors",
+    "入力形式や適用した規則の範囲に限る。記入内容が現実と一致するかは原資料との照合が必要。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.nist.baldrige.batch03-01",
+  "name": {
+    "ja": "Baldrige Self-Assessment: Seven Steps for a Full Examination"
+  },
+  "url": "https://www.nist.gov/blogs/blogrige/baldrige-self-assessment-seven-steps-full-examination",
+  "checked_at": "2026-12-12",
+  "version": "2013-08-29",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

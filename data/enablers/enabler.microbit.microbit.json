@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.microbit.microbit",
+  "name": {
+    "ja": "BBC micro:bit"
+  },
+  "types": [
+    "observer"
+  ],
+  "source_ids": [
+    "source.microbit.microbit.batch03-01"
+  ],
+  "homepage": "https://microbit.org/get-started/features/sensors/"
+}

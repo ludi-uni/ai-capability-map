@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.tesseract-ocr.tesseract.batch03.c11.text-recognition",
+  "enabler_id": "enabler.tesseract-ocr.tesseract",
+  "capability_id": "C11.text-recognition",
+  "subject": "capability-support",
+  "claim": "文書画像の認識結果を、単語の文字列、位置や信頼度を含む表形式で出力できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.tesseract-ocr.tesseract.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　TSV output",
+    "入力画像に合った言語データが必要。認識精度や複雑な段組みの読み順は別途検証する。"
+  ]
+}

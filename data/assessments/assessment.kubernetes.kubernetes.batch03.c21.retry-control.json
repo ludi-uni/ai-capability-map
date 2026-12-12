@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.kubernetes.kubernetes.batch03.c21.retry-control",
+  "enabler_id": "enabler.kubernetes.kubernetes",
+  "capability_id": "C21.retry-control",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.infrastructure-networking"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.kubernetes.kubernetes.batch03.c21.retry-control"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "v1.37",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Pod backoff failure policy",
+    "既定値や失敗数の扱いは Job 構成に依存し、操作の冪等性、失敗原因の解消及び最終成功は保証しない。"
+  ]
+}

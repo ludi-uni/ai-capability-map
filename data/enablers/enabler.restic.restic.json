@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.restic.restic",
+  "name": {
+    "ja": "restic"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.restic.restic.batch03-01",
+    "source.restic.restic.batch03-02"
+  ]
+}

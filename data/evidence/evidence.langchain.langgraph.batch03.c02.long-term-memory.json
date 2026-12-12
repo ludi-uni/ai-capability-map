@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.langchain.langgraph.batch03.c02.long-term-memory",
+  "enabler_id": "enabler.langchain.langgraph",
+  "capability_id": "C02.long-term-memory",
+  "subject": "capability-support",
+  "claim": "名前空間とキーで情報を保存し、複数の対話をまたいで取得・検索する仕組みを提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.langchain.langgraph.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Long-term memory、名前空間とキーによる保存・取得の例",
+    "永続化に対応するストアの選択が必要。保持期限・利用者間の分離や訂正の運用は自動的には保証されない。"
+  ]
+}

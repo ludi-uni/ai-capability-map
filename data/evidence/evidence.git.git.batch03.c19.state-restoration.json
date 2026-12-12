@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.git.git.batch03.c19.state-restoration",
+  "enabler_id": "enabler.git.git",
+  "capability_id": "C19.state-restoration",
+  "subject": "capability-support",
+  "claim": "git restore は指定した復元元の内容で作業ツリー又は index のパスを復元できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.git.git.batch03-02"
+  ],
+  "tool_version": "2.50.0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　DESCRIPTION",
+    "追跡済みパスを削除し得るため、未追跡データ、外部状態及び安全な復旧手順は対象外。"
+  ]
+}

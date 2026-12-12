@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.iso.qms-transition.batch03.c18.gap-diagnosis",
+  "enabler_id": "enabler.iso.qms-transition",
+  "capability_id": "C18.gap-diagnosis",
+  "subject": "capability-support",
+  "claim": "現状の品質マネジメントシステムと新しい要求を比較し、すでに満たす点と改善が必要な点を抽出する考え方を示す。",
+  "level": "E1",
+  "source_ids": [
+    "source.iso.qms-transition.batch03-01"
+  ],
+  "tool_version": "2026",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Assess your current system",
+    "組織の品質管理プロセスに関する比較例。個々のAIの能力評価、規格本文の代替、認証判定には使わない。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.slsa.provenance.batch03-01",
+  "name": {
+    "ja": "Provenance"
+  },
+  "url": "https://slsa.dev/spec/v1.2/provenance",
+  "checked_at": "2026-12-12",
+  "version": "v1.2（Approved）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

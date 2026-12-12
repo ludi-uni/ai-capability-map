@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.smartbear.swagger-editor",
+  "name": {
+    "ja": "Swagger Editor"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.smartbear.swagger-editor.batch03-01"
+  ],
+  "homepage": "https://swagger.io/open-source/swagger-editor/"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.scipy.scipy.batch03.c12.statistical-analysis",
+  "enabler_id": "enabler.scipy.scipy",
+  "capability_id": "C12.statistical-analysis",
+  "subject": "capability-support",
+  "claim": "独立な二標本の平均を比較する検定で、分散に関する仮定などを指定し、統計量とp値を得られる。",
+  "level": "E1",
+  "source_ids": [
+    "source.scipy.scipy.batch03-02"
+  ],
+  "tool_version": "1.18.0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Parameters、Returns、Notes",
+    "二標本の比較に限定。独立性などの前提や検定結果の解釈は別に確認する。"
+  ]
+}

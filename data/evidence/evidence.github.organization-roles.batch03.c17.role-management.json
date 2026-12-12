@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.github.organization-roles.batch03.c17.role-management",
+  "enabler_id": "enabler.github.organization-roles",
+  "capability_id": "C17.role-management",
+  "subject": "capability-support",
+  "claim": "組織の利用者またはチームへ権限を持つ役割を割り当て、その割当を確認する機能を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.github.organization-roles.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　About organization roles; Assigning an organization role",
+    "組織所有者権限が必要であり、責任範囲の実務上の妥当性や時点別の履歴管理は未検証。"
+  ]
+}

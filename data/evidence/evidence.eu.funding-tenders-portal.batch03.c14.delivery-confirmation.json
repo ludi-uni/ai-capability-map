@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.eu.funding-tenders-portal.batch03.c14.delivery-confirmation",
+  "enabler_id": "enabler.eu.funding-tenders-portal",
+  "capability_id": "C14.delivery-confirmation",
+  "subject": "capability-support",
+  "claim": "申請の提出時に、申請書類をまとめて提出日時を記載した電子受領記録を発行し、提出の確認を支援する。",
+  "level": "E1",
+  "source_ids": [
+    "source.eu.funding-tenders-portal.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　After submission（p.39）",
+    "当該ポータルを介した提出に限定。内容の審査通過や一般の納品物の受入完了は示さない。"
+  ]
+}

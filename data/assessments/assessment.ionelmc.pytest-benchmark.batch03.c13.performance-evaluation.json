@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.ionelmc.pytest-benchmark.batch03.c13.performance-evaluation",
+  "enabler_id": "enabler.ionelmc.pytest-benchmark",
+  "capability_id": "C13.performance-evaluation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.ionelmc.pytest-benchmark.batch03.c13.performance-evaluation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "5.3.1",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　benchmark-compare、benchmark-compare-fail",
+    "Pythonの対象ベンチマークと比較条件の設定が必要。異なる環境の結果の比較可能性や実利用での性能は未確認。"
+  ]
+}

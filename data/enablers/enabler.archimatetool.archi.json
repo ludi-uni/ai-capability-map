@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.archimatetool.archi",
+  "name": {
+    "ja": "Archi"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.archimatetool.archi.batch03-01"
+  ],
+  "homepage": "https://www.archimatetool.com/downloads/archi/Archi%20User%20Guide.pdf"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.prometheus.prometheus",
+  "name": {
+    "ja": "Prometheus"
+  },
+  "types": [
+    "observer"
+  ],
+  "source_ids": [
+    "source.prometheus.prometheus.batch03-01",
+    "source.prometheus.prometheus.batch03-02"
+  ]
+}

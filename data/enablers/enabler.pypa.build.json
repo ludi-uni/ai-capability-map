@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.pypa.build",
+  "name": {
+    "ja": "PyPA build"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.pypa.build.batch03-01"
+  ],
+  "homepage": "https://build.pypa.io/en/latest/how-to/basic-usage.html"
+}

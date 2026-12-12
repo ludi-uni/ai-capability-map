@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.hm-treasury.green-book.batch03.c05.cost-benefit-analysis",
+  "enabler_id": "enabler.hm-treasury.green-book",
+  "capability_id": "C05.cost-benefit-analysis",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.management-strategy"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.hm-treasury.green-book.batch03.c05.cost-benefit-analysis"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "2026",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Chapter 6 Shortlist appraisal／Methods of analysis",
+    "英国政府の公共投資評価向けであり、数値・貨幣換算・割引率の妥当性、採択や費用対効果の結論を保証しない。"
+  ]
+}

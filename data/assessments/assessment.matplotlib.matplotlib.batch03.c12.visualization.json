@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.matplotlib.matplotlib.batch03.c12.visualization",
+  "enabler_id": "enabler.matplotlib.matplotlib",
+  "capability_id": "C12.visualization",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D02.data-science"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.matplotlib.matplotlib.batch03.c12.visualization"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "3.11.2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　bar、Parameters、Returns",
+    "棒グラフの描画に限定。尺度の選択や読み取りやすさ、元データの信頼性は別に評価する。"
+  ]
+}

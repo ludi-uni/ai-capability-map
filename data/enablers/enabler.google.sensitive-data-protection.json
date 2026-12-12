@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.google.sensitive-data-protection",
+  "name": {
+    "ja": "Google Cloud Sensitive Data Protection"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.google.sensitive-data-protection.batch03-01"
+  ],
+  "homepage": "https://docs.cloud.google.com/sensitive-data-protection/docs/deidentify-sensitive-data"
+}

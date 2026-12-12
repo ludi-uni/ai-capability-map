@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.iso.qms-transition.batch03-01",
+  "name": {
+    "ja": "ISO 9001:2026: What businesses need to know"
+  },
+  "url": "https://www.iso.org/quality-management/iso-9001-2026",
+  "checked_at": "2026-12-12",
+  "version": "2026年版に関する解説",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

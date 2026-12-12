@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.asq.affinity-diagram.batch03.c04.concept-formation",
+  "enabler_id": "enabler.asq.affinity-diagram",
+  "capability_id": "C04.concept-formation",
+  "domain_scope": {
+    "type": "unknown",
+    "domain_ids": []
+  },
+  "support_evidence_ids": [
+    "evidence.asq.affinity-diagram.batch03.c04.concept-formation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　関連する案のグループ化と見出しの作成手順",
+    "共通点をまとめる工程に限定。未提示の事例で概念の境界が妥当かは別途確認する。"
+  ]
+}

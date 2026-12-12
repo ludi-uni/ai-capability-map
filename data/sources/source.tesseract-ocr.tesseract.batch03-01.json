@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.tesseract-ocr.tesseract.batch03-01",
+  "name": {
+    "ja": "Tesseract documentation — Command Line Usage"
+  },
+  "url": "https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html",
+  "checked_at": "2026-12-12",
+  "version": "tessdoc オンライン版",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

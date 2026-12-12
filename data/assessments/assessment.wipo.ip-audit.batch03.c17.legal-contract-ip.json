@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.wipo.ip-audit.batch03.c17.legal-contract-ip",
+  "enabler_id": "enabler.wipo.ip-audit",
+  "capability_id": "C17.legal-contract-ip",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D14.intellectual-property",
+      "D14.law-contract"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.wipo.ip-audit.batch03.c17.legal-contract-ip"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Inventory; Ownership and other rights",
+    "法的助言又は権利の有効性判断ではなく、個別の法令・契約解釈と義務充足は未検証。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.moodle.lesson.batch03-01",
+  "name": {
+    "ja": "MoodleDocs — Lesson activity"
+  },
+  "url": "https://docs.moodle.org/501/en/Lesson_activity",
+  "checked_at": "2026-12-12",
+  "version": "Moodle 5.1",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

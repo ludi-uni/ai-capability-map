@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.giampaolo.psutil.batch03.c11.system-state-observation",
+  "enabler_id": "enabler.giampaolo.psutil",
+  "capability_id": "C11.system-state-observation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.infrastructure-networking"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.giampaolo.psutil.batch03.c11.system-state-observation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "7.2.2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　System related functions — CPU、Memory、Processes",
+    "利用するOSと権限により取得範囲が異なる。観測した状態だけで異常や原因を判定しない。"
+  ]
+}

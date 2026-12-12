@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.intuit.mailchimp.batch03-02",
+  "name": {
+    "ja": "Mailchimp — Create a Regular Email"
+  },
+  "url": "https://mailchimp.com/help/create-and-send-regular-email/",
+  "checked_at": "2026-12-12",
+  "version": "Web版（版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

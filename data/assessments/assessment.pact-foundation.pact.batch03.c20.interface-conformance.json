@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.pact-foundation.pact.batch03.c20.interface-conformance",
+  "enabler_id": "enabler.pact-foundation.pact",
+  "capability_id": "C20.interface-conformance",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.pact-foundation.pact.batch03.c20.interface-conformance"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Consumer testing、Provider verification",
+    "記述したやり取りの範囲が対象。未記載の操作や連携全体の業務上の正しさは判定しない。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.formlabs.form4.batch03-01",
+  "name": {
+    "ja": "Formlabs — Form 4 Resin 3D Printer"
+  },
+  "url": "https://formlabs.com/3d-printers/form-4/",
+  "checked_at": "2026-12-12",
+  "version": "Form 4 製品ページ",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

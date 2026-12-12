@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.asq.pdca.batch03.c18.procedure-improvement",
+  "enabler_id": "enabler.asq.pdca",
+  "capability_id": "C18.procedure-improvement",
+  "subject": "capability-support",
+  "claim": "変更を計画し、小規模に試して結果を検討し、得られた知見に応じて次の行動を決める反復手順を示す。",
+  "level": "E1",
+  "source_ids": [
+    "source.asq.pdca.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Plan・Do・Check・Act の4段階",
+    "手順改善の進め方を参照する。効果の測定や変更の承認、実際の展開は別に行う。"
+  ]
+}

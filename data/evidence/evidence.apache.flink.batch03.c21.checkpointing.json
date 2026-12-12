@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.apache.flink.batch03.c21.checkpointing",
+  "enabler_id": "enabler.apache.flink",
+  "capability_id": "C21.checkpointing",
+  "subject": "capability-support",
+  "claim": "処理状態と入力ストリーム上の位置をチェックポイントから復元できるように保存する。",
+  "level": "E1",
+  "source_ids": [
+    "source.apache.flink.batch03-01"
+  ],
+  "tool_version": "2.1.1",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Checkpointing、Prerequisites",
+    "再読込可能な入力と状態の保存先が必要。外部出力を含む重複防止の成否は構成ごとに確認する。"
+  ]
+}

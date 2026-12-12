@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.wipo.patentscope",
+  "name": {
+    "ja": "WIPO PATENTSCOPE"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.wipo.patentscope.batch03-01"
+  ],
+  "homepage": "https://www.wipo.int/documents/d/patentscope/docs-en-patentscope_user_guide.pdf"
+}

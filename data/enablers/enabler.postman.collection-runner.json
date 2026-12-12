@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.postman.collection-runner",
+  "name": {
+    "ja": "Postman Collection Runner"
+  },
+  "types": [
+    "verifier"
+  ],
+  "source_ids": [
+    "source.postman.collection-runner.batch03-01"
+  ],
+  "homepage": "https://learning.postman.com/latest-v-12/docs/tests-and-scripts/running-collections/intro-to-collection-runs/intro-to-collection-runs-overview"
+}

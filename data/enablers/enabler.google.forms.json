@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.google.forms",
+  "name": {
+    "ja": "Google Forms"
+  },
+  "types": [
+    "connector"
+  ],
+  "source_ids": [
+    "source.google.forms.batch03-01"
+  ],
+  "homepage": "https://support.google.com/docs/answer/6281888"
+}

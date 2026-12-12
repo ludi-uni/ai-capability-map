@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.pypa.pip.batch03.c20.dependency-resolution",
+  "enabler_id": "enabler.pypa.pip",
+  "capability_id": "C20.dependency-resolution",
+  "subject": "capability-support",
+  "claim": "Pythonパッケージの依存条件を調べ、候補が両立しなければ選択を戻して別の版の組み合わせを探索できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.pypa.pip.batch03-02"
+  ],
+  "tool_version": "26.3.1",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Backtracking、依存関係の競合",
+    "利用できるパッケージ情報と対象環境に依存する。互換版が常に見つかることや実行時の正常動作は保証されない。"
+  ]
+}

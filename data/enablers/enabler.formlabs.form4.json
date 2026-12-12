@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.formlabs.form4",
+  "name": {
+    "ja": "Formlabs Form 4"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.formlabs.form4.batch03-01"
+  ],
+  "homepage": "https://formlabs.com/3d-printers/form-4/"
+}

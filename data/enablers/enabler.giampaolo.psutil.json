@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.giampaolo.psutil",
+  "name": {
+    "ja": "psutil"
+  },
+  "types": [
+    "observer"
+  ],
+  "source_ids": [
+    "source.giampaolo.psutil.batch03-01"
+  ],
+  "homepage": "https://psutil.readthedocs.io/stable/"
+}

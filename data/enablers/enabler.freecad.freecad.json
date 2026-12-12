@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.freecad.freecad",
+  "name": {
+    "ja": "FreeCAD"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.freecad.freecad.batch03-01"
+  ],
+  "homepage": "https://www.freecad.org/features/"
+}

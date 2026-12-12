@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.acrl.information-literacy.batch03-01",
+  "name": {
+    "ja": "ACRL — Framework for Information Literacy for Higher Education"
+  },
+  "url": "https://www.ala.org/acrl/standards/ilframework",
+  "checked_at": "2026-12-12",
+  "version": "2026-09-02 改訂承認",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

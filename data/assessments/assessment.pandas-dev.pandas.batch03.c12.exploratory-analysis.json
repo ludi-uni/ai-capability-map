@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.pandas-dev.pandas.batch03.c12.exploratory-analysis",
+  "enabler_id": "enabler.pandas-dev.pandas",
+  "capability_id": "C12.exploratory-analysis",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D02.data-science"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.pandas-dev.pandas.batch03.c12.exploratory-analysis"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "3.1.2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　DataFrame.describe、Examples",
+    "表の記述統計に限る。欠測の影響、集団差や因果関係の解釈は自動で確定しない。"
+  ]
+}

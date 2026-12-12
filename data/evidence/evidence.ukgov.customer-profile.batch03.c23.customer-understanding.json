@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.ukgov.customer-profile.batch03.c23.customer-understanding",
+  "enabler_id": "enabler.ukgov.customer-profile",
+  "capability_id": "C23.customer-understanding",
+  "subject": "capability-support",
+  "claim": "顧客の課題、求める利益、購入に関わる役割とそれぞれの関心を整理する記入項目を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.ukgov.customer-profile.batch03-01"
+  ],
+  "tool_version": "2025-12-02",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Ideal Customer Profile、Buyer Persona の区分",
+    "事業者向けの顧客像の整理例。仮定と観察事実の区別や調査対象の代表性は利用者が確認する。"
+  ]
+}

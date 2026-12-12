@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.aws.ec2-predictive-scaling",
+  "name": {
+    "ja": "Amazon EC2 Auto Scaling — 予測スケーリング"
+  },
+  "types": [
+    "controller"
+  ],
+  "source_ids": [
+    "source.aws.ec2-predictive-scaling.batch03-01"
+  ],
+  "homepage": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/predictive-scaling-policy-overview.html"
+}

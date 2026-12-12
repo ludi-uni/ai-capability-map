@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.nasa.wbs-handbook.batch03.c06.task-decomposition",
+  "enabler_id": "enabler.nasa.wbs-handbook",
+  "capability_id": "C06.task-decomposition",
+  "subject": "capability-support",
+  "claim": "作業範囲を階層図として表し、各要素の内容をWBS辞書で定める手順を示す。",
+  "level": "E1",
+  "source_ids": [
+    "source.nasa.wbs-handbook.batch03-01"
+  ],
+  "tool_version": "NASA/SP-20250006071",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§3.4 WBS Development Techniques、§3.4.3–4",
+    "NASAプロジェクトの分解手法を参照する。個別作業の担当割り当てや見積もりの自動実行は含まない。"
+  ]
+}

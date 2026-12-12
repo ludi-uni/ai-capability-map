@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.nist.baldrige",
+  "name": {
+    "ja": "NIST Baldrige Self-Assessment"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.nist.baldrige.batch03-01"
+  ],
+  "homepage": "https://www.nist.gov/blogs/blogrige/baldrige-self-assessment-seven-steps-full-examination"
+}

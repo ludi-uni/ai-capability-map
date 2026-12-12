@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.intuit.mailchimp.batch03.c23.customer-engagement",
+  "enabler_id": "enabler.intuit.mailchimp",
+  "capability_id": "C23.customer-engagement",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.marketing-sales"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.intuit.mailchimp.batch03.c23.customer-engagement"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Add a trigger、View stats and queue",
+    "対象プラン、連絡許可、送信設定に依存する。満足や利用継続への効果は未検証。"
+  ]
+}

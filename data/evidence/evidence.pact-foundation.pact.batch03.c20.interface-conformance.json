@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.pact-foundation.pact.batch03.c20.interface-conformance",
+  "enabler_id": "enabler.pact-foundation.pact",
+  "capability_id": "C20.interface-conformance",
+  "subject": "capability-support",
+  "claim": "利用側が期待する要求・応答の契約と、提供側から得た実際の応答を照合する検査を支援する。",
+  "level": "E1",
+  "source_ids": [
+    "source.pact-foundation.pact.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Consumer testing、Provider verification",
+    "記述したやり取りの範囲が対象。未記載の操作や連携全体の業務上の正しさは判定しない。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.ukgov.user-research-discovery.batch03-01",
+  "name": {
+    "ja": "User research in discovery"
+  },
+  "url": "https://www.gov.uk/service-manual/user-research/user-research-in-discovery",
+  "checked_at": "2026-12-12",
+  "version": "2016-11-18公開（Web版、版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.iterative.dvc",
+  "name": {
+    "ja": "DVC"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.iterative.dvc.batch03-01"
+  ],
+  "homepage": "https://dvc.org/doc/command-reference/repro"
+}

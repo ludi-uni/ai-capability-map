@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.google.video-intelligence.batch03.c11.visual-recognition",
+  "enabler_id": "enabler.google.video-intelligence",
+  "capability_id": "C11.visual-recognition",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D10.video"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.google.video-intelligence.batch03.c11.visual-recognition"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Track objects 冒頭、Object tracking と Label detection の比較",
+    "クラウドへの動画提供と利用権限が必要。任意の物体の認識や遮蔽時の追跡精度は未確認。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.microsoft.project.batch03.c07.resource-allocation",
+  "enabler_id": "enabler.microsoft.project",
+  "capability_id": "C07.resource-allocation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.management-strategy"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.microsoft.project.batch03.c07.resource-allocation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "Project Standard 2024",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　リソースの平準化と過剰割り当ての解消",
+    "対応するデスクトップ製品の作業リソースが対象。担当者の自動選び直しや実際の予約・人員確保を行う評価ではない。"
+  ]
+}

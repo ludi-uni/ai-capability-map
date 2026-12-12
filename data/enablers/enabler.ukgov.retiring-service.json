@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.ukgov.retiring-service",
+  "name": {
+    "ja": "GOV.UK Service Manual — サービス廃止"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.ukgov.retiring-service.batch03-01"
+  ],
+  "homepage": "https://www.gov.uk/service-manual/agile-delivery/retiring-your-service"
+}

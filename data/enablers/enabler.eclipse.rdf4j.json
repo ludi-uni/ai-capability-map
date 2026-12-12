@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.eclipse.rdf4j",
+  "name": {
+    "ja": "Eclipse RDF4J"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.eclipse.rdf4j.batch03-01"
+  ],
+  "homepage": "https://rdf4j.org/documentation/programming/repository/"
+}

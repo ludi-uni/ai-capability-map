@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.hm-treasury.green-book.batch03.c05.uncertainty-assessment",
+  "enabler_id": "enabler.hm-treasury.green-book",
+  "capability_id": "C05.uncertainty-assessment",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.management-strategy"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.hm-treasury.green-book.batch03.c05.uncertainty-assessment"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "2026",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Chapter 6／Sensitivity analysis and switching values",
+    "英国政府の価値評価向けであり、確率分布、将来値、全リスク又は選択の正しさを保証しない。"
+  ]
+}

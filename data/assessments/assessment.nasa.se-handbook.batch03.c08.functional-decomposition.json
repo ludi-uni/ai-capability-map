@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.nasa.se-handbook.batch03.c08.functional-decomposition",
+  "enabler_id": "enabler.nasa.se-handbook",
+  "capability_id": "C08.functional-decomposition",
+  "domain_scope": {
+    "type": "unknown",
+    "domain_ids": []
+  },
+  "support_evidence_ids": [
+    "evidence.nasa.se-handbook.batch03.c08.functional-decomposition"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "NASA/SP-2016-6105 Rev 2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§4.3 Logical Decomposition",
+    "システム工学の論理分解と導出要求の検証を扱う。分解の完全性や最終設計の妥当性を自動で保証しない。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.openmodelica.omedit.batch03.c08.mathematical-modeling",
+  "enabler_id": "enabler.openmodelica.omedit",
+  "capability_id": "C08.mathematical-modeling",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D02.mathematics"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.openmodelica.omedit.batch03.c08.mathematical-modeling"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "1.27.1",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　OMEdit の機能一覧、Diagram View と Modelica Text View",
+    "Modelicaで記述できる対象に限定。数式や仮定の導出、現実の対象への適合は自動評価しない。"
+  ]
+}

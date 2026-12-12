@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.dafny-lang.dafny.batch03.c13.formal-verification",
+  "enabler_id": "enabler.dafny-lang.dafny",
+  "capability_id": "C13.formal-verification",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.dafny-lang.dafny.batch03.c13.formal-verification"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "4.9.1",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§7.1.1–7.1.2 Requires Clause、Ensures Clause",
+    "Dafnyで表現した対象と仮定に限定。未証明の条件や、記述した性質が利用目的に合うかは別途確認する。"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.iso.qms-transition",
+  "name": {
+    "ja": "ISO 9001 移行時の現状評価ガイド"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.iso.qms-transition.batch03-01"
+  ],
+  "homepage": "https://www.iso.org/quality-management/iso-9001-2026"
+}

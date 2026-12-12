@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.cochrane.handbook.batch03.c01.evidence-synthesis",
+  "enabler_id": "enabler.cochrane.handbook",
+  "capability_id": "C01.evidence-synthesis",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D07.public-health-welfare"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.cochrane.handbook.batch03.c01.evidence-synthesis"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "6.5",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Key Points、§12.1–12.2",
+    "介入研究のレビューに関する手順資料。資料の採否や個別の結論を自動で決めるものではない。"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.google.video-intelligence",
+  "name": {
+    "ja": "Google Cloud Video Intelligence API"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.google.video-intelligence.batch03-01"
+  ],
+  "homepage": "https://docs.cloud.google.com/video-intelligence/docs/object-tracking"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.github.issues",
+  "name": {
+    "ja": "GitHub Issues"
+  },
+  "types": [
+    "connector"
+  ],
+  "source_ids": [
+    "source.github.issues.batch03-01",
+    "source.github.issues.batch03-02"
+  ]
+}

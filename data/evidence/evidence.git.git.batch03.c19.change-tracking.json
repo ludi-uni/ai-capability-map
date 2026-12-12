@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.git.git.batch03.c19.change-tracking",
+  "enabler_id": "enabler.git.git",
+  "capability_id": "C19.change-tracking",
+  "subject": "capability-support",
+  "claim": "git log は親リンクをたどって到達可能なコミットの履歴を表示し、範囲又はパスで結果を絞り込める。",
+  "level": "E1",
+  "source_ids": [
+    "source.git.git.batch03-01"
+  ],
+  "tool_version": "2.50.0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　DESCRIPTION",
+    "ローカル又は取得済み履歴のみが対象で、変更の妥当性、完全な来歴又は外部同期は保証しない。"
+  ]
+}

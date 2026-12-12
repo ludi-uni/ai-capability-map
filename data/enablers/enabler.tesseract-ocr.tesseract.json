@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.tesseract-ocr.tesseract",
+  "name": {
+    "ja": "Tesseract OCR"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.tesseract-ocr.tesseract.batch03-01"
+  ],
+  "homepage": "https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html"
+}

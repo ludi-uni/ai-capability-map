@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.aws.dms.batch03.c14.migration",
+  "enabler_id": "enabler.aws.dms",
+  "capability_id": "C14.migration",
+  "subject": "capability-support",
+  "claim": "対象のテーブルやスキーマを選び、データの一括移行や移行中の変更の反映を構成できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.aws.dms.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　移行タスクの種類、Full load と CDC",
+    "対応する移行元と移行先、アクセス権、タスク設定が必要。移行後の全データの一致やシステム全体の切替は別途確認する。"
+  ]
+}

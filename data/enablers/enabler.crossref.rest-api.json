@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.crossref.rest-api",
+  "name": {
+    "ja": "Crossref REST API"
+  },
+  "types": [
+    "connector"
+  ],
+  "source_ids": [
+    "source.crossref.rest-api.batch03-01"
+  ],
+  "homepage": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/tips-for-using-the-crossref-rest-api/"
+}

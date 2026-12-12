@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.eu.funding-tenders-portal",
+  "name": {
+    "ja": "EU Funding & Tenders Portal"
+  },
+  "types": [
+    "observer"
+  ],
+  "source_ids": [
+    "source.eu.funding-tenders-portal.batch03-01"
+  ],
+  "homepage": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/om_en.pdf"
+}

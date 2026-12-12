@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.psf.requests.batch03.c10.api-operation",
+  "enabler_id": "enabler.psf.requests",
+  "capability_id": "C10.api-operation",
+  "subject": "capability-support",
+  "claim": "HTTPの要求にパラメータやデータを付けて送信し、応答の状態コードやJSONの内容を取り出せる。",
+  "level": "E1",
+  "source_ids": [
+    "source.psf.requests.batch03-01"
+  ],
+  "tool_version": "2.34.2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Make a Request、Response Status Codes、JSON Response Content",
+    "HTTPを使うAPIの呼び出しに限定。対象サービスの利用権限や応答内容が業務上の成功を意味するかは別に確認する。"
+  ]
+}

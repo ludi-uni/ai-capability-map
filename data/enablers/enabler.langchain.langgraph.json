@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.langchain.langgraph",
+  "name": {
+    "ja": "LangGraph"
+  },
+  "types": [
+    "runtime"
+  ],
+  "source_ids": [
+    "source.langchain.langgraph.batch03-01"
+  ],
+  "homepage": "https://docs.langchain.com/oss/python/langgraph/memory"
+}

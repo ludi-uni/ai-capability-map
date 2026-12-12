@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.github.wiki.batch03.c18.knowledge-update",
+  "enabler_id": "enabler.github.wiki",
+  "capability_id": "C18.knowledge-update",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.github.wiki.batch03.c18.knowledge-update"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Editing wiki pages",
+    "Wiki有効化と書込権限が必要であり、新根拠の信頼性、適用時点及び矛盾解消は未検証。"
+  ]
+}

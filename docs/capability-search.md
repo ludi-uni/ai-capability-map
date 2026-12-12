@@ -6,6 +6,7 @@ Run from the repository root:
 python scripts/search.py C10
 python scripts/search.py ブラウザ --format json
 python scripts/search.py "Qdrant ベクトル検索"
+python scripts/search.py "WBS NASA" --enabler-type procedure
 ```
 
 Search matches IDs, Japanese and English names, descriptions, curated aliases and linked tools. It normalizes case and character width and requires all whitespace-separated terms to match. Exact capability IDs and names rank first. Results include capabilities with no recorded assessments. The CLI prints a summary by default and uses UTF-8 for redirected output. JSON format version 0.1.0 includes the original capability, assessment, enabler and referenced evidence records.
@@ -19,6 +20,8 @@ python scripts/search.py C10 --min-support E1 --outcome not_tested --enabler-typ
 ```
 
 Filters are ANDed on the same assessment/enabler pair. A minimum support level matches when at least one referenced capability-support claim meets the threshold; unrelated rating or outcome evidence does not count. Outcome is the recorded value, not a new verification. Type is an exact enabler type. When any filter is supplied, capabilities with no matching pairs are omitted; without filters the original behavior and JSON format remain unchanged. E0–E5 are evidence levels, not rankings or guarantees.
+
+In [Batch 03](phase1-batch-03.md), `OCR Tesseract` returns an executor, `WBS NASA` a procedure and `Gherkin 試験設計` a knowledge resource. The CLI text summary shows `type` alongside `support` and `outcome`. JSON and MCP responses keep the original `enabler.types` array. The browser shows the type on each capability result and lists reference material alongside software under ツール一覧.
 
 ## Phase 3.3: static browser
 

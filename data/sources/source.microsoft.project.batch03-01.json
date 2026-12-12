@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.microsoft.project.batch03-01",
+  "name": {
+    "ja": "Microsoft Support — Distribute project work evenly (level resource assignments)"
+  },
+  "url": "https://support.microsoft.com/en-us/project/distribute-project-work-evenly-level-resource-assignments",
+  "checked_at": "2026-12-12",
+  "version": "Project Standard 2024 ほか対応製品を列挙",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

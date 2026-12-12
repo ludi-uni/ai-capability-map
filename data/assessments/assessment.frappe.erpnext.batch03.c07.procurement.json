@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.frappe.erpnext.batch03.c07.procurement",
+  "enabler_id": "enabler.frappe.erpnext",
+  "capability_id": "C07.procurement",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.management-strategy"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.frappe.erpnext.batch03.c07.procurement"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Create a Supplier Quotation from an RFQ、Supplier Quotation Comparison",
+    "仕入先と見積条件の登録が必要。調達先の妥当性、発注権限、契約の履行確認は別に扱う。"
+  ]
+}

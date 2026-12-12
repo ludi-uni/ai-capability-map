@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.restic.restic.batch03.c15.backup",
+  "enabler_id": "enabler.restic.restic",
+  "capability_id": "C15.backup",
+  "subject": "capability-support",
+  "claim": "restic はディレクトリの特定時点の内容を snapshot としてリポジトリへ保存する。",
+  "level": "E1",
+  "source_ids": [
+    "source.restic.restic.batch03-01"
+  ],
+  "tool_version": "0.20.0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Backing up",
+    "バックアップ先の準備が必要。読み取れないファイルを含まない部分的なスナップショットができる場合があり、全件の保存と復旧の可否は別に確認する。"
+  ]
+}

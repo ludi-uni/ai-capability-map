@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.gao.schedule-guide.batch03.c06.scheduling",
+  "enabler_id": "enabler.gao.schedule-guide",
+  "capability_id": "C06.scheduling",
+  "subject": "capability-support",
+  "claim": "全活動の期間と適用カレンダーを定め、活動・資源・日程の整合した工程表を作る手順を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.gao.schedule-guide.batch03-01"
+  ],
+  "tool_version": "GAO-16-89G",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Best Practice 4 Establishing the Duration of All Activities／Calendars",
+    "米国政府プログラムの統合工程表向けであり、期限達成、日程の現実性、資源可用性や将来の完了を保証しない。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.kubernetes.kubernetes.batch03.c21.constraint-maintenance",
+  "enabler_id": "enabler.kubernetes.kubernetes",
+  "capability_id": "C21.constraint-maintenance",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.infrastructure-networking"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.kubernetes.kubernetes.batch03.c21.constraint-maintenance"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "v1.37",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Job termination and cleanup、activeDeadlineSeconds",
+    "ジョブの時間制限に限定。中断・再開時の計時条件を確認する。任意の費用上限や業務上の操作範囲を保証しない。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.libreoffice.pdf-export.batch03-01",
+  "name": {
+    "ja": "PDF Export General"
+  },
+  "url": "https://help.libreoffice.org/latest/en-US/text/shared/01/ref_pdf_export_general.html",
+  "checked_at": "2026-12-12",
+  "version": "26.8 Help",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

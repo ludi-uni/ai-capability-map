@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.intuit.mailchimp.batch03.c23.segmentation",
+  "enabler_id": "enabler.intuit.mailchimp",
+  "capability_id": "C23.segmentation",
+  "subject": "capability-support",
+  "claim": "登録済みの連絡先を条件で絞り、対象者のグループを構成できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.intuit.mailchimp.batch03-03"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　About segments、Segmenting options",
+    "使える条件と組み合わせはプランや登録データに依存する。利用許可、区分の妥当性や母集団の代表性は別に確認する。"
+  ]
+}

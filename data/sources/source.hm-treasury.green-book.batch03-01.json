@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.hm-treasury.green-book.batch03-01",
+  "name": {
+    "ja": "The Green Book (2026)"
+  },
+  "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+  "checked_at": "2026-12-12",
+  "version": "2026年版（2026-10-28更新）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

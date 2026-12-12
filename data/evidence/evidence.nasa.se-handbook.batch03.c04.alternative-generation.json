@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.nasa.se-handbook.batch03.c04.alternative-generation",
+  "enabler_id": "enabler.nasa.se-handbook",
+  "capability_id": "C04.alternative-generation",
+  "subject": "capability-support",
+  "claim": "判断課題と評価条件に適合し得る設計・運用・費用・日程の異なる代替案を特定する工程を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.nasa.se-handbook.batch03-03"
+  ],
+  "tool_version": "NASA/SP-2016-6105 Rev 2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§6.8.1.2.2 Identify Alternative Solutions to Address Decision Issues",
+    "NASAの意思決定分析向けであり、候補の採用、実現可能性、優劣や完全な候補集合は保証しない。"
+  ]
+}

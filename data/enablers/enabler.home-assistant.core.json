@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.home-assistant.core",
+  "name": {
+    "ja": "Home Assistant REST API"
+  },
+  "types": [
+    "connector"
+  ],
+  "source_ids": [
+    "source.home-assistant.core.batch03-01"
+  ],
+  "homepage": "https://contributors.home-assistant.io/core/internals/rest-api/"
+}

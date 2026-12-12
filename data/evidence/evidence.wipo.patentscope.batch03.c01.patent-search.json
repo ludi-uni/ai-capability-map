@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.wipo.patentscope.batch03.c01.patent-search",
+  "enabler_id": "enabler.wipo.patentscope",
+  "capability_id": "C01.patent-search",
+  "subject": "capability-support",
+  "claim": "国際特許分類や文献番号などから特許文献を検索し、関連するファミリーの情報を参照できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.wipo.patentscope.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Search Interfaces、Families in PATENTSCOPE",
+    "参照版の説明と収録範囲に限定。現在の国別収録状況や個別の権利関係は別途確認が必要。"
+  ]
+}

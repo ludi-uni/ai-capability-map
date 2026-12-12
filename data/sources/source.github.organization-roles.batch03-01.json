@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.github.organization-roles.batch03-01",
+  "name": {
+    "ja": "Using organization roles"
+  },
+  "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/using-organization-roles",
+  "checked_at": "2026-12-12",
+  "version": "Web版（版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

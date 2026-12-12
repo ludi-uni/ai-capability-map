@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.kicad.kicad.batch03.c09.circuit-data-generation",
+  "enabler_id": "enabler.kicad.kicad",
+  "capability_id": "C09.circuit-data-generation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D03.circuit-pcb"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.kicad.kicad.batch03.c09.circuit-data-generation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "9.0.9",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Introduction to the KiCad Schematic Editor、Schematic Creation and Editing",
+    "回路図データの作成範囲に限定。製造工程での受入れや実機の動作は別に検証する。"
+  ]
+}

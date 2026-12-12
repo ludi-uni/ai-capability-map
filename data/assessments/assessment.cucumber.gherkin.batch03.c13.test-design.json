@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.cucumber.gherkin.batch03.c13.test-design",
+  "enabler_id": "enabler.cucumber.gherkin",
+  "capability_id": "C13.test-design",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.cucumber.gherkin.batch03.c13.test-design"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Example、Given・When・Then、Scenario Outline",
+    "ソフトウェア試験のシナリオ設計を支援する記法。網羅性の評価、実験計画全般や試験の実行は含まない。"
+  ]
+}

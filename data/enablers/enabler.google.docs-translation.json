@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.google.docs-translation",
+  "name": {
+    "ja": "Google Docs 文書翻訳"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.google.docs-translation.batch03-01"
+  ],
+  "homepage": "https://support.google.com/docs/answer/187189"
+}

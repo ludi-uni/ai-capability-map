@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.home-assistant.core.batch03.c10.device-operation",
+  "enabler_id": "enabler.home-assistant.core",
+  "capability_id": "C10.device-operation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D03.embedded-fpga"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.home-assistant.core.batch03.c10.device-operation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　States、Actions（/api/services）での状態変更とアクションの違い",
+    "設定済みの連携と許可が必要。表現される状態の変更だけでは機器の動作を意味せず、実物の応答は別途確認する。"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.apache.lucene.batch03.c02.indexing",
+  "enabler_id": "enabler.apache.lucene",
+  "capability_id": "C02.indexing",
+  "subject": "capability-support",
+  "claim": "文書を索引に追加し、対象を指定して更新・削除できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.apache.lucene.batch03-01"
+  ],
+  "tool_version": "9.12.1",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　IndexWriter クラス説明、addDocument・updateDocument・deleteDocuments",
+    "文書と索引対象の項目を準備する必要がある。更新の検索側への反映時期や検索品質は別の確認対象。"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.prometheus.prometheus.batch03.c15.monitoring",
+  "enabler_id": "enabler.prometheus.prometheus",
+  "capability_id": "C15.monitoring",
+  "subject": "capability-support",
+  "claim": "Prometheus は HTTP pull で時系列メトリクスを収集・保存し、規則から集約又はアラートを生成する。",
+  "level": "E1",
+  "source_ids": [
+    "source.prometheus.prometheus.batch03-02"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　What is Prometheus? / Architecture",
+    "計測対象、スクレープ到達性、アラート設定及び異常原因の診断は含まれない。"
+  ]
+}

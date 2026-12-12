@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.astral-sh.ruff.batch03.c13.static-inspection",
+  "enabler_id": "enabler.astral-sh.ruff",
+  "capability_id": "C13.static-inspection",
+  "subject": "capability-support",
+  "claim": "Pythonソースを選択した規則で静的に検査し、検出箇所とルール識別子を報告できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.astral-sh.ruff.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　ルールの選択、検査結果と終了状態",
+    "対象のファイルと有効な規則に限定。実行時の挙動や検査範囲外の品質は確認しない。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.nist.sp800-61.batch03.c22.incident-containment",
+  "enabler_id": "enabler.nist.sp800-61",
+  "capability_id": "C22.incident-containment",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.infrastructure-networking"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.nist.sp800-61.batch03.c22.incident-containment"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "Rev. 3",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　RS.MI、RS.MI-01",
+    "情報システムのインシデント対応を計画するための指針。実際の制限適用や封じ込めの成否は未確認。"
+  ]
+}

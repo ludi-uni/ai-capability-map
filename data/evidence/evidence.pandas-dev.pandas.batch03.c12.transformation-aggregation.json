@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.pandas-dev.pandas.batch03.c12.transformation-aggregation",
+  "enabler_id": "enabler.pandas-dev.pandas",
+  "capability_id": "C12.transformation-aggregation",
+  "subject": "capability-support",
+  "claim": "指定した列などをキーに行をグループ化し、各グループに集計処理を適用して結果をまとめられる。",
+  "level": "E1",
+  "source_ids": [
+    "source.pandas-dev.pandas.batch03-02"
+  ],
+  "tool_version": "3.1.2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　DataFrame.groupby、Examples",
+    "入力表と集計規則が必要。欠測キーの扱いや二重計上の有無はデータごとに確認する。"
+  ]
+}

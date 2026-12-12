@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.nasa.se-handbook.batch03-01",
+  "name": {
+    "ja": "NASA Systems Engineering Handbook"
+  },
+  "url": "https://science.nasa.gov/wp-content/uploads/2023/04/nasa_systems_engineering_handbook_0.pdf",
+  "checked_at": "2026-12-12",
+  "version": "NASA/SP-2016-6105 Rev 2",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

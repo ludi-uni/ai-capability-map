@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.dotnet.tasks",
+  "name": {
+    "ja": ".NET Tasks"
+  },
+  "types": [
+    "controller"
+  ],
+  "source_ids": [
+    "source.dotnet.tasks.batch03-01",
+    "source.dotnet.tasks.batch03-02",
+    "source.dotnet.tasks.batch03-03"
+  ]
+}

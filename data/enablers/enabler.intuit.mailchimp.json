@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.intuit.mailchimp",
+  "name": {
+    "ja": "Mailchimp"
+  },
+  "types": [
+    "controller"
+  ],
+  "source_ids": [
+    "source.intuit.mailchimp.batch03-01",
+    "source.intuit.mailchimp.batch03-02",
+    "source.intuit.mailchimp.batch03-03"
+  ]
+}

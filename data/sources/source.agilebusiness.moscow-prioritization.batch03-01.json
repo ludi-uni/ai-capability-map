@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.agilebusiness.moscow-prioritization.batch03-01",
+  "name": {
+    "ja": "What is MoSCoW Prioritization?"
+  },
+  "url": "https://www.agilebusiness.org/resource/what-is-moscow-prioritization/",
+  "checked_at": "2026-12-12",
+  "version": "Web版（2026-05-28）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

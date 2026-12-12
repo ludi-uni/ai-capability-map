@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.scipy.scipy.batch03-02",
+  "name": {
+    "ja": "SciPy — scipy.stats.ttest_ind"
+  },
+  "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html",
+  "checked_at": "2026-12-12",
+  "version": "1.18.0",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

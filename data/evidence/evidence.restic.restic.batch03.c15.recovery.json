@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.restic.restic.batch03.c15.recovery",
+  "enabler_id": "enabler.restic.restic",
+  "capability_id": "C15.recovery",
+  "subject": "capability-support",
+  "claim": "restic は指定 snapshot 又は latest snapshot の内容を対象ディレクトリへ復元できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.restic.restic.batch03-02"
+  ],
+  "tool_version": "0.20.0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Restoring from a snapshot",
+    "既存ファイルを既定で上書きし得るため、業務復旧、整合性及び復旧時間は確認しない。"
+  ]
+}

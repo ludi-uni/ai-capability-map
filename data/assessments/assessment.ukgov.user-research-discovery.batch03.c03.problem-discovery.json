@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.ukgov.user-research-discovery.batch03.c03.problem-discovery",
+  "enabler_id": "enabler.ukgov.user-research-discovery",
+  "capability_id": "C03.problem-discovery",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D09.ux-hci"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.ukgov.user-research-discovery.batch03.c03.problem-discovery"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "2016-11-18",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　How to do user research in discovery／Typical user research activities",
+    "英国政府サービスのdiscovery段階向けであり、原因や解決策の正しさ、他の業務への適用は証明しない。"
+  ]
+}

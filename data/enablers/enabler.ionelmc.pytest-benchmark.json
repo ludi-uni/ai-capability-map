@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.ionelmc.pytest-benchmark",
+  "name": {
+    "ja": "pytest-benchmark"
+  },
+  "types": [
+    "verifier"
+  ],
+  "source_ids": [
+    "source.ionelmc.pytest-benchmark.batch03-01"
+  ],
+  "homepage": "https://pytest-benchmark.readthedocs.io/en/latest/usage.html"
+}

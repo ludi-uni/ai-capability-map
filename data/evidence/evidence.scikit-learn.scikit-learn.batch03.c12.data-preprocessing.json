@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.scikit-learn.scikit-learn.batch03.c12.data-preprocessing",
+  "enabler_id": "enabler.scikit-learn.scikit-learn",
+  "capability_id": "C12.data-preprocessing",
+  "subject": "capability-support",
+  "claim": "学習用データから特徴ごとの平均と分散を求め、その統計量に基づいて別の入力の尺度をそろえられる。",
+  "level": "E1",
+  "source_ids": [
+    "source.scikit-learn.scikit-learn.batch03-02"
+  ],
+  "tool_version": "1.10.0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　StandardScaler、fit、transform",
+    "数値特徴量の標準化に限定。データの分割、外れ値の扱い、利用目的への適合は利用者が確認する。"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.pandas-dev.pandas.batch03.c12.exploratory-analysis",
+  "enabler_id": "enabler.pandas-dev.pandas",
+  "capability_id": "C12.exploratory-analysis",
+  "subject": "capability-support",
+  "claim": "数値列の件数、平均、分位点やカテゴリ列の種類数・最頻値などを要約し、列ごとの分布の探索を支援する。",
+  "level": "E1",
+  "source_ids": [
+    "source.pandas-dev.pandas.batch03-01"
+  ],
+  "tool_version": "3.1.2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　DataFrame.describe、Examples",
+    "表の記述統計に限る。欠測の影響、集団差や因果関係の解釈は自動で確定しない。"
+  ]
+}

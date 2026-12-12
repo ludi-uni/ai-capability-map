@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.asweigart.pyautogui",
+  "name": {
+    "ja": "PyAutoGUI"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.asweigart.pyautogui.batch03-01"
+  ],
+  "homepage": "https://pyautogui.readthedocs.io/en/latest/quickstart.html"
+}

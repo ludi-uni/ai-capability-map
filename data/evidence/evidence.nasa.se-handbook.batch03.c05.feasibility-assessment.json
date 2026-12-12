@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.nasa.se-handbook.batch03.c05.feasibility-assessment",
+  "enabler_id": "enabler.nasa.se-handbook",
+  "capability_id": "C05.feasibility-assessment",
+  "subject": "capability-support",
+  "claim": "要求を満たし得る代替設計を作成し、要求・制約に照らして検証する工程の参照枠を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.nasa.se-handbook.batch03-01"
+  ],
+  "tool_version": "NASA/SP-2016-6105 Rev 2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§4.2 Technical Requirements Definition、§4.4 Design Solution Definition",
+    "NASAのシステム設計向けであり、候補の技術的・法的・経済的実現可能性、実装結果や承認を保証しない。"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.aws.ec2-predictive-scaling.batch03.c07.capacity-planning",
+  "enabler_id": "enabler.aws.ec2-predictive-scaling",
+  "capability_id": "C07.capacity-planning",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.infrastructure-networking"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.aws.ec2-predictive-scaling.batch03.c07.capacity-planning"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　メトリクスの分析と forecast only モード",
+    "対象はEC2 Auto Scalingグループ。履歴と予測に適した負荷指標が必要で、未知の需要変化やサービス水準の維持は別途評価する。"
+  ]
+}

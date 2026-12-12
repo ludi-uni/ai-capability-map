@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.hm-treasury.green-book",
+  "name": {
+    "ja": "The Green Book (2026)"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.hm-treasury.green-book.batch03-01"
+  ],
+  "homepage": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026"
+}

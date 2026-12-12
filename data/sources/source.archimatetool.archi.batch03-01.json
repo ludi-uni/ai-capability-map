@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.archimatetool.archi.batch03-01",
+  "name": {
+    "ja": "Archi User Guide"
+  },
+  "url": "https://www.archimatetool.com/downloads/archi/Archi%20User%20Guide.pdf",
+  "checked_at": "2026-12-12",
+  "version": "5.12.0",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

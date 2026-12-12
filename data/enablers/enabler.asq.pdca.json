@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.asq.pdca",
+  "name": {
+    "ja": "ASQ PDCAサイクル"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.asq.pdca.batch03-01"
+  ],
+  "homepage": "https://asq.org/quality-resources/pdca-cycle"
+}

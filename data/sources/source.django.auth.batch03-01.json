@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.django.auth.batch03-01",
+  "name": {
+    "ja": "Django — Using the Django authentication system"
+  },
+  "url": "https://docs.djangoproject.com/en/5.2/topics/auth/default/",
+  "checked_at": "2026-12-12",
+  "version": "5.2",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.google.docs",
+  "name": {
+    "ja": "Google Docs"
+  },
+  "types": [
+    "connector"
+  ],
+  "source_ids": [
+    "source.google.docs.batch03-01"
+  ],
+  "homepage": "https://support.google.com/docs/answer/6239410"
+}

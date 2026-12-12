@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.ukgov.retiring-service.batch03-01",
+  "name": {
+    "ja": "Retiring your service"
+  },
+  "url": "https://www.gov.uk/service-manual/agile-delivery/retiring-your-service",
+  "checked_at": "2026-12-12",
+  "version": "2025-08-26 更新",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

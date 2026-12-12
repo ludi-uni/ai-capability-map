@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.ffmpeg.ffmpeg.batch03.c09.video-editing",
+  "enabler_id": "enabler.ffmpeg.ffmpeg",
+  "capability_id": "C09.video-editing",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D10.video"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.ffmpeg.ffmpeg.batch03.c09.video-editing"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "8.0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　フィルター文書内の color、trim、concat",
+    "映像の生成・編集処理の一部。区間の時刻、形式、音声の同期や出力品質は別に検査する。"
+  ]
+}

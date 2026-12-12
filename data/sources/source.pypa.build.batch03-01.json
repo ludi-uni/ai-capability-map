@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.pypa.build.batch03-01",
+  "name": {
+    "ja": "Basic Usage"
+  },
+  "url": "https://build.pypa.io/en/latest/how-to/basic-usage.html",
+  "checked_at": "2026-12-12",
+  "version": "1.6.1",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

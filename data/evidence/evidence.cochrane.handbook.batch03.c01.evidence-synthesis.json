@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.cochrane.handbook.batch03.c01.evidence-synthesis",
+  "enabler_id": "enabler.cochrane.handbook",
+  "capability_id": "C01.evidence-synthesis",
+  "subject": "capability-support",
+  "claim": "効果推定値をまとめにくい場合に、研究結果を表や図で提示し、利用できるデータに合わせて統合方法を選ぶ手順を示す。",
+  "level": "E1",
+  "source_ids": [
+    "source.cochrane.handbook.batch03-01"
+  ],
+  "tool_version": "6.5",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Key Points、§12.1–12.2",
+    "介入研究のレビューに関する手順資料。資料の採否や個別の結論を自動で決めるものではない。"
+  ]
+}

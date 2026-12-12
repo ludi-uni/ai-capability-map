@@ -62,6 +62,7 @@ button,select{min-height:44px}summary{padding:8px 0}article{overflow-wrap:anywhe
 <section id="guide" class="panel" hidden>
 <h1 tabindex="-1">評価基準 — 何を確認しているの？</h1>
 <p>このサイトでは、AIが使える手段を探すために「どんな機能があるか」「どこまで確かめたか」「どう使えるか」を分けて記録しています。ツールに総合点を付けたり、安全性を保証したりするものではありません。</p>
+<p>「ツール一覧」には「手順」や「知識」として参照するガイドや仕様書も含みます。例えば、作業を分解する手引きは計画の参考になります。自動で作業を割り当てる機能まで確認したわけではありません。</p>
 <h2>1. 根拠の水準：どこまで調べたか</h2>
 <p>例えば、ブラウザを操作できるツールを見つけた場合、公式説明に書いてあるだけなのか、実際に操作して成功条件を確認したのかでは、根拠が異なります。</p>
 <table><thead><tr><th scope="col">水準</th><th scope="col">意味</th></tr></thead><tbody>
@@ -194,12 +195,12 @@ function showPair(parent,m,label){
  const p=append(parent,"div","");p.className="pair";
  const a=m.assessment;
  shareLink(p,view==="tools"?"capabilities":"tools",view==="tools"?a.capability_id:m.enabler.id,label);
- append(p,"p","動作検証： "+(outcomes[a.outcome]||a.outcome)+" / 根拠： "+(m.support_levels.map(levelText).join(", ")||"記録なし"));
+ const kind=view==="tools"?"":"種類： "+m.enabler.types.map(typeText).join("、")+" / ";
+ append(p,"p",kind+"動作検証： "+(outcomes[a.outcome]||a.outcome)+" / 根拠： "+(m.support_levels.map(levelText).join(", ")||"記録なし"));
  append(p,"small","対象版： "+(a.tool_version||"未記録")+" · 確認日： "+a.checked_at);
  const d=append(p,"details","");append(d,"summary","評価の詳細");
  const dl=append(d,"dl","");
  field(dl,"評価の状態",statuses[a.status]||a.status);
- field(dl,"ツールの種類",m.enabler.types.map(typeText).join("、"));
  field(dl,"対象バージョン",a.tool_version);
  field(dl,"確認日",a.checked_at);
  field(dl,"適用範囲",a.domain_scope.type==="cross-domain"?"分野横断":a.domain_scope.type==="specific"?a.domain_scope.domain_ids.join("、"):"不明");

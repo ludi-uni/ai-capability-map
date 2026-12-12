@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.cochrane.handbook",
+  "name": {
+    "ja": "Cochrane Handbook for Systematic Reviews of Interventions"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.cochrane.handbook.batch03-01"
+  ],
+  "homepage": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-12"
+}

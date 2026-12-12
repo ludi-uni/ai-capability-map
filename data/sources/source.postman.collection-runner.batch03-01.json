@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.postman.collection-runner.batch03-01",
+  "name": {
+    "ja": "Postman — Test your API using the Collection Runner"
+  },
+  "url": "https://learning.postman.com/latest-v-12/docs/tests-and-scripts/running-collections/intro-to-collection-runs/intro-to-collection-runs-overview",
+  "checked_at": "2026-12-12",
+  "version": "Postman v12 オンライン文書",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

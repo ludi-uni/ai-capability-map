@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.w3c.prov-dm.batch03-01",
+  "name": {
+    "ja": "PROV-DM: The PROV Data Model"
+  },
+  "url": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+  "checked_at": "2026-12-12",
+  "version": "W3C Recommendation 2013-04-30",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

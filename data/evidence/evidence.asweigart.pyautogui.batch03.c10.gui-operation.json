@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.asweigart.pyautogui.batch03.c10.gui-operation",
+  "enabler_id": "enabler.asweigart.pyautogui",
+  "capability_id": "C10.gui-operation",
+  "subject": "capability-support",
+  "claim": "画面の指定位置へのマウス操作とキーボード入力をプログラムから行える。",
+  "level": "E1",
+  "source_ids": [
+    "source.asweigart.pyautogui.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Mouse Functions、Keyboard Functions",
+    "対象の識別、フォーカス、画面配置に依存する。入力後に目的の状態になったかは確認が必要。"
+  ]
+}

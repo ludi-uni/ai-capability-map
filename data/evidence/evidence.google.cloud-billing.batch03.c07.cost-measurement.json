@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.google.cloud-billing.batch03.c07.cost-measurement",
+  "enabler_id": "enabler.google.cloud-billing",
+  "capability_id": "C07.cost-measurement",
+  "subject": "capability-support",
+  "claim": "請求記録の対象期間を選び、サービス、プロジェクトなどの単位で費用を集計し、内訳を表示できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.google.cloud-billing.batch03-02"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Group by、利用日と請求月の違い",
+    "閲覧権限が必要。課金記録の反映遅れや利用日と請求月のずれがあり、任意の社内配賦基準への適合は未確認。"
+  ]
+}

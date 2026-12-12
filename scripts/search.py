@@ -35,8 +35,9 @@ def main(argv=None):
                 a = match["assessment"]
                 levels = {e["id"]: e["level"] for e in match["evidence"]}
                 support = ", ".join(levels[i] for i in a["support_evidence_ids"])
+                roles = ", ".join(match["enabler"]["types"])
                 print(f'  {match["enabler"]["id"]} | {a["id"]} | '
-                      f'support: {support} | outcome: {a["outcome"]}')
+                      f'support: {support} | outcome: {a["outcome"]} | type: {roles}')
         if not results:
             print("No matching capabilities")
     return 0

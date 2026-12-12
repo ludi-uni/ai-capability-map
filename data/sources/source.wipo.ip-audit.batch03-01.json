@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.wipo.ip-audit.batch03-01",
+  "name": {
+    "ja": "Uncovering IP Risks and Potential: IP Audit"
+  },
+  "url": "https://www.wipo.int/en/web/business/ip-audit",
+  "checked_at": "2026-12-12",
+  "version": "Web版（版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

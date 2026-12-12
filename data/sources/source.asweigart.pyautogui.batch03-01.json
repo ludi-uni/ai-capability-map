@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.asweigart.pyautogui.batch03-01",
+  "name": {
+    "ja": "PyAutoGUI — Cheat Sheet"
+  },
+  "url": "https://pyautogui.readthedocs.io/en/latest/quickstart.html",
+  "checked_at": "2026-12-12",
+  "version": "latest（オンライン版）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.google.sre-postmortem.batch03-01",
+  "name": {
+    "ja": "Site Reliability Engineering — Postmortem Culture: Learning from Failure"
+  },
+  "url": "https://sre.google/sre-book/postmortem-culture/",
+  "checked_at": "2026-12-12",
+  "version": "2016年、第15章",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

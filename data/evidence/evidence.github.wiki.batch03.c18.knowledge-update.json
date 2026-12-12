@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.github.wiki.batch03.c18.knowledge-update",
+  "enabler_id": "enabler.github.wiki",
+  "capability_id": "C18.knowledge-update",
+  "subject": "capability-support",
+  "claim": "Wikiページを編集し、変更説明をコミットメッセージとして記録して知識内容を更新する機能を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.github.wiki.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Editing wiki pages",
+    "Wiki有効化と書込権限が必要であり、新根拠の信頼性、適用時点及び矛盾解消は未検証。"
+  ]
+}

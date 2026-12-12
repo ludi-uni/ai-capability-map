@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.github.audit-log",
+  "name": {
+    "ja": "GitHub 組織監査ログ"
+  },
+  "types": [
+    "observer"
+  ],
+  "source_ids": [
+    "source.github.audit-log.batch03-01"
+  ],
+  "homepage": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.microbit.microbit.batch03.c11.physical-measurement",
+  "enabler_id": "enabler.microbit.microbit",
+  "capability_id": "C11.physical-measurement",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D03.embedded-fpga"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.microbit.microbit.batch03.c11.physical-measurement"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Temperature sensor",
+    "対象機器と読み取り処理が必要。プロセッサの温度に基づく近似で、校正済みの室温測定を保証しない。"
+  ]
+}

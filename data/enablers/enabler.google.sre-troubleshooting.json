@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.google.sre-troubleshooting",
+  "name": {
+    "ja": "Google SRE 障害診断ガイド"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.google.sre-troubleshooting.batch03-01"
+  ],
+  "homepage": "https://sre.google/sre-book/effective-troubleshooting/"
+}

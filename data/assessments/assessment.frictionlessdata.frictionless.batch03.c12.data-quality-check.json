@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.frictionlessdata.frictionless.batch03.c12.data-quality-check",
+  "enabler_id": "enabler.frictionlessdata.frictionless",
+  "capability_id": "C12.data-quality-check",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D02.data-science"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.frictionlessdata.frictionless.batch03.c12.data-quality-check"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Validating Data、Data Errors",
+    "入力形式や適用した規則の範囲に限る。記入内容が現実と一致するかは原資料との照合が必要。"
+  ]
+}

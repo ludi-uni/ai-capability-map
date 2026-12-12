@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.apache.lucene.batch03-01",
+  "name": {
+    "ja": "Apache Lucene Core — IndexWriter"
+  },
+  "url": "https://lucene.apache.org/core/9_12_1/core/org/apache/lucene/index/IndexWriter.html",
+  "checked_at": "2026-12-12",
+  "version": "9.12.1",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

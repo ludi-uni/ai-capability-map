@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.giampaolo.psutil.batch03.c11.system-state-observation",
+  "enabler_id": "enabler.giampaolo.psutil",
+  "capability_id": "C11.system-state-observation",
+  "subject": "capability-support",
+  "claim": "PythonからCPU使用率、メモリの状態、個別プロセスの情報を取得できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.giampaolo.psutil.batch03-01"
+  ],
+  "tool_version": "7.2.2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　System related functions — CPU、Memory、Processes",
+    "利用するOSと権限により取得範囲が異なる。観測した状態だけで異常や原因を判定しない。"
+  ]
+}

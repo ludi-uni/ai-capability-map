@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.pandas-dev.pandas.batch03-02",
+  "name": {
+    "ja": "pandas — DataFrame.groupby"
+  },
+  "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html",
+  "checked_at": "2026-12-12",
+  "version": "3.1.2",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

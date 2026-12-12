@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.audacity.audacity.batch03.c09.audio-editing",
+  "enabler_id": "enabler.audacity.audacity",
+  "capability_id": "C09.audio-editing",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D10.audio"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.audacity.audacity.batch03.c09.audio-editing"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Generate Menu 冒頭、Tone、Silence",
+    "合成音や無音区間の生成・編集に限定。文章からの読み上げ、話者の再現や完成音質は対象外。"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.kubernetes.kubernetes.batch03.c21.parallel-execution",
+  "enabler_id": "enabler.kubernetes.kubernetes",
+  "capability_id": "C21.parallel-execution",
+  "subject": "capability-support",
+  "claim": "単一のJobで、所定の完了数を目指す処理や作業キューの処理を複数のPodで並行して進められる。",
+  "level": "E1",
+  "source_ids": [
+    "source.kubernetes.kubernetes.batch03-02"
+  ],
+  "tool_version": "v1.37",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Parallel execution for Jobs",
+    "同一Job内の並行処理に限定。実並列数は要求値と異なることがあり、処理の重複防止や工程間の依存制御は別に設計する。"
+  ]
+}

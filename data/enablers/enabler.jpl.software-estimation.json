@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.jpl.software-estimation",
+  "name": {
+    "ja": "JPL Handbook for Software Cost Estimation"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.jpl.software-estimation.batch03-01"
+  ],
+  "homepage": "https://swehb.nasa.gov/download/attachments/16450436/Handbook_for_Software_Cost_Estimation.pdf?api=v2"
+}

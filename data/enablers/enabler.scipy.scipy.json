@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.scipy.scipy",
+  "name": {
+    "ja": "SciPy"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.scipy.scipy.batch03-01",
+    "source.scipy.scipy.batch03-02"
+  ]
+}

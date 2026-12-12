@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.eclipse.rdf4j.batch03.c02.knowledge-relations",
+  "enabler_id": "enabler.eclipse.rdf4j",
+  "capability_id": "C02.knowledge-relations",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.eclipse.rdf4j.batch03.c02.knowledge-relations"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Adding RDF to a repository、ステートメントの取得・削除例",
+    "識別子、関係の語彙と根拠は利用側で指定する。関係の妥当性や同名概念の識別は別途確認する。"
+  ]
+}

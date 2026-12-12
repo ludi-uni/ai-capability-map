@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.google.carbon-footprint.batch03.c07.environmental-impact",
+  "enabler_id": "enabler.google.carbon-footprint",
+  "capability_id": "C07.environmental-impact",
+  "subject": "capability-support",
+  "claim": "クラウド利用に伴う温室効果ガス排出量の推計を、ロケーション基準の表示でプロジェクトごとに確認できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.google.carbon-footprint.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Carbon emissions by project",
+    "対象の請求先と対応サービスに限定。個別の報告は第三者保証を受けたものとは扱わず、製品全体や排出以外の負荷を含まない。"
+  ]
+}

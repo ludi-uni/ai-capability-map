@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.libreoffice.writer.batch03.c09.document-editing",
+  "enabler_id": "enabler.libreoffice.writer",
+  "capability_id": "C09.document-editing",
+  "domain_scope": {
+    "type": "unknown",
+    "domain_ids": []
+  },
+  "support_evidence_ids": [
+    "evidence.libreoffice.writer.batch03.c09.document-editing"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "26.8",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Writing、Desktop Publishing with LibreOffice Writer",
+    "文書作成と書式設定が対象。文章の事実確認、他の閲覧環境での組版の一致は別途確認する。"
+  ]
+}

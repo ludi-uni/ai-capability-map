@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.sba.plan-business",
+  "name": {
+    "ja": "米国SBA 事業計画ガイド"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.sba.plan-business.batch03-01"
+  ],
+  "homepage": "https://www.sba.gov/counseling/plan-your-business/"
+}

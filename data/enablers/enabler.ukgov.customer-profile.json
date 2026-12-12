@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.ukgov.customer-profile",
+  "name": {
+    "ja": "GOV.UK Ideal Customer Profile"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.ukgov.customer-profile.batch03-01"
+  ],
+  "homepage": "https://www.gov.uk/government/publications/unlocking-space-for-investment-growth-hub/track-3-ideal-customer-profile"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.gentner.structure-mapping.batch03.c04.cross-domain-combination",
+  "enabler_id": "enabler.gentner.structure-mapping",
+  "capability_id": "C04.cross-domain-combination",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D12.psychology-cognition"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.gentner.structure-mapping.batch03.c04.cross-domain-combination"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "1983年4月",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Abstract",
+    "認知科学の理論であり、異分野への転用の成立、効果、安全性や実装可能性を保証しない。"
+  ]
+}

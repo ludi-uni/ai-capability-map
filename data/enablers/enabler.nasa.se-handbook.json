@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.nasa.se-handbook",
+  "name": {
+    "ja": "NASA Systems Engineering Handbook"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.nasa.se-handbook.batch03-01",
+    "source.nasa.se-handbook.batch03-02",
+    "source.nasa.se-handbook.batch03-03"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.freecad.freecad.batch03.c08.spatial-design",
+  "enabler_id": "enabler.freecad.freecad",
+  "capability_id": "C08.spatial-design",
+  "subject": "capability-support",
+  "claim": "実寸の単位と数値などのパラメータを用いて形状を定義し、寸法条件に応じて設計を編集できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.freecad.freecad.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Made to build for the real world、A wi(l)dly parametric environment",
+    "形状や拘束条件を与える設計作業を支援する。全条件の両立、製作可能性や完成品の寸法は別に確認する。"
+  ]
+}

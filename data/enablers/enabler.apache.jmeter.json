@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.apache.jmeter",
+  "name": {
+    "ja": "Apache JMeter"
+  },
+  "types": [
+    "observer"
+  ],
+  "source_ids": [
+    "source.apache.jmeter.batch03-01"
+  ],
+  "homepage": "https://jmeter.apache.org/usermanual/component_reference.html#Aggregate_Report"
+}

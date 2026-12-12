@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.apache.jmeter.batch03-01",
+  "name": {
+    "ja": "Apache JMeter — Component Reference"
+  },
+  "url": "https://jmeter.apache.org/usermanual/component_reference.html#Aggregate_Report",
+  "checked_at": "2026-12-12",
+  "version": "オンラインマニュアル",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

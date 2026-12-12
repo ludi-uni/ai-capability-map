@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.gao.schedule-guide.batch03.c06.progress-tracking",
+  "enabler_id": "enabler.gao.schedule-guide",
+  "capability_id": "C06.progress-tracking",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.management-strategy"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.gao.schedule-guide.batch03.c06.progress-tracking"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "GAO-16-89G",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Best Practice 9 Updating the Schedule Using Actual Progress and Logic",
+    "米国政府プログラムの統合工程表向けであり、報告実績の正確さ、遅延原因、回復策の有効性や完了予測を保証しない。"
+  ]
+}

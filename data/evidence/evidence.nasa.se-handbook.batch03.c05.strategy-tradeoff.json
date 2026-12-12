@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.nasa.se-handbook.batch03.c05.strategy-tradeoff",
+  "enabler_id": "enabler.nasa.se-handbook",
+  "capability_id": "C05.strategy-tradeoff",
+  "subject": "capability-support",
+  "claim": "評価基準・尺度・重要度を定め、候補を評価し、仮定・不確実性・影響を意思決定者へ報告する工程を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.nasa.se-handbook.batch03-03"
+  ],
+  "tool_version": "NASA/SP-2016-6105 Rev 2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§6.8.1.2.1–6 Define criteria through Report analysis results",
+    "NASAの意思決定分析向けであり、価値判断、重み付け、採用結果や不確実性低減の十分性を保証しない。"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.stately.xstate.batch03.c08.behavior-modeling",
+  "enabler_id": "enabler.stately.xstate",
+  "capability_id": "C08.behavior-modeling",
+  "subject": "capability-support",
+  "claim": "状態ごとに受け付ける事象と遷移先を定義し、事象に応じて変化する挙動を状態機械で表現できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.stately.xstate.batch03-01"
+  ],
+  "tool_version": "v5",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Events and transitions、遷移先と条件の定義",
+    "離散的な状態遷移の記述に限定。未定義の事象やモデルと実際の対象との対応は別に検査する。"
+  ]
+}

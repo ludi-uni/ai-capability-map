@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.dafny-lang.dafny",
+  "name": {
+    "ja": "Dafny"
+  },
+  "types": [
+    "verifier"
+  ],
+  "source_ids": [
+    "source.dafny-lang.dafny.batch03-01"
+  ],
+  "homepage": "https://dafny.org/v4.9.1/DafnyRef/DafnyRef"
+}

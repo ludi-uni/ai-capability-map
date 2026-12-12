@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.ukgov.user-research-discovery",
+  "name": {
+    "ja": "GOV.UK Service Manual — User research in discovery"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.ukgov.user-research-discovery.batch03-01"
+  ],
+  "homepage": "https://www.gov.uk/service-manual/user-research/user-research-in-discovery"
+}

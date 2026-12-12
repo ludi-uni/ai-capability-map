@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.hm-treasury.mcda.batch03-01",
+  "name": {
+    "ja": "Use of Multi-Criteria Decision Analysis in options appraisal of economic cases"
+  },
+  "url": "https://www.gov.uk/government/publications/green-book-supplementary-guidance-use-of-multi-criteria-decision-analysis/use-of-multi-criteria-decision-analysis-in-options-appraisal-of-economic-cases",
+  "checked_at": "2026-12-12",
+  "version": "2024-06-24 公開",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

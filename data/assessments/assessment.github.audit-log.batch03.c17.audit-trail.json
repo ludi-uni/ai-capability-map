@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.github.audit-log.batch03.c17.audit-trail",
+  "enabler_id": "enabler.github.audit-log",
+  "capability_id": "C17.audit-trail",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.github.audit-log.batch03.c17.audit-trail"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Searching the audit log",
+    "組織所有者権限と保持期間の範囲に依存し、全業務の経緯を再構成できることは未検証。"
+  ]
+}

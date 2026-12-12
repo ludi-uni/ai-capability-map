@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.scikit-learn.scikit-learn.batch03-03",
+  "name": {
+    "ja": "scikit-learn — RandomForestRegressor"
+  },
+  "url": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html",
+  "checked_at": "2026-12-12",
+  "version": "1.10.0",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

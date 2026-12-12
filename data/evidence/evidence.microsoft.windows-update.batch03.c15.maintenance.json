@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.microsoft.windows-update.batch03.c15.maintenance",
+  "enabler_id": "enabler.microsoft.windows-update",
+  "capability_id": "C15.maintenance",
+  "subject": "capability-support",
+  "claim": "Windows Update はスキャン、ダウンロード、インストール、コミットと再起動の段階で更新を適用する。",
+  "level": "E1",
+  "source_ids": [
+    "source.microsoft.windows-update.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　How Windows updates work",
+    "対象は対応するWindowsクライアントの更新処理。適用後の機能や他のソフトウェアとの互換性は別途検証する。"
+  ]
+}

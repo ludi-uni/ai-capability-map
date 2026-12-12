@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.google.cloud-billing.batch03-02",
+  "name": {
+    "ja": "Google Cloud Billing — Analyze billing data and cost trends with Reports"
+  },
+  "url": "https://docs.cloud.google.com/billing/docs/how-to/reports",
+  "checked_at": "2026-12-12",
+  "version": "2026-12-10 更新",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

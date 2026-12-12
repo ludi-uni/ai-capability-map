@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.pypa.pip",
+  "name": {
+    "ja": "pip"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.pypa.pip.batch03-01",
+    "source.pypa.pip.batch03-02"
+  ]
+}

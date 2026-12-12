@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.github.issues.batch03.c17.exception-management",
+  "enabler_id": "enabler.github.issues",
+  "capability_id": "C17.exception-management",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.github.issues.batch03.c17.exception-management"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Metadata on issues、Efficient communication",
+    "Issueとして登録した事象の追跡に限定。規則上の例外を自動検知したり、例外承認や解決を保証したりする機能とは区別する。"
+  ]
+}

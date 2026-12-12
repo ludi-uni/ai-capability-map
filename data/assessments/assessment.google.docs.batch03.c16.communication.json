@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.google.docs.batch03.c16.communication",
+  "enabler_id": "enabler.google.docs",
+  "capability_id": "C16.communication",
+  "domain_scope": {
+    "type": "unknown",
+    "domain_ids": []
+  },
+  "support_evidence_ids": [
+    "evidence.google.docs.batch03.c16.communication"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Send a comment to a specific person",
+    "相手の通知受領や理解は別途確認が必要であり、送信対象の適切性は保証しない。"
+  ]
+}

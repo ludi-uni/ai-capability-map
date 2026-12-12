@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.scikit-learn.scikit-learn",
+  "name": {
+    "ja": "scikit-learn"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.scikit-learn.scikit-learn.batch03-01",
+    "source.scikit-learn.scikit-learn.batch03-02",
+    "source.scikit-learn.scikit-learn.batch03-03"
+  ]
+}

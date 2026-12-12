@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.nasa.wbs-handbook",
+  "name": {
+    "ja": "NASA Work Breakdown Structure Handbook"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.nasa.wbs-handbook.batch03-01"
+  ],
+  "homepage": "https://www.nasa.gov/wp-content/uploads/2025/06/nasa-wbs-handbook.pdf"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.archimatetool.archi.batch03.c08.architecture-design",
+  "enabler_id": "enabler.archimatetool.archi",
+  "capability_id": "C08.architecture-design",
+  "subject": "capability-support",
+  "claim": "ArchiMateモデルの要素と関係をビューに配置し、関係者が着目する観点に応じて構成を表現できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.archimatetool.archi.batch03-01"
+  ],
+  "tool_version": "5.12.0",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Creating a New View、Viewpoints",
+    "モデルの作成・表現を支援する。設計判断、要求との整合性や実装の妥当性を自動で保証しない。"
+  ]
+}

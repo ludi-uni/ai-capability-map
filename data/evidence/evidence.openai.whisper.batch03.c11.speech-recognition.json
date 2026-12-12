@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.openai.whisper.batch03.c11.speech-recognition",
+  "enabler_id": "enabler.openai.whisper",
+  "capability_id": "C11.speech-recognition",
+  "subject": "capability-support",
+  "claim": "音声ファイルを入力として、コマンドラインやPythonから発話の書き起こしを取得できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.openai.whisper.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Command-line usage、Python usage",
+    "対応するモデルと音声処理環境が必要。言語別の精度、話者分離やリアルタイム性能は未確認。"
+  ]
+}

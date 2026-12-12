@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.gao.schedule-guide.batch03.c06.replanning",
+  "enabler_id": "enabler.gao.schedule-guide",
+  "capability_id": "C06.replanning",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D13.management-strategy"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.gao.schedule-guide.batch03.c06.replanning"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "GAO-16-89G",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Best Practice 10 Maintaining a Baseline Schedule／Strategies for Recovery and Acceleration",
+    "米国政府プログラムの統合工程表向けであり、再計画の承認、回復の成功、基準変更の正当性や影響の完全性を保証しない。"
+  ]
+}

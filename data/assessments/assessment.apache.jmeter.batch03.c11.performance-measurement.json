@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.apache.jmeter.batch03.c11.performance-measurement",
+  "enabler_id": "enabler.apache.jmeter",
+  "capability_id": "C11.performance-measurement",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.web-mobile"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.apache.jmeter.batch03.c11.performance-measurement"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Aggregate Report",
+    "試験計画と測定対象の準備が必要。負荷条件の妥当性や目標の達成は別に判断する。"
+  ]
+}

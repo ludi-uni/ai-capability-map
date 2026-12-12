@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.google.cloud-billing.batch03.c07.budget-management",
+  "enabler_id": "enabler.google.cloud-billing",
+  "capability_id": "C07.budget-management",
+  "subject": "capability-support",
+  "claim": "対象プロジェクトや期間を定め、発生費用や予測費用と予算額を比較して、設定した水準で通知できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.google.cloud-billing.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　予算の対象範囲・期間、実績と予測に基づく通知条件",
+    "対象の請求先と権限設定が必要。通知のみの予算では、通知によってサービスの利用や支出が自動停止するとは限らない。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.eclipse.rdf4j.batch03-01",
+  "name": {
+    "ja": "Eclipse RDF4J — The Repository API"
+  },
+  "url": "https://rdf4j.org/documentation/programming/repository/",
+  "checked_at": "2026-12-12",
+  "version": "Web版（版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

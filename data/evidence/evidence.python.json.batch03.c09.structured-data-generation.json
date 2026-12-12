@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.python.json.batch03.c09.structured-data-generation",
+  "enabler_id": "enabler.python.json",
+  "capability_id": "C09.structured-data-generation",
+  "subject": "capability-support",
+  "claim": "対応するPythonの値をJSON形式の文字列やファイルへの出力に変換できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.python.json.batch03-01"
+  ],
+  "tool_version": "3.12.16",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Basic Usage、dump、dumps",
+    "構造化した値の直列化に限定。規格外の数値の扱いや利用側のスキーマ・意味上の制約は別途確認する。"
+  ]
+}

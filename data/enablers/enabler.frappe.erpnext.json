@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.frappe.erpnext",
+  "name": {
+    "ja": "ERPNext"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.frappe.erpnext.batch03-01",
+    "source.frappe.erpnext.batch03-02"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.aws.dms.batch03.c21.preflight-check",
+  "enabler_id": "enabler.aws.dms",
+  "capability_id": "C21.preflight-check",
+  "subject": "capability-support",
+  "claim": "AWS DMS の premigration assessment は移行タスクの構成要素を評価し、実行前に失敗要因となる要件欠落又は既知の制限を識別する。",
+  "level": "E1",
+  "source_ids": [
+    "source.aws.dms.batch03-03"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Enabling and working with premigration assessments for a task",
+    "対応する評価項目だけが対象で、移行の成功、全互換性又は実行後の整合性は保証しない。"
+  ]
+}

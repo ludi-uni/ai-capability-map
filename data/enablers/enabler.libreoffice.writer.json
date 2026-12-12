@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.libreoffice.writer",
+  "name": {
+    "ja": "LibreOffice Writer"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.libreoffice.writer.batch03-01"
+  ],
+  "homepage": "https://help.libreoffice.org/latest/en-US/text/swriter/main0503.html"
+}

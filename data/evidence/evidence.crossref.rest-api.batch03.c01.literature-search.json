@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.crossref.rest-api.batch03.c01.literature-search",
+  "enabler_id": "enabler.crossref.rest-api",
+  "capability_id": "C01.literature-search",
+  "subject": "capability-support",
+  "claim": "刊行期間や文献種別などで登録メタデータを絞り、候補のDOIやタイトルを取得できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.crossref.rest-api.batch03-01"
+  ],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Use filter and query parameters、Be selective with fields",
+    "Crossref収録メタデータの探索に限定。本文の取得、索引の網羅性や採用判断は含まない。"
+  ]
+}

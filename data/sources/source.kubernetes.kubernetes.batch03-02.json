@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.kubernetes.kubernetes.batch03-02",
+  "name": {
+    "ja": "Jobs"
+  },
+  "url": "https://kubernetes.io/docs/concepts/workloads/controllers/job/",
+  "checked_at": "2026-12-12",
+  "version": "v1.37",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

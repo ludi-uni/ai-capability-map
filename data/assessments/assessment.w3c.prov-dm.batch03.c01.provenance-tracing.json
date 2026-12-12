@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.w3c.prov-dm.batch03.c01.provenance-tracing",
+  "enabler_id": "enabler.w3c.prov-dm",
+  "capability_id": "C01.provenance-tracing",
+  "domain_scope": {
+    "type": "unknown",
+    "domain_ids": []
+  },
+  "support_evidence_ids": [
+    "evidence.w3c.prov-dm.batch03.c01.provenance-tracing"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "2013-04-30",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　§5.2 Derivations",
+    "確認した関係を記録するための仕様。引用元の自動発見や一次資料の真偽判定は行わない。"
+  ]
+}

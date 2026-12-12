@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.gao.schedule-guide",
+  "name": {
+    "ja": "GAO Schedule Assessment Guide"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.gao.schedule-guide.batch03-01"
+  ],
+  "homepage": "https://www.gao.gov/assets/gao-16-89g.pdf"
+}

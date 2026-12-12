@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.libreoffice.pdf-export.batch03.c14.artifact-export",
+  "enabler_id": "enabler.libreoffice.pdf-export",
+  "capability_id": "C14.artifact-export",
+  "domain_scope": {
+    "type": "unknown",
+    "domain_ids": []
+  },
+  "support_evidence_ids": [
+    "evidence.libreoffice.pdf-export.batch03.c14.artifact-export"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "26.8",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　General / Export as PDF",
+    "文書内容・フォント・出力先の妥当性及び受領は確認しない。"
+  ]
+}

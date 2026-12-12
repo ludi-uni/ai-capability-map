@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.hm-treasury.green-book.batch03.c04.concept-planning",
+  "enabler_id": "enabler.hm-treasury.green-book",
+  "capability_id": "C04.concept-planning",
+  "subject": "capability-support",
+  "claim": "投入・活動・産出・成果と仮定を結び、根拠と説明を伴う変化の理論として企画を構造化する手順を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.hm-treasury.green-book.batch03-01"
+  ],
+  "tool_version": "2026",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Chapter 4 Rationale and objectives／Figure 3 From inputs to outcomes: a theory of change",
+    "英国政府の評価・事業評価向けであり、因果関係、効果の発生、資源の確保や企画の承認を保証しない。"
+  ]
+}

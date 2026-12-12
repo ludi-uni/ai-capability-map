@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.wipo.ip-audit",
+  "name": {
+    "ja": "WIPO IP Audit"
+  },
+  "types": [
+    "knowledge"
+  ],
+  "source_ids": [
+    "source.wipo.ip-audit.batch03-01"
+  ],
+  "homepage": "https://www.wipo.int/en/web/business/ip-audit"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.django.auth.batch03.c22.authentication-authorization",
+  "enabler_id": "enabler.django.auth",
+  "capability_id": "C22.authentication-authorization",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.web-mobile"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.django.auth.batch03.c22.authentication-authorization"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "5.2",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　User objects、Permissions and Authorization",
+    "Djangoの標準的な認証構成が対象。個別業務での権限規則の妥当性や全操作への適用は別途確認する。"
+  ]
+}

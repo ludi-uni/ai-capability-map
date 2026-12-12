@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.ukgov.customer-profile.batch03-01",
+  "name": {
+    "ja": "GOV.UK — Track 3: Ideal Customer Profile"
+  },
+  "url": "https://www.gov.uk/government/publications/unlocking-space-for-investment-growth-hub/track-3-ideal-customer-profile",
+  "checked_at": "2026-12-12",
+  "version": "2025-12-02 公開",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

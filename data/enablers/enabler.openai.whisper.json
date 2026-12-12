@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.openai.whisper",
+  "name": {
+    "ja": "OpenAI Whisper"
+  },
+  "types": [
+    "executor"
+  ],
+  "source_ids": [
+    "source.openai.whisper.batch03-01"
+  ],
+  "homepage": "https://github.com/openai/whisper"
+}

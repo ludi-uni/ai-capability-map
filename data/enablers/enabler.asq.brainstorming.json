@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.asq.brainstorming",
+  "name": {
+    "ja": "ASQ ブレーンストーミング手順"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.asq.brainstorming.batch03-01"
+  ],
+  "homepage": "https://asq.org/quality-resources/brainstorming"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.w3c.prov-dm",
+  "name": {
+    "ja": "W3C PROV-DM"
+  },
+  "types": [
+    "knowledge"
+  ],
+  "source_ids": [
+    "source.w3c.prov-dm.batch03-01"
+  ],
+  "homepage": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/"
+}

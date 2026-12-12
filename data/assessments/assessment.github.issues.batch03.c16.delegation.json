@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.github.issues.batch03.c16.delegation",
+  "enabler_id": "enabler.github.issues",
+  "capability_id": "C16.delegation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.github.issues.batch03.c16.delegation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　About issue and pull request assignees",
+    "書込権限と対象リポジトリが必要であり、担当者の受諾、権限移管、完了条件の充足は未検証。"
+  ]
+}

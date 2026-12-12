@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.eu.funding-tenders-portal.batch03-01",
+  "name": {
+    "ja": "EU Funding & Tenders Portal — Online Manual"
+  },
+  "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/common/guidance/om_en.pdf",
+  "checked_at": "2026-12-12",
+  "version": "v1.3（2026-05-01）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

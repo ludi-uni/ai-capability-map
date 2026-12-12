@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.docker.engine.batch03.c22.isolation",
+  "enabler_id": "enabler.docker.engine",
+  "capability_id": "C22.isolation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.infrastructure-networking"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.docker.engine.batch03.c22.isolation"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Kernel namespaces、Control groups",
+    "Linuxのコンテナ環境が対象。共有範囲や構成により隔離は不完全になり得る。資源制限だけで他のデータへのアクセスを防ぐとはみなさない。"
+  ]
+}

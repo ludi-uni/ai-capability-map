@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.hm-treasury.green-book.batch03.c05.uncertainty-assessment",
+  "enabler_id": "enabler.hm-treasury.green-book",
+  "capability_id": "C05.uncertainty-assessment",
+  "subject": "capability-support",
+  "claim": "不確実又は変動し得る仮定を変えて結果への影響と判断が変わる条件を調べる手順を提供する。",
+  "level": "E1",
+  "source_ids": [
+    "source.hm-treasury.green-book.batch03-01"
+  ],
+  "tool_version": "2026",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Chapter 6／Sensitivity analysis and switching values",
+    "英国政府の価値評価向けであり、確率分布、将来値、全リスク又は選択の正しさを保証しない。"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.google.forms.batch03-01",
+  "name": {
+    "ja": "How to use Google Forms"
+  },
+  "url": "https://support.google.com/docs/answer/6281888",
+  "checked_at": "2026-12-12",
+  "version": "Web版（版番号なし）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

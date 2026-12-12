@@ -33,15 +33,18 @@ Use single backslashes in TOML literal strings for actual Windows paths. Check t
 
 The MCP server loads the catalog at startup. After replacing files, check the configured checkout and restart the connection using [the desktop MCP settings](https://learn.chatgpt.com/docs/extend/mcp?surface=cli). Do not install the catalog candidates. To confirm that the actual client has refreshed, run the following probes through its MCP tools.
 
-| Tool | Input | Expected signal for the 4.3d catalog |
+| Tool | Input | Expected signal for the current catalog |
 |---|---|---|
 | `search_capabilities` | `Qdrant ベクトル検索` | `C02.semantic-search` paired with `enabler.qdrant.qdrant` |
 | `search_capabilities` | `Playwright ブラウザ` | `C10.browser-operation` paired with `enabler.microsoft.playwright` |
 | `search_capabilities` | `Git 差分` | `C19.diff-retrieval` paired with `enabler.git.git` |
+| `search_capabilities` | `OCR Tesseract` | `C11.text-recognition` with `enabler.tesseract-ocr.tesseract` (executor) |
+| `search_capabilities` | `WBS NASA` | `C06.task-decomposition` with `enabler.nasa.wbs-handbook` (procedure) |
+| `search_capabilities` | `Gherkin 試験設計` | `C13.test-design` with `enabler.cucumber.gherkin` (knowledge) |
 | `get_capability` | `C21.retry-control` | A description, inputs, outputs and verification criteria |
 | `get_capability_relations` | `C13.test-design` | `C13.reproducibility` in `related` and `C13.dynamic-testing` in `related_from` |
 
-For Phase 4.3e, also search for `WBS` and check that `C06.task-decomposition` includes a description, inputs and outputs. A missing assessment is expected for this record.
+Check that `C06.task-decomposition` includes a description, inputs and outputs. The WBS procedure was added after Phase 4.3e in [Batch 03](phase1-batch-03.md). Its documented support is E1 and its outcome is `not_tested`. With `min_support="E2"`, the `WBS NASA` search should return no matches for this snapshot.
 
 For [Phase 4.3f](phase4-3f-index.md), check that `get_capability("C11.performance-measurement")` returns a description, inputs, outputs, verification criteria and risks. Its `related_from` list from `get_capability_relations` should include `C13.performance-evaluation`. A client returning the ID alone may still be using a previous snapshot.
 

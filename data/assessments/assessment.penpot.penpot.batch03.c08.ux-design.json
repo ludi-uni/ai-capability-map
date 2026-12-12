@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.penpot.penpot.batch03.c08.ux-design",
+  "enabler_id": "enabler.penpot.penpot",
+  "capability_id": "C08.ux-design",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D09.ux-hci"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.penpot.penpot.batch03.c08.ux-design"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Interaction triggers、Flows",
+    "画面の試作に限定。実装されたサービスの動作や利用者の理解・満足は別途確認する。"
+  ]
+}

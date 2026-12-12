@@ -12,6 +12,8 @@
   "source_ids": [
     "source.git.git.manual",
     "source.git.git.batch02-docs",
-    "source.git.git.batch02-license"
+    "source.git.git.batch02-license",
+    "source.git.git.batch03-01",
+    "source.git.git.batch03-02"
   ]
 }

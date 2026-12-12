@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.openjs.node-red.batch03.c20.component-integration",
+  "enabler_id": "enabler.openjs.node-red",
+  "capability_id": "C20.component-integration",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D01.software-engineering"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.openjs.node-red.batch03.c20.component-integration"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": null,
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　Wires、Splitting wires",
+    "対応するノードと入出力端子が必要。接続後のデータ解釈や業務処理の妥当性は別途検証する。"
+  ]
+}

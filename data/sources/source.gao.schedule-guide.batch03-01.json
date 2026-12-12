@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.gao.schedule-guide.batch03-01",
+  "name": {
+    "ja": "GAO Schedule Assessment Guide: Best Practices for Project Schedules"
+  },
+  "url": "https://www.gao.gov/assets/gao-16-89g.pdf",
+  "checked_at": "2026-12-12",
+  "version": "GAO-16-89G（2015-12）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.asq.affinity-diagram",
+  "name": {
+    "ja": "ASQ 親和図法ガイド"
+  },
+  "types": [
+    "procedure"
+  ],
+  "source_ids": [
+    "source.asq.affinity-diagram.batch03-01"
+  ],
+  "homepage": "https://asq.org/quality-resources/affinity"
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.cochrane.handbook.batch03-01",
+  "name": {
+    "ja": "Cochrane Handbook, Chapter 12: Synthesizing and presenting findings using other methods"
+  },
+  "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-12",
+  "checked_at": "2026-12-12",
+  "version": "6.5（2024年、第12章の更新は2019年10月）",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.microsoft.project.batch03.c07.resource-allocation",
+  "enabler_id": "enabler.microsoft.project",
+  "capability_id": "C07.resource-allocation",
+  "subject": "capability-support",
+  "claim": "担当者の過剰な割り当てを調整するため、タスクを遅らせたり分割したりして勤務負荷を平準化できる。",
+  "level": "E1",
+  "source_ids": [
+    "source.microsoft.project.batch03-01"
+  ],
+  "tool_version": "Project Standard 2024",
+  "checked_at": "2026-12-12",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所　リソースの平準化と過剰割り当ての解消",
+    "対応するデスクトップ製品の作業リソースが対象。担当者の自動選び直しや実際の予約・人員確保を行う評価ではない。"
+  ]
+}
