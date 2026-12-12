@@ -1,5 +1,7 @@
 # Phase 1.1 — Batch 01 (2026-12-02)
 
+> This report preserves the first batch's counts and open questions. See the [subsequent review of selected versions](phase1-tier1-audit.md) and [current coverage](../ROADMAP.md).
+
 | Resource | Capability | Documented functionality | Audit status |
 |---|---|---|---|
 | SearXNG | C01.web-search | HTTP APIで検索結果を取得。JSON出力はインスタンス設定に依存。 | Tier 0 documented; Tier 1 partial |

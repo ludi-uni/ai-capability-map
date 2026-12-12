@@ -58,7 +58,7 @@ CLI/APIが存在することだけで対象能力を高評価にしない。Know
 
 ## Data requirements
 
-Enabler参照、Capability参照、各評価軸の値・根拠、証拠水準・結果、出典URL、確認日、対象バージョン、実行条件、必要に応じて試験条件・結果・証拠参照、運用特性を記録する。詳細なフィールド名、ID、JSON Schemaは未確定。架空の評価例を実データとして登録しない。
+Enabler参照、Capability参照、各評価軸の値・根拠、証拠水準・結果、出典URL、確認日、対象バージョン、実行条件、必要に応じて試験条件・結果・証拠参照、運用特性を記録する。フィールド名とIDは[データモデル](data-model.md)と[JSON Schemaの草案](../schemas/)を参照する。架空の評価例を実データとして登録しない。
 
 ## Lifecycle and scope
 
@@ -77,4 +77,4 @@ OSWorld、METR、MCP tool annotations、NIST AI RMF、ISO/IEC 25010を設計上�
 
 ## Scenario validation clarification
 
-各軸の適用条件を記録し、N/Aには対象外の理由を付ける。Unknownは未確認。証拠は個別の主張・評価項目・能力・対象版・実行条件を明示する。起動成功だけでは機能全体を検証したことにならない。実データを用いた尺度試行は未完了。[Scenario validation](scenario-validation.md) 参照。
+各軸の適用条件を記録し、N/Aには対象外の理由を付ける。Unknownは未確認。証拠は個別の主張・評価項目・能力・対象版・実行条件を明示する。起動成功だけでは機能全体を検証したことにならない。[シナリオによる机上検証](scenario-validation.md)の後、[実データ5件の初期試行](catalog-pilot.md)を行った。評価尺度の妥当性や実行結果は引き続き未検証である。

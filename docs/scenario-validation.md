@@ -38,6 +38,8 @@ Capability Taxonomy v0.4, Domain Taxonomy v0.1, Assessment v0.1を対象とす�
 
 想定用途の適用可否のみ。実際の評価値・証拠水準は付与しない。起動確認を全機能の検証と見なさない。物理操作や主観的品質は分類できても無人実行・客観的判定を保証しない。
 
-## Next gate
+## 検証当時の次工程
 
 初期分類を収束させ、JSON Schema設計へ進む。評価尺度の実データによる試行、正式ID、出典・ライセンス確認は残る。Profile・産業分類・総合ランキングは対象外。
+
+その後、[データモデルとスキーマ](data-model.md)、[IDの方針](catalog-id-policy.md)、[実データでの評価試行](catalog-pilot.md)を整備した。現在の調査範囲と残る課題は[ロードマップ](../ROADMAP.md)を参照。

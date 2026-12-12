@@ -27,11 +27,17 @@ python scripts/weekly_update_candidates.py first.json next.json > review.md
 
 ## 週次実行とドラフト PR
 
-週次タスクは `main` の [比較基準](../research/weekly-baseline.json) を読み、調査と投稿計画を作る。
+`main` の[比較基準](../research/weekly-baseline.json)を使い、次の2つのコマンドで調査と投稿計画の生成を行う。リポジトリ内のCLIは計画のJSONを出力するところまでを担当する。定期起動とGitHubへの投稿は別の工程である。
 
 ```sh
 python scripts/weekly_research.py --baseline research/weekly-baseline.json > current.json
 python scripts/weekly_review_plan.py research/weekly-baseline.json current.json
 ```
 
-計画の状態が `ready` のとき、GitHub 接続でドラフト PR を作る。変更対象は比較基準ファイルだけ。PR の本文には変更の根拠と確認先が入る。同じ観測差では再試行しても同じブランチ名を使い、既存のドラフトがあれば維持する。調査結果が未完了または差分なしの場合は、比較基準を維持する。人が内容を確認して PR をマージすると次回の基準が更新される。
+| 計画の状態 | 判定 | 次の作業 |
+|---|---|---|
+| `incomplete` | 取得できなかった対象がある。終了コードは1。 | 比較基準を維持し、`unavailable` の内容を確認して再調査する。 |
+| `unchanged` | すべて取得でき、観測値に差がない。 | 比較基準を維持する。 |
+| `ready` | すべて取得でき、観測値に差がある。 | 提案されたブランチ名、変更内容、根拠と確認先をレビューする。 |
+
+ドラフトPRを作る場合は `ready` の計画を使い、GitHubで比較基準ファイルだけを変更する。同じ観測差には同じブランチ名が付くため、既存のドラフトがあれば維持する。人がPRを確認してマージすると次回の比較基準が更新される。カタログの評価や根拠を変更する場合は[調査手順](catalog-research-protocol.md)に沿って別途確認する。

@@ -29,6 +29,8 @@ Build from the repository root with `python scripts/build_site.py --output dist/
 
 ## Phase 3.4: GitHub Pages publication
 
+See [publication triggers](release-process.md#what-gets-published) for the paths that rebuild the site. Documentation-only changes appear in the GitHub repository and leave the deployed HTML unchanged.
+
 After reviewing the exported metadata for publication, a repository administrator selects **Settings → Pages → Build and deployment → Source → GitHub Actions**. The `Publish capability browser` workflow builds and validates the catalog from main, uploads only `dist/`, and deploys via the `github-pages` environment. If the first push occurred before Pages was enabled, run the workflow manually from main. Check the deployment URL in the Actions environment output and smoke-test search and filters in a browser. The workflow never deploys PR branches. Keep source documents and unrelated repository files out of the output. No custom domain or paid infrastructure is required.
 
 ## Phase 4.1: local MCP

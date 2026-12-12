@@ -1,5 +1,7 @@
 # OSV self-review (2026-12-02)
 
+> This records the initial findings. The [later independent review](osv-independent-review-plan.md) reports the corrections and integration test results.
+
 Run #18 passed initial synthetic tests. This is a self-review, not an independent audit.
 
 | Finding | Action |

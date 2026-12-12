@@ -5,7 +5,7 @@ Read-only PyPI and npm exact-version metadata queries. Fixed HTTPS endpoints, a 
 Usage: python scripts/package_identity.py PyPI urllib3 1.26.17
 Usage: python scripts/package_identity.py npm playwright 1.51.1
 
-Examples are historical metadata query targets, not installation recommendations. No live registry test yet; 12 synthetic tests. Package mapping registry, independent review and OSV integration remain pending.
+These historical metadata examples were used during the initial implementation, which had 12 synthetic tests. The [subsequent integration record](#initial-documented-mapping-and-joined-lookup) covers the registry tests, mappings and review.
 
 Sources: https://docs.pypi.org/api/json/ ; https://github.com/npm/registry/blob/main/docs/REGISTRY-API.md ; https://github.com/npm/registry/blob/main/docs/responses/package-metadata.md
 
@@ -15,7 +15,7 @@ Validate catalog Run #24 (46765454338) ran 65 tests and reported eight errors in
 
 Separate registry smoke workflow: three historical positive controls (PyPI urllib3 1.26.17, npm playwright 1.51.1, npm @playwright/test 1.51.1), two synthetic-name 404 controls, invalid-version local check and injected timeout. Positive controls must leave artifact and Enabler identity unverified. Synthetic names are not asserted to be globally nonexistent; if the registry returns something other than 404 the control fails and requires review. No package installation/download, credentials, catalog writes or release trigger. The output artifact is retained for 14 days. Same-repository PR or manual dispatch only. Keep this separate from ordinary offline validation. Actual branch protection settings remain unverified.
 
-Corrected CI and live registry results pending. No new ecosystems, package mapping registry or OSV integration added. Independent review remains pending.
+The following section records the rerun after the test helper correction.
 
 ## Initial documented mapping and joined lookup
 

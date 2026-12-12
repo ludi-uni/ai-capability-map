@@ -14,13 +14,15 @@ Discovery → Research → Classification → Audit → Verification → Assessm
 9. Recheck sources periodically for version, archive/deprecation, license and advisories; preserve prior evidence and mark stale claims for review.
 
 ## Automation boundary
-Phase 1 proves workflow manually. Phase 2 schedules discovery, deduplication, metadata checks, static audit and draft PR generation; no untrusted code or Skills execution on the OCI host. Separate read-only research from PR-writing credentials, treat external content as untrusted, limit network and budget, require review. Phase 6 isolated execution only. No automatic installation or security certification.
+Phase 1 uses manual review. Phase 2 aims to schedule discovery, deduplication, metadata checks, static review and draft PR preparation. The current [weekly research CLI](weekly-research.md) collects observations for fixed targets, compares them and prepares a proposal. Scheduling and PR submission are separate steps.
+
+Keep read-only research separate from PR-writing credentials, treat external content as untrusted, limit network and budget, and require review. Never run untrusted code or Skills on a research host. Phase 6 reserves execution for an isolated environment. The catalog provides no automatic installation or security certification.
 
 ## Candidate gate
 A candidate with verified documented support and provenance may be listed even if Tier 1 is partial; clearly record unknowns. Reject fabricated sources, unresolved identity or unauthorized copied materials. Record coverage by distinct general capability IDs, not tool count. Audit tier is separate from evidence level.
 
 ## First batch
-Six new resources; all E1, no execution. Tier 0 completed on the documented claims. Tier 1 partial: license information for five, maintenance and vulnerability checks not completed for any, Pandoc license not confirmed in this batch. See phase1-batch-01.md. No automatic scheduler added.
+[Batch 01](phase1-batch-01.md) added six resources at E1 without execution. Tier 1 was partial. The later [targeted review](phase1-tier1-audit.md) covers selected versions of Docling, Pandoc and Qdrant.
 
 ## Later batches
 

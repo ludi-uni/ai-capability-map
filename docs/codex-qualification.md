@@ -1,6 +1,6 @@
 # Phase 4.2 — Codex client qualification
 
-The [2026-12-12 qualification record](codex-qualification-2026-12-12.md) covers two clients. A fresh Codex app-server passed the integration checks. An already running desktop connection still returned older results. Verify the connection you intend to use after each update.
+The [2026-12-12 qualification record](codex-qualification-2026-12-12.md) compares fresh and running clients at two catalog revisions. After Batch 03, the fresh client returned 166 assessments and the older desktop connection returned 17. Check the connection you intend to use after each update. See the [roadmap](../ROADMAP.md) for the current catalog baseline.
 
 ## Setup
 
