@@ -1,5 +1,6 @@
 """Read public GitHub repository metadata only. No cloning or execution."""
 import argparse
+import http.client
 import json
 import re
 from datetime import datetime, timezone
@@ -23,8 +24,11 @@ def fetch(repo, opener=None):
     if len(raw) > 2_000_000:
         raise ValueError("response too large")
     data = json.loads(raw)
-    if data.get("full_name", "").casefold() != repo.casefold():
+    if (not isinstance(data, dict) or not isinstance(data.get("full_name"), str)
+            or data["full_name"].casefold() != repo.casefold()):
         raise ValueError("repository identity mismatch")
+    if data.get("license") is not None and not isinstance(data["license"], dict):
+        raise ValueError("invalid license metadata")
     license_data = data.get("license") or {}
     return {"repository": data["full_name"], "repository_id": data.get("id"), "source_url": url,
             "checked_at": datetime.now(timezone.utc).isoformat(),
@@ -43,7 +47,7 @@ def main():
     for repo in dict.fromkeys(args.repositories):
         try:
             results.append(fetch(repo))
-        except (OSError, ValueError, KeyError, TypeError) as exc:
+        except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException, RecursionError) as exc:
             failed = True
             results.append({"repository": repo, "error": type(exc).__name__, "status": "unknown"})
     print(json.dumps(results, ensure_ascii=False, indent=2))

@@ -37,6 +37,21 @@ def observation(complete, value, *, error=None):
     return result
 
 
+def validate_snapshot_version(version, label):
+    if type(version) is not int or version != SCHEMA_VERSION:
+        raise ValueError(f"unsupported {label} version")
+
+
+def validate_observation(item, *, require_complete=False):
+    if not isinstance(item, dict) or type(item.get("complete")) is not bool:
+        raise ValueError("invalid observation")
+    if item["complete"]:
+        if not isinstance(item.get("value"), dict) or item.get("error") is not None:
+            raise ValueError("invalid observation")
+    elif require_complete:
+        raise ValueError("invalid observation")
+
+
 def github_get(path, params, opener):
     url = "https://api.github.com" + path
     if params:
@@ -180,14 +195,15 @@ def load_targets(root):
 
 
 def validate_baseline(data):
-    if data["schema_version"] != SCHEMA_VERSION:
-        raise ValueError("unsupported baseline version")
+    validate_snapshot_version(data["schema_version"], "baseline")
     previous = data["observations"]
-    if not isinstance(previous, dict) or not previous or any(
-        not isinstance(item, dict) or item.get("complete") is not True
-        or not isinstance(item.get("value"), dict) for item in previous.values()
-    ):
+    if not isinstance(previous, dict) or not previous:
         raise ValueError("baseline must contain complete observations")
+    try:
+        for item in previous.values():
+            validate_observation(item, require_complete=True)
+    except ValueError as exc:
+        raise ValueError("baseline must contain complete observations") from exc
     return previous
 
 
@@ -230,7 +246,7 @@ def main():
         "schema_version": SCHEMA_VERSION, "checked_at": checked_at,
         "baseline_used": previous is not None, "observations": observations,
         "changes": changes, "unavailable": unavailable,
-    }, ensure_ascii=False, indent=2, sort_keys=True))
+    }, ensure_ascii=True, indent=2, sort_keys=True))
     return int(bool(unavailable))
 
 

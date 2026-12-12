@@ -26,7 +26,9 @@ JSON Schema handles record shape and local conditional requirements. A separate 
 
 ## Implementation status
 
-Seven schema drafts created. No real catalog data, fixtures, validator, CI or schema conformance tests yet. No license applied. The intended layout is data/{capabilities,domains,enablers,knowledge,assessments,evidence,sources}/ with one JSON record per file, plus examples/, scripts/, tests/ and GitHub Actions. Next: confirm field semantics, build fixtures and validator, migrate the 23 areas/166 general capabilities and 15 areas/60 subdomains, test and review. Do not invent English definitions or evidence to fill missing fields.
+The [seven schema drafts](../schemas/) describe records stored as one UTF-8 JSON file per ID under `data/{capabilities,domains,enablers,knowledge,assessments,evidence,sources}/`. Leave unknown descriptions and evidence unfilled. The [catalog validator](../scripts/validate.py), [conformance tests](../tests/test_catalog.py) and [CI workflow](../.github/workflows/validate.yml) check the data. See the [licensing policy](licensing-policy.md) for the scope of the repository license.
+
+Install [the development requirements](../requirements-dev.txt) before running validation. The validator stops if the URI checker is unavailable. It checks the syntax of source URLs and enabler homepages without contacting them. Numeric ratings, including `0` and `3.0`, require evidence at E1 or above for the corresponding axis. Search, HTML generation and validation reject duplicate JSON keys and non-JSON constants such as `NaN`.
 
 ## Pilot clarification
 

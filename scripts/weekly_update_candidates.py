@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime
 import json
+import sys
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -9,12 +10,14 @@ try:
     from .github_advisories import URL as GITHUB_ADVISORIES
     from .github_metadata import REPO
     from .package_identity import canonical_pypi, release_url
-    from .weekly_research import SCHEMA_VERSION, compare, read_json, validate_baseline
+    from .weekly_research import (compare, read_json, validate_baseline,
+                                  validate_observation, validate_snapshot_version)
 except ImportError:
     from github_advisories import URL as GITHUB_ADVISORIES
     from github_metadata import REPO
     from package_identity import canonical_pypi, release_url
-    from weekly_research import SCHEMA_VERSION, compare, read_json, validate_baseline
+    from weekly_research import (compare, read_json, validate_baseline,
+                                 validate_observation, validate_snapshot_version)
 
 
 def target_details(target):
@@ -45,8 +48,7 @@ def target_details(target):
 
 
 def snapshot(data):
-    if data["schema_version"] != SCHEMA_VERSION:
-        raise ValueError("unsupported snapshot version")
+    validate_snapshot_version(data["schema_version"], "snapshot")
     stamp = datetime.fromisoformat(data["checked_at"])
     if stamp.utcoffset() is None:
         raise ValueError("snapshot timestamp must include a timezone")
@@ -55,9 +57,7 @@ def snapshot(data):
         raise ValueError("snapshot must contain observations")
     for target, item in observations.items():
         target_details(target)
-        if (not isinstance(item, dict) or type(item.get("complete")) is not bool
-            or (item["complete"] and not isinstance(item.get("value"), dict))):
-            raise ValueError("invalid observation")
+        validate_observation(item)
     return stamp, observations
 
 
@@ -135,4 +135,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(main())

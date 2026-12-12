@@ -19,16 +19,16 @@ MAX_BYTES = 8 * 1024 * 1024
 
 def next_cursor(headers, params, *, path="/advisories"):
     # Never follow a provider-supplied URL directly.
-    link = headers.get("Link")
-    if not link:
-        return None
-    links = re.findall(r'<([^>]+)>\s*;\s*rel="([^"]+)"', link)
-    if not links:
-        raise ValueError("unrecognized pagination header")
-    next_links = [url for url, rel in links if rel == "next"]
+    next_links = []
+    for line in headers.get_all("Link", []):
+        # A response can repeat Link or combine multiple links on one line.
+        for part in re.split(r",(?=\s*<)", line):
+            link = re.fullmatch(r'\s*<([^<>]+)>\s*;\s*rel\s*=\s*"([^"]+)"\s*', part, re.I)
+            if not link:
+                raise ValueError("unrecognized pagination header")
+            if "next" in link[2].lower().split():
+                next_links.append(link[1])
     if not next_links:
-        if 'rel="next"' in link:
-            raise ValueError("unrecognized next link")
         return None
     if len(next_links) != 1:
         raise ValueError("ambiguous pagination")

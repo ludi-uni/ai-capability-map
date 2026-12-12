@@ -1,35 +1,29 @@
 """Validate local catalog records; no network access or tool execution."""
 import argparse
-import json
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
+
+if __package__:
+    from .catalog_json import load_json
+else:
+    from catalog_json import load_json
 
 KINDS = {"capabilities": "capability", "domains": "domain", "enablers": "enabler",
          "knowledge": "knowledge", "assessments": "assessment", "evidence": "evidence",
          "sources": "source"}
 
-def load_json(path):
-    def pairs(items):
-        result = {}
-        for k, v in items:
-            if k in result:
-                raise ValueError(f"duplicate JSON key: {k}")
-            result[k] = v
-        return result
-    def reject_constant(value):
-        raise ValueError(f"non-JSON number: {value}")
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=pairs,
-                      parse_constant=reject_constant)
-
 def validate(root):
     errors, index = [], {}
+    format_checker = FormatChecker()
+    if "uri" not in format_checker.checkers:
+        return ["URI format checker unavailable; install requirements-dev.txt (rfc3986-validator)."]
     validators = {}
     for directory, kind in KINDS.items():
         path = root / "schemas" / (kind + ".schema.json")
         try:
             schema = load_json(path)
             Draft202012Validator.check_schema(schema)
-            validators[directory] = Draft202012Validator(schema, format_checker=FormatChecker())
+            validators[directory] = Draft202012Validator(schema, format_checker=format_checker)
         except Exception as exc:
             errors.append(f"{path}: invalid schema: {exc}")
     if errors:
@@ -116,7 +110,8 @@ def validate(root):
             check_evidence(rec["support_evidence_ids"], "capability-support", 0)
             for axis, rating in rec["ratings"].items():
                 check_evidence(rating["evidence_ids"], axis,
-                               1 if isinstance(rating["value"], int) else 0)
+                               1 if isinstance(rating["value"], (int, float))
+                               and not isinstance(rating["value"], bool) else 0)
             for field, value in rec.get("operational", {}).items():
                 check_evidence(value["evidence_ids"], field, 1)
             check_evidence(rec["outcome_evidence_ids"], "outcome",

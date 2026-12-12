@@ -57,3 +57,10 @@ class WeeklyUpdateCandidateTests(unittest.TestCase):
         later = snapshot(good["observations"], 2)
         with self.assertRaises(ValueError):
             render(later, good)
+
+    def test_complete_observation_with_error_is_invalid(self):
+        target = "release:owner/repo"
+        baseline = snapshot({target: observation(True, {})}, 1)
+        current = snapshot({target: observation(True, {}, error="TimeoutError")}, 2)
+        with self.assertRaises(ValueError):
+            render(baseline, current)

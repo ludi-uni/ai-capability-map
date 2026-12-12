@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -64,9 +65,43 @@ class SearchTests(unittest.TestCase):
                               capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(proc.stdout)["results"][0]["capability"]["id"], "C10.browser")
 
+    def test_rejects_noncanonical_assessment_json_in_api_and_cli(self):
+        path = self.root / "data" / "assessments" / "assessment.test.json"
+        original = path.read_text(encoding="utf-8")
+        cases = (
+            (original.replace('"outcome": "not_tested"',
+                              '"outcome": "not_tested", "outcome": "pass"'),
+             "duplicate JSON key: outcome"),
+            (original.replace('"outcome": "not_tested"', '"outcome": NaN'),
+             "non-JSON number: NaN"),
+        )
+        for content, message in cases:
+            with self.subTest(message=message):
+                path.write_text(content, encoding="utf-8")
+                with self.assertRaises(ValueError) as raised:
+                    Catalog(self.root)
+                self.assertIn(str(path), str(raised.exception))
+                self.assertIn(message, str(raised.exception))
+                proc = subprocess.run([sys.executable, str(SCRIPTS / "search.py"),
+                                       "--root", str(self.root), "C10.browser"],
+                                      capture_output=True, text=True)
+                self.assertNotEqual(proc.returncode, 0)
+                self.assertIn(str(path), proc.stderr)
+                self.assertIn(message, proc.stderr)
+
+    def test_redirected_text_is_utf8(self):
+        output = subprocess.check_output(
+            [sys.executable, str(SCRIPTS / "search.py"), "--root", str(self.root), "C10.browser"],
+            env={**os.environ, "PYTHONIOENCODING": "cp932"})
+        self.assertIn("ブラウザ操作", output.decode("utf-8"))
+
     def test_real_catalog(self):
         catalog = Catalog(SCRIPTS.parent)
         self.assertTrue(catalog.search("C10"))
+
+    def test_catalog_import_does_not_require_site_packages_or_sys_path_edits(self):
+        subprocess.run([sys.executable, "-S", "-c", "from scripts.capability_search import Catalog"],
+                       cwd=SCRIPTS.parent, check=True)
 
     def test_shared_discovery(self):
         catalog = Catalog(SCRIPTS.parent)
@@ -78,6 +113,7 @@ class SearchTests(unittest.TestCase):
             ("vector", {"C02.semantic-search"}),
             ("vector search", {"C02.semantic-search"}),
             ("vector-search", {"C02.semantic-search"}),
+            ("Qdrant ベクトル検索", {"C02.semantic-search"}),
             ("Playwright", {"C10.browser-operation"}),
         ):
             with self.subTest(query=query):
@@ -87,6 +123,26 @@ class SearchTests(unittest.TestCase):
         record = next(r for r in results if r["capability"]["id"] == "C11.text-recognition")
         self.assertEqual(record["matches"], catalog.assessments.get("C11.text-recognition", []))
         self.assertEqual(catalog.search("no-such-capability-9f44"), [])
+
+    def test_combined_capability_and_enabler_terms_stay_with_one_pair(self):
+        self.put("capabilities", {"id": "C12.semantic", "name": {"ja": "意味検索"},
+                 "status": "draft"})
+        self.put("enablers", {"id": "enabler.qdrant", "name": {"ja": "Qdrant"},
+                 "types": ["executor"]})
+        self.put("enablers", {"id": "enabler.pinecone", "name": {"ja": "Pinecone"},
+                 "types": ["connector"]})
+        self.put("assessments", {"id": "assessment.qdrant", "capability_id": "C12.semantic",
+                 "enabler_id": "enabler.qdrant", "support_evidence_ids": ["evidence.test"],
+                 "outcome_evidence_ids": [], "outcome": "not_tested"})
+        self.put("assessments", {"id": "assessment.pinecone", "capability_id": "C10.browser",
+                 "enabler_id": "enabler.pinecone", "support_evidence_ids": ["evidence.test"],
+                 "outcome_evidence_ids": [], "outcome": "not_tested"})
+        catalog = Catalog(self.root)
+        results = catalog.search("Qdrant ベクトル検索", enabler_type="executor")
+        self.assertEqual([r["capability"]["id"] for r in results], ["C12.semantic"])
+        self.assertEqual([m["enabler"]["id"] for m in results[0]["matches"]], ["enabler.qdrant"])
+        self.assertEqual(catalog.search("Qdrant ベクトル検索", enabler_type="connector"), [])
+        self.assertEqual(catalog.search("Test Pinecone"), [])
 
     def test_exact_details_and_relations(self):
         self.put("capabilities", {"id": "C10", "name": {"ja": "操作"}, "parent_id": None})

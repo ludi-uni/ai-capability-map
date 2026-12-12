@@ -21,6 +21,10 @@ def run(path):
                     cards = page.locator("#results article")
                     expect(cards.first).to_be_visible()
                     expect(page.locator("#categories button").first).to_be_visible()
+                    for item in page.locator("nav button").all():
+                        foreground, background = item.evaluate(
+                            "el => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor]")
+                        assert foreground != background, (item.inner_text(), foreground, background)
                     data = json.loads(page.locator("#catalog").text_content())
                     mapped = next(row for row in data if row["matches"])
                     capability = mapped["capability"]
@@ -39,8 +43,23 @@ def run(path):
                     expect(category).to_have_attribute("aria-pressed", "false")
                     if len(data) > 24:
                         expect(cards).to_have_count(24)
-                        page.locator("#more").click()
+                        details = cards.locator(".pair details").first
+                        has_details = details.count() > 0
+                        if has_details:
+                            details.locator("summary").click()
+                        page.locator("#more").press("Enter")
                         expect(cards).to_have_count(min(48, len(data)))
+                        expect(cards.nth(24)).to_be_focused()
+                        if has_details:
+                            expect(details).to_have_attribute("open", "", timeout=1000)
+                        for _ in range(48, len(data), 24):
+                            page.locator("#more").click()
+                        expect(page.locator("#more")).to_be_hidden()
+                        expect(cards).to_have_count(len(data))
+                        ids = cards.locator(":scope > small:first-of-type").all_text_contents()
+                        assert {value.split(" · ")[0] for value in ids} == {
+                            row["capability"]["id"] for row in data
+                        }, "Progressive results skipped or repeated a capability"
 
                     for query, ids in (
                         ("PDF", ["C02.document-ingestion", "C11.text-recognition"]),
@@ -50,6 +69,7 @@ def run(path):
                         ("vector", ["C02.semantic-search"]),
                         ("vector search", ["C02.semantic-search"]),
                         ("vector-search", ["C02.semantic-search"]),
+                        ("Qdrant ベクトル検索", ["C02.semantic-search"]),
                         ("Playwright", ["C10.browser-operation"]),
                     ):
                         page.locator("#query").fill(query)
@@ -69,6 +89,10 @@ def run(path):
                     cards.first.locator(".item-actions a").click()
                     expect(cards).to_have_count(1)
                     expect(page.locator("#count")).to_contain_text("個別表示")
+                    record_url = page.url
+                    page.locator(".skip").press("Enter")
+                    expect(page.locator("#main-content")).to_be_focused()
+                    assert page.url == record_url, (page.url, record_url)
                     details = cards.first.locator(".pair details").first
                     details.locator("summary").click()
                     expect(details).to_have_attribute("open", "")
@@ -88,6 +112,16 @@ def run(path):
                     expect(cards).to_have_count(1)
                     page.go_forward()
                     expect(page.locator("#heading")).to_have_text("ツール一覧")
+
+                    page.locator("#query").fill("ベクトル検索 Qdrant")
+                    qdrant = cards.filter(has=page.locator("small", has_text="enabler.qdrant.qdrant"))
+                    expect(qdrant.locator(".pair > a").first).to_contain_text("C02.semantic-search")
+                    page.locator("#query").fill("Git 差分")
+                    git = cards.filter(has=page.locator("small", has_text="enabler.git.git"))
+                    expect(git.locator(".pair > a")).to_have_count(1)
+                    expect(git.locator(".pair > a")).to_contain_text("C19.diff-retrieval")
+                    page.locator("#query").fill("C19.diff-retrieval C19.version-control")
+                    expect(git).to_have_count(0)
 
                     page.locator('[data-view="guide"]').click()
                     expect(page.locator("#guide")).to_be_visible()

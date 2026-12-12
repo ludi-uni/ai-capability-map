@@ -3,6 +3,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -12,6 +13,15 @@ from web_search_terms import aliases_for
 
 
 class StaticSiteTests(unittest.TestCase):
+    def test_source_text_is_not_reinterpreted_as_template_markup(self):
+        source = {"id": "source.example", "name": {"ja": "__CATALOG__ $enablers </script>"},
+                  "url": "https://example.invalid/", "checked_at": "2026-12-01"}
+        with patch("build_site.load_records", return_value={source["id"]: source}):
+            page = build(SCRIPTS.parent)
+        payload = re.search(r'<script id="source-catalog" type="application/json">(.*?)</script>', page).group(1)
+        self.assertNotIn("<", payload)
+        self.assertEqual(json.loads(payload), [source])
+
     def test_real_catalog_export(self):
         root = SCRIPTS.parent
         page = build(root)

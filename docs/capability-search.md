@@ -1,13 +1,16 @@
-# Capability search (Phase 3.1)
+# Capability search
 
 Run from the repository root:
 
 ```sh
 python scripts/search.py C10
 python scripts/search.py ブラウザ --format json
+python scripts/search.py "Qdrant ベクトル検索"
 ```
 
-Search matches capability IDs, Japanese/English names and descriptions using normalized case-insensitive substring matching (all whitespace-separated terms must match). Exact IDs and names rank first; ties use IDs. Results include capabilities with no recorded assessments. JSON format version 0.1.0 includes original capability, assessment, enabler and referenced evidence records. Evidence levels are per claim, and outcomes are reported separately; neither implies suitability for the current environment. No network, tool installation or catalog writes occur. Run `python scripts/validate.py` separately for catalog validation. No matches is a successful empty result; invalid input or unreadable catalog returns nonzero. Text is a summary; JSON preserves detailed records. Semantic search and web/MCP interfaces are deferred.
+Search matches IDs, Japanese and English names, descriptions, curated aliases and linked tools. It normalizes case and character width and requires all whitespace-separated terms to match. Exact capability IDs and names rank first. Results include capabilities with no recorded assessments. The CLI prints a summary by default and uses UTF-8 for redirected output. JSON format version 0.1.0 includes the original capability, assessment, enabler and referenced evidence records.
+
+Evidence levels describe individual claims. Outcomes record test results separately. Neither guarantees suitability for the current environment. Search requires no network access and does not install tools or write catalog data. An empty result is a successful search. Invalid input, unreadable records, duplicate JSON keys and non-JSON constants cause the CLI to exit with an error. For full schema and cross-record validation, install `requirements-dev.txt` and run `python scripts/validate.py`.
 
 ## Phase 3.2: filters
 
@@ -19,7 +22,7 @@ Filters are ANDed on the same assessment/enabler pair. A minimum support level m
 
 ## Phase 3.3: static browser
 
-Build from the repository root with `python scripts/build_site.py --output dist/index.html`. Open the generated HTML in a browser; no server, external JavaScript or network is required. An empty query lists all capabilities. The same assessment-level filter semantics apply; JavaScript lowercase normalization approximates Python casefold for uncommon Unicode characters. The page exports selected capability and assessment metadata and evidence IDs/levels/subjects, not third-party source documents or evidence prose. JSON CLI remains the detailed interface. GitHub Pages deployment is a separate step after CI and publication review; publish only the generated output directory, not the repository root.
+Build from the repository root with `python scripts/build_site.py --output dist/index.html`. Open the generated HTML in a browser. No server, external JavaScript or network is required. With no query or filters, Home shows mapped capabilities, 能力一覧 shows the full taxonomy and ツール一覧 shows all registered tools. The same assessment-level filters apply. The page exports selected capability and assessment metadata and evidence IDs, levels and subjects. Use the JSON CLI for full records. Publish only the generated output directory after CI and publication review.
 
 ## Phase 3.4: GitHub Pages publication
 
@@ -31,17 +34,17 @@ Install the optional SDK in a dedicated Python 3.12 virtual environment: `python
 
 ## Web UX 1: discovery navigation
 
-The home view starts with recorded capability-to-enabler mappings, not the entire taxonomy. Browse the capability hierarchy through its actual root categories, or switch to the capability list (including unmapped records) and the deduplicated enabler reverse index (currently mapped enablers only). Search capability names/IDs/descriptions or mapped enabler names/IDs. Advanced filters remain assessment-level. Results are progressively displayed in groups of 24; the guide explains evidence versus outcomes. The browser follows the OS color preference. Raw details remain available under disclosure controls. The offline build and publication boundary are unchanged. Full natural-language search, source links, deep links, unmapped enablers, and interactive browser qualification remain follow-ups.
+Browse by root category or search for a capability or tool. Results appear in groups of 24. Selecting さらに表示 keeps expanded details open and focuses the first new result. The browser follows the OS color preference. The 本文へ移動 link moves focus to the main content while preserving the current record URL.
 
 Manual review after deployment: check initial home view, category selection and reset, search for a mapped enabler, switch between navigation views, change advanced filters, check empty results, expand details, load more, and test narrow/mobile viewport, dark preference, and keyboard navigation.
 
 ## Web UX: readable evaluations
 
-The tools navigation is labeled ツール一覧, covering all mapped enabler types including knowledge and procedures. Evaluation disclosures present version, date, scope, conditions, claim evidence, outcome evidence, the seven assessment axes and operational characteristics as readable fields. Missing values remain unknown; no composite score is calculated. Original record links are available for traceability. The guide explains E0–E5, outcomes and assessment axes in plain Japanese. The export includes existing assessment metadata but not source documents or evidence prose; CLI/MCP outputs are unchanged. Direct links to original external source documents and domain name resolution remain follow-ups.
+ツール一覧 includes knowledge and procedures. Evaluation details show version, date, scope, conditions, claim evidence, outcome evidence, the seven assessment axes and operational characteristics. Missing values remain unknown. The browser calculates no composite score. The guide explains E0–E5, outcomes and assessment axes in plain Japanese. The export includes links to original records and recorded sources. It omits source documents and evidence prose.
 
 ## Web UX 2: keyword discovery
 
-The browser adds curated search aliases for selected capabilities (e.g. Web操作, PDFを読む, OCR, RAG). These are discovery hints, not new capability mappings or verified support claims. Exact ID/name and original text matches precede alias matches in capability results. The tools view includes all registered enablers, even those without assessments, and can search by tool name, description or linked capability keywords. Evidence and outcome filters still require a matching assessment. Empty results offer a reset action. This is keyword search, not semantic or unrestricted natural-language understanding. CLI/MCP search and catalog records are unchanged. Browser smoke testing remains required.
+Curated aliases such as Web操作, PDFを読む, OCR and RAG help users find records. An alias alone establishes no support claim. Exact IDs, names and original text matches precede alias matches in capability results. The tools view accepts tool names, descriptions and linked capability keywords. Evidence and outcome filters require a matching assessment. Empty results offer a reset action.
 
 ## Web UX 4: shareable records and source navigation
 
@@ -54,6 +57,8 @@ Install test-only dependencies with `python -m pip install -r requirements-brows
 ## Phase 4.2a: shared discovery vocabulary
 
 Web, CLI and MCP use the same curated aliases from `scripts/web_search_terms.py`. Capability search also matches mapped enabler names, IDs and descriptions. Exact capability ID, exact name, original text, aliases and enabler-only matches rank in that order; ties use capability ID. Enabler-only matches return only the matching assessment pairs. Existing evidence and outcome filters apply before enabler matching. The original response schema is unchanged. PDF, OCR, ベクトル検索 and 埋め込み are regression cases from the reported Codex connection trial; the last term is a discovery hint for semantic search, not a claim that Qdrant produces embeddings. Search remains lexical; browser Unicode lowercase and Python casefold can differ, and the Web tools tab, category navigation and empty-query behavior remain interface-specific. No new assessments are created.
+
+For multi-word searches such as `Qdrant ベクトル検索`, terms can match across a capability (including its aliases) and one linked tool. If the capability alone matches every term, all its filtered assessments remain visible. Otherwise, only pairs matching every term are returned, at the same rank as tool-only matches. Terms from different tools cannot combine to produce a match.
 
 ## Phase 4.3: exact details and recorded relations
 

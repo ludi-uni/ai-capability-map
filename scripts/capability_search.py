@@ -1,9 +1,14 @@
 """Read-only capability search over the local catalog (standard library only)."""
-import json
 import unicodedata
 from collections import defaultdict
 from pathlib import Path
-from web_search_terms import aliases_for
+
+if __package__:
+    from .catalog_json import load_json
+    from .web_search_terms import aliases_for
+else:
+    from catalog_json import load_json
+    from web_search_terms import aliases_for
 
 
 def normalize(value):
@@ -16,7 +21,10 @@ def load_records(root, kind):
         raise ValueError(f"Missing catalog directory: {directory}")
     records = {}
     for path in sorted(directory.glob("*.json")):
-        record = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            record = load_json(path)
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"{path}: {exc}") from exc
         key = record["id"]
         if key in records or path.stem != key:
             raise ValueError(f"Invalid or duplicate record ID: {path}")
@@ -130,11 +138,12 @@ class Catalog:
             names = [normalize(name) for name in capability["name"].values()]
             description = normalize(capability.get("description", ""))
             fields = [identifier, *names, description]
+            capability_fields = fields + [normalize(a) for a in aliases_for(capability)]
             def contains_all(values):
                 return all(any(term in field for field in values) for term in terms)
 
             direct = contains_all(fields)
-            own = contains_all(fields + [normalize(a) for a in aliases_for(capability)])
+            own = contains_all(capability_fields)
             support = [m for m in self.assessments.get(key, [])
                        if matches_filters(m, min_support, outcome, enabler_type)]
             if filtered and not support:
@@ -144,7 +153,7 @@ class Catalog:
                 enabler = match["enabler"]
                 tool_fields = [enabler["id"], *enabler["name"].values(),
                                enabler.get("description", "")]
-                if contains_all([normalize(v) for v in tool_fields]):
+                if contains_all(capability_fields + [normalize(v) for v in tool_fields]):
                     found.append(match)
             if not own and not found:
                 continue

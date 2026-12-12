@@ -4,7 +4,9 @@ import json
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
+from jsonschema import FormatChecker
 from scripts.validate import validate, KINDS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,6 +97,15 @@ class CatalogTests(unittest.TestCase):
     def test_e0_numeric(self):
         self.records["evidence"][0]["level"] = "E0"
         self.assertTrue(self.run_catalog())
+
+    def test_integral_float_rating_requires_e1_evidence(self):
+        self.records["assessments"][0]["ratings"]["A01"]["value"] = 3.0
+        self.records["evidence"][0]["level"] = "E0"
+        self.assertTrue(self.run_catalog())
+
+    def test_zero_float_rating_accepts_e1_evidence(self):
+        self.records["assessments"][0]["ratings"]["A01"]["value"] = 0.0
+        self.assertEqual(self.run_catalog(), [])
     def test_outcome_requires_verification(self):
         a = self.records["assessments"][0]
         a.update(outcome="pass", outcome_evidence_ids=["evidence.example"])
@@ -107,6 +118,19 @@ class CatalogTests(unittest.TestCase):
     def test_invalid_date(self):
         self.records["sources"][0]["checked_at"] = "2026-02-30"
         self.assertTrue(self.run_catalog())
+
+    def test_invalid_source_url(self):
+        self.records["sources"][0]["url"] = "not a URI"
+        self.assertTrue(self.run_catalog())
+
+    def test_invalid_enabler_homepage(self):
+        self.records["enablers"][0]["homepage"] = "not a URI"
+        self.assertTrue(self.run_catalog())
+
+    def test_missing_uri_format_checker_is_reported(self):
+        with mock.patch("scripts.validate.FormatChecker", return_value=FormatChecker(formats=[])):
+            self.assertEqual(self.run_catalog(), [
+                "URI format checker unavailable; install requirements-dev.txt (rfc3986-validator)."])
     def test_dependency_cycle(self):
         self.records["capabilities"][0]["requires_ids"] = ["C10.example"]
         self.records["capabilities"][1]["requires_ids"] = ["C10"]

@@ -1,8 +1,10 @@
 from email.message import Message
+import io
+import json
 import unittest
 from unittest.mock import Mock, patch
 
-from scripts.weekly_research import compare, load_targets, observation, repository_advisories, ROOT, validate_baseline
+from scripts.weekly_research import compare, load_targets, main, observation, repository_advisories, ROOT, validate_baseline
 
 
 def advisory(ghsa_id):
@@ -10,6 +12,19 @@ def advisory(ghsa_id):
 
 
 class WeeklyResearchTests(unittest.TestCase):
+    @patch("sys.argv", ["weekly_research.py"])
+    @patch("scripts.weekly_research.load_targets", return_value=([], ["owner/repo"], []))
+    @patch("scripts.weekly_research.observe_repository")
+    def test_redirected_snapshot_round_trips(self, observe, _targets):
+        observations = {"release:owner/repo": observation(True, {"tag_name": "日本語版"})}
+        observe.return_value = observations
+        raw = io.BytesIO()
+        with io.TextIOWrapper(raw, encoding="cp932", write_through=True) as output:
+            with patch("sys.stdout", output):
+                self.assertEqual(main(), 0)
+            snapshot = json.loads(raw.getvalue().decode("utf-8"))
+        self.assertEqual(validate_baseline(snapshot), observations)
+
     def test_config_uses_registered_package_candidates(self):
         _, repositories, packages = load_targets(ROOT)
         self.assertIn("qdrant/qdrant", repositories)
@@ -32,6 +47,16 @@ class WeeklyResearchTests(unittest.TestCase):
     def test_incomplete_snapshot_cannot_become_baseline(self):
         with self.assertRaises(ValueError):
             validate_baseline({"schema_version": 1, "observations": {"a": observation(False, {})}})
+
+    def test_baseline_rejects_bool_version_and_complete_observation_error(self):
+        valid = {"schema_version": 1, "observations": {"a": observation(True, {})}}
+        for invalid in (
+            {**valid, "schema_version": True},
+            {**valid, "observations": {"a": observation(True, {}, error="TimeoutError")}},
+        ):
+            with self.subTest(invalid=invalid):
+                with self.assertRaises(ValueError):
+                    validate_baseline(invalid)
 
     @patch("scripts.weekly_research.github_get")
     def test_repository_pagination_keeps_earlier_page(self, get):

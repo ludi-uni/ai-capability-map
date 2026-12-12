@@ -48,3 +48,41 @@ class GitHubAdvisoryTests(unittest.TestCase):
         o = opener([advisory()],link)
         self.assertFalse(query("PyPI","tool","1.0",o)["complete"])
         self.assertEqual(o.open.call_count,2)
+
+    def test_later_link_header_supplies_next_cursor(self):
+        o = opener([])
+        headers = o.open.return_value.__enter__.return_value.headers
+        headers["Link"] = '<https://api.github.com/advisories?before=a>; rel="prev"'
+        headers["Link"] = '<https://api.github.com/advisories?ecosystem=pip&affects=tool%401.0&type=reviewed&per_page=100&after=x>; rel="next"'
+        o.open.side_effect = [o.open.return_value, opener([advisory()]).open.return_value]
+        result = query("PyPI", "tool", "1.0", o)
+        self.assertTrue(result["complete"])
+        self.assertEqual(result["records"], [advisory()])
+        self.assertEqual(o.open.call_count, 2)
+        self.assertIn("after=x", o.open.call_args.args[0].full_url)
+
+    def test_malformed_part_of_combined_link_cannot_mean_no_matches(self):
+        o = opener([], '<https://api.github.com/advisories?before=a>; rel="prev", broken; rel=next')
+        result = query("PyPI", "tool", "1.0", o)
+        self.assertFalse(result["complete"])
+        self.assertEqual(o.open.call_count, 1)
+
+    def test_malformed_later_link_header_stops_after_first_page(self):
+        o = opener([advisory()])
+        headers = o.open.return_value.__enter__.return_value.headers
+        headers["Link"] = '<https://api.github.com/advisories?before=a>; rel="prev"'
+        headers["Link"] = 'not a link'
+        result = query("PyPI", "tool", "1.0", o)
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["records"], [advisory()])
+        self.assertEqual(o.open.call_count, 1)
+
+    def test_duplicate_next_link_headers_stop_after_first_page(self):
+        o = opener([advisory()])
+        headers = o.open.return_value.__enter__.return_value.headers
+        headers["Link"] = '<https://api.github.com/advisories?ecosystem=pip&affects=tool%401.0&type=reviewed&per_page=100&after=x>; rel="next"'
+        headers["Link"] = '<https://api.github.com/advisories?ecosystem=pip&affects=tool%401.0&type=reviewed&per_page=100&after=y>; rel="next"'
+        result = query("PyPI", "tool", "1.0", o)
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["records"], [advisory()])
+        self.assertEqual(o.open.call_count, 1)

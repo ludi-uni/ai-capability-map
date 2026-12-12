@@ -7,7 +7,7 @@ python scripts/weekly_research.py > first.json
 python scripts/weekly_research.py --baseline first.json > next.json
 ```
 
-出力は JSON。初回は `baseline_used` が false。次回は同じ項目の値を比較して `changes` を出す。公開アドバイザリは ID、更新日時、撤回日時を記録する。配布パッケージではレジストリが報告した配布物のハッシュと yanked・deprecated の状態も比較する。取得時刻の変化だけで差分は出ない。
+出力は JSON。スナップショット、更新候補の Markdown、投稿計画の JSON は、ファイルにリダイレクトした際に UTF-8 で読み戻せる。初回は `baseline_used` が false。次回は同じ項目の値を比較して `changes` を出す。公開アドバイザリは ID、更新日時、撤回日時を記録する。配布パッケージではレジストリが報告した配布物のハッシュと yanked・deprecated の状態も比較する。取得時刻の変化だけで差分は出ない。
 
 異常やページ取得の中断があれば、取得済みの観測値を出力し、`unavailable` に対象を記録して終了コード 1 を返す。未完了の項目は差分から除外する。再実行では直近の完全な出力を基準にする。`no_longer_tracked` は対象一覧から項目が外れたことを示す。
 
@@ -22,6 +22,8 @@ python scripts/weekly_update_candidates.py first.json next.json > review.md
 2つのスナップショットから差分を再計算し、確認先と変更された値を Markdown で出力する。アドバイザリは変化した ID のみ表示する。公開一覧から消えた項目は観測差として扱い、撤回や修正の判断は出典で行う。
 
 今回の取得に未確認項目がある場合は、確認できた更新候補と未確認項目をそれぞれ出力して終了コード 1 を返す。基準側には完全なスナップショットを使う。
+
+比較する両方のスナップショットで、`schema_version` には整数の `1` を使う。`true` を版番号に使った入力や、`complete: true` と同時に `error` にエラー内容が残る入力は、更新候補や投稿計画を生成する前に拒否する。
 
 ## 週次実行とドラフト PR
 

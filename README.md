@@ -13,7 +13,23 @@ A capability-first catalog of tools, knowledge, procedures and execution environ
 
 ## Status
 
-Phase 0: capability taxonomy v0.5 (draft), 23 capability areas in 6 groups and 166 general capabilities. Domain Taxonomy v0.1 (15 areas, 60 subdomains) and Capability Assessment v0.1 are also adopted as drafts. Completeness and evaluation validity are not established. Seven initial JSON Schema drafts (v0.1.0) have been added; 264 draft machine-readable taxonomy records have been prepared; the validator and initial conformance tests passed CI Run #6; five reference-only pilot enablers are included as drafts.
+能力分類 v0.5（6グループ・23領域・166一般能力）、専門分野分類 v0.1（15領域・60下位分野）、能力評価 v0.1 はいずれも草案です。CLI、オフライン閲覧サイト、ローカルMCPで同じカタログを検索できます。[Phase 4.3a](docs/phase4-3a-catalog-enrichment-pilot.md) で12件の能力定義と関連を拡充しました。
+
+## 検索を試す
+
+リポジトリのルートで実行します。CLI検索とHTML生成にはPython 3.12の標準ライブラリだけを使います。
+
+```sh
+python scripts/search.py "Qdrant ベクトル検索"
+python scripts/search.py "Playwright ブラウザ" --format json
+python scripts/build_site.py --output dist/index.html
+```
+
+最初の検索では、意味検索（`C02.semantic-search`）に対応するQdrantの記録が見つかります。`support: E1` は資料で機能を確認したこと、`outcome: not_tested` は動作試験の結果が未記録であることを示します。HTML版は生成した `dist/index.html` をブラウザで開いてください。
+
+[検索条件・Web版・MCPの使い方](docs/capability-search.md) · [Codex接続の確認手順](docs/codex-qualification.md)
+
+## Reference
 
 - [Capability taxonomy](docs/capability-taxonomy.md)
 - [General capabilities](docs/general-capabilities.md)

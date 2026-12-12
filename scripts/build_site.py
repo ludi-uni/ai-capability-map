@@ -1,6 +1,7 @@
 """Build an offline, self-contained catalog browser from local records."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 from capability_search import Catalog, load_records
@@ -16,7 +17,7 @@ TEMPLATE = r"""<!doctype html>
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:var(--header);color:#fff;padding:18px max(20px,calc((100% - 1100px)/2))}
 header a{color:#c3dfff}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-button,input,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button,input,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 button{cursor:pointer}button[aria-current="page"]{background:#315a87;color:white;border-color:#a4c9f0}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 main{max-width:1100px;margin:auto;padding:28px 20px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.3}
@@ -164,7 +165,7 @@ function showPair(parent,m,label){
  listLinks(d,"出典レコード","sources",m.enabler.source_ids);
  const raw=append(d,"p","元の評価レコード： ");recordLink(raw,"assessments",a.id);
 }
-function render(){
+function render(start=0){
  const query=norm(get("query").value),terms=query?query.split(/\s+/):[];
  const matches=fields=>terms.every(t=>fields.some(f=>norm(f).includes(t)));
  const filtered=Boolean(get("support").value||get("outcome").value||get("kind").value);
@@ -181,13 +182,14 @@ function render(){
   const c=r.capability,n=button(cats,c.name.ja,()=>{clearSelection();category=category===c.id?"":c.id;limit=24;render();const replacement=[...get("categories").querySelectorAll("button")].find(b=>b.dataset.category===c.id);if(replacement)replacement.focus();});
   n.dataset.category=c.id;n.setAttribute("aria-pressed",String(category===c.id));
  }
- const root=get("results");root.replaceChildren();
+ const root=get("results");
+ if(!start)root.replaceChildren();
  let rows=[];
  if(isTools){
   for(const t of tools.values()){
    if(selectedId&&t.enabler.id!==selectedId)continue;
    const own=matches(toolFields(t.enabler));
-   const links=t.links.filter(l=>matchPair(l.m)&&(own||matches(textFields(l.c))));
+   const links=t.links.filter(l=>matchPair(l.m)&&(own||matches([...toolFields(t.enabler),...textFields(l.c)])));
    if(get("kind").value&&!t.enabler.types.includes(get("kind").value))continue;
    if(!links.length&&(!own||get("support").value||get("outcome").value||t.links.length&&filtered))continue;
    rows.push({t,links});
@@ -199,7 +201,7 @@ function render(){
    const pairs=row.matches.filter(matchPair);
    if(filtered&&!pairs.length)continue;
    const own=matches(textFields(c));
-   const found=pairs.filter(m=>matches(toolFields(m.enabler)));
+   const found=pairs.filter(m=>matches([...textFields(c),...toolFields(m.enabler)]));
    if(!own&&!found.length)continue;
    if(view==="home"&&!query&&!category&&!filtered&&!pairs.length)continue;
    const id=norm(c.id),names=Object.values(c.name).map(norm);
@@ -211,7 +213,7 @@ function render(){
  get("list-heading").textContent=isTools?"ツール一覧":view==="home"&&!query&&!category&&!filtered?"対応手段が記録されている能力":"能力一覧";
  get("count").textContent=(selectedId?"個別表示 · ":"")+rows.length+"件 · "+Math.min(limit,rows.length)+"件表示";
  if(selectedId)button(root,"一覧に戻る",()=>{selectedId="";history.replaceState(null,"", "#"+new URLSearchParams({view}).toString());render();get("list-heading").focus();});
- for(const row of rows.slice(0,limit)){
+ for(const row of rows.slice(start,limit)){
   const a=append(root,"article","");
   if(isTools){
    append(a,"h3",row.t.enabler.name.ja);append(a,"small",row.t.enabler.id+" · "+row.t.enabler.types.map(typeText).join("、"));
@@ -238,12 +240,23 @@ function readRoute(){
  reset();view=next;selectedId=(view==="tools"||view==="capabilities")&&id?id:"";render();return true;
 }
 function clearSelection(){if(selectedId){selectedId="";history.replaceState(null,"","#"+new URLSearchParams({view}).toString());}}
+// The URL fragment belongs to the record route, including when skipping navigation.
+document.querySelector(".skip").addEventListener("click",event=>{
+ event.preventDefault();
+ const main=get("main-content");
+ main.focus({preventScroll:true});main.scrollIntoView();
+});
 for(const n of document.querySelectorAll("[data-view]"))n.addEventListener("click",()=>{const next="#"+new URLSearchParams({view:n.dataset.view}).toString();if(location.hash===next){reset();render();}else location.hash=next;});
 window.addEventListener("hashchange",()=>{if(readRoute()){if(view!=="guide")get("list-heading").focus();else get("guide").querySelector("h1").focus();}else if(!location.hash){reset();view="home";render();}});
 for(const n of document.querySelectorAll("[data-query]"))n.addEventListener("click",()=>{clearSelection();get("query").value=n.dataset.query;limit=24;render();});
 for(const id of ["query","support","outcome","kind"])get(id).addEventListener("input",()=>{clearSelection();limit=24;render();});
 get("reset").addEventListener("click",()=>{clearSelection();reset();render();});
-get("more").addEventListener("click",()=>{limit+=24;render();});
+get("more").addEventListener("click",()=>{
+ const start=limit;
+ limit+=24;render(start);
+ const first=get("results").children[start];
+ if(first){first.tabIndex=-1;first.focus();}
+});
 if(!readRoute())render();
 </script></html>
 """
@@ -265,20 +278,21 @@ def build(root):
                 "evidence": [{k: v[k] for k in ("id", "level", "subject")} for v in match["evidence"]],
             })
         rows.append({"capability": {**{k: c[k] for k in ("id", "name", "status", "description", "parent_id", "level") if k in c}, "search_aliases": aliases_for(c)}, "matches": pairs})
-    # Prevent catalog text from ending the inert JSON script element.
-    payload = json.dumps(rows, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
     enablers = [{k: e[k] for k in ("id", "name", "types", "status", "source_ids", "description", "homepage") if k in e}
                 for _, e in sorted(catalog.enablers.items())]
-    enabler_payload = json.dumps(enablers, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
     source_records = load_records(root, "sources")
     sources = [{k: source[k] for k in ("id", "name", "url", "checked_at")}
                for _, source in sorted(source_records.items())]
     evidence_sources = {key: value["source_ids"] for key, value in sorted(catalog.evidence.items())}
-    def safe_payload(value):
+    payloads = {"__CATALOG__": rows, "__ENABLERS__": enablers,
+                "__SOURCES__": sources, "__EVIDENCE_SOURCES__": evidence_sources}
+
+    def safe_payload(match):
+        # Keep text inside its JSON script and never expand placeholders in records.
+        value = payloads[match[0]]
         return json.dumps(value, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
-    return (TEMPLATE.replace("__SOURCES__", safe_payload(sources))
-            .replace("__EVIDENCE_SOURCES__", safe_payload(evidence_sources))
-            .replace("__ENABLERS__", enabler_payload).replace("__CATALOG__", payload))
+
+    return re.sub("|".join(payloads), safe_payload, TEMPLATE)
 
 
 def main():

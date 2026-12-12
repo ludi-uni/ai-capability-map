@@ -45,6 +45,7 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                                  {"query": "ベクトル検索"}, {"query": "埋め込み"},
                                  {"query": "Playwright"}, {"query": "vector"},
                                  {"query": "vector search"}, {"query": "vector-search"},
+                                 {"query": "Qdrant ベクトル検索"},
                                  {"query": "no-such-capability-9f44"}):
                         cli = [sys.executable, str(ROOT / "scripts" / "search.py"),
                                args["query"], "--format", "json"]
@@ -67,6 +68,11 @@ class MCPTests(unittest.IsolatedAsyncioTestCase):
                             self.assertEqual(payload["next_offset"], offset + 2)
                             offset = payload["next_offset"]
                         self.assertEqual(observed, expected)
+                        if args["query"] == "Qdrant ベクトル検索":
+                            self.assertIn(("C02.semantic-search", "enabler.qdrant.qdrant"), {
+                                (row["capability"]["id"], match["enabler"]["id"])
+                                for row in observed for match in row["matches"]
+                            })
                     for tool_name, args, field, expected_id in (
                         ("get_capability", {"capability_id": "C10.browser-operation"}, "capability", "C10.browser-operation"),
                         ("get_enabler", {"enabler_id": "enabler.microsoft.playwright"}, "enabler", "enabler.microsoft.playwright"),

@@ -1,10 +1,11 @@
 import io
+import http.client
 import json
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from scripts.catalog_coverage import summarize
-from scripts.github_metadata import fetch
+from scripts.github_metadata import fetch, main
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,3 +42,21 @@ class ResearchHelperTests(unittest.TestCase):
         opener.open.return_value = io.BytesIO(b'{"full_name":"other/tool"}')
         with self.assertRaises(ValueError):
             fetch("example/tool", opener)
+
+    def test_bad_response_does_not_discard_the_other_repositories(self):
+        for bad in (b'[]', b'{"full_name":null}', b'{"full_name":"b/tool","license":"bad"}',
+                    http.client.IncompleteRead(b"")):
+            with self.subTest(bad=bad), patch("scripts.github_metadata.build_opener") as build, \
+                    patch("sys.argv", ["github_metadata.py", "a/tool", "b/tool", "c/tool"]), \
+                    patch("sys.stdout", new_callable=io.StringIO) as output:
+                build.return_value.open.side_effect = [
+                    io.BytesIO(b'{"full_name":"a/tool"}'),
+                    io.BytesIO(bad) if isinstance(bad, bytes) else bad,
+                    io.BytesIO(b'{"full_name":"c/tool"}'),
+                ]
+                self.assertEqual(main(), 1)
+                results = json.loads(output.getvalue())
+                self.assertEqual([row["repository"] for row in results], ["a/tool", "b/tool", "c/tool"])
+                self.assertEqual(results[1]["status"], "unknown")
+                self.assertNotIn("error", results[0])
+                self.assertNotIn("error", results[2])
