@@ -43,6 +43,8 @@ The MCP server loads the catalog at startup. After replacing files, check the co
 
 For Phase 4.3e, also search for `WBS` and check that `C06.task-decomposition` includes a description, inputs and outputs. A missing assessment is expected for this record.
 
+For [Phase 4.3f](phase4-3f-index.md), check that `get_capability("C11.performance-measurement")` returns a description, inputs, outputs, verification criteria and risks. Its `related_from` list from `get_capability_relations` should include `C13.performance-evaluation`. A client returning the ID alone may still be using a previous snapshot.
+
 If the optional Codex check passes while the desktop probes fail, compare the configured directory and running process with the intended checkout. An exact ID hit or a matching response format version alone cannot establish which data the client has loaded.
 
 ## Trial prompt

@@ -6,10 +6,20 @@ from playwright.sync_api import sync_playwright, expect
 
 
 def check_catalog_relations(cards, data):
-    """Compare every rendered link, including its direction, with the exported records."""
+    """Compare expanded content and link directions with the exported records."""
+    definitions = cards.evaluate_all("""cards => cards.map(card => {
+        const id = new URLSearchParams(card.querySelector(".item-actions a").hash.slice(1)).get("id");
+        const panel = card.querySelector("details.definition");
+        return [id, panel?.textContent || ""];
+    })""")
+    rendered = dict(definitions)
     expected = set()
     for row in data:
         record = row["capability"]
+        if record["level"] == 2:
+            for field in ("inputs", "outputs", "evidence_requirements", "risks"):
+                assert record[field] and all(value in rendered[record["id"]] for value in record[field]), (
+                    record["id"], field)
         for field, forward, reverse in (
             ("related_ids", "関連先", "関連元（逆引き）"),
             ("requires_ids", "前提となる能力", "この能力を前提とする項目"),

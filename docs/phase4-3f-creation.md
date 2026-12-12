@@ -1,0 +1,27 @@
+# Phase 4.3f 作成・編集能力の根拠記録
+
+対象コミットは `4696ab12c636f4caee52a7e673b035e0d4174f34`。以下は各レコードを直接確認した公開一次資料であり、確認日はすべて 2026-12-12 JST である。資料は能力の範囲・入出力又は検証上の限定された根拠であり、製品互換性、性能、実装済みを示すものではない。`requires_ids` は、既存データ又は別方式で実行できるため全件 `[]` とした。関連は片方向だけにし、逆参照は追加しない。
+
+| ID・レコード | 直接資料（版・節） | 限定した所見、境界、リンク理由、代替経路 |
+| --- | --- | --- |
+| [C08.architecture-design](../data/capabilities/C08.architecture-design.json) | NASA [Systems Engineering Handbook Rev 2](https://www.nasa.gov/reference/4-0-system-design-processes/) §4.3、[ISO/IEC/IEEE 42010:2022](https://www.iso.org/standard/74393.html) 第2版の公開要約 | NASAの機能要素や相互関係の検討を設計の根拠とし、ISOは記述の構造に限って参照した。`C03.requirements-structuring` の出力を用いるほか、整理済みの要求から設計に入れる。 |
+| [C08.functional-decomposition](../data/capabilities/C08.functional-decomposition.json) | NASA [Systems Engineering Handbook Rev 2](https://www.nasa.gov/reference/4-0-system-design-processes/) §4.3 Logical Decomposition | 対象を構成する機能や要素を分ける。`C06.task-decomposition` で制作作業を分ける際に使えるが、機能と作業の分解は別であり、既存の仕組みの分析だけで完了する場合もある。 |
+| [C08.interface-design](../data/capabilities/C08.interface-design.json) | [OpenAPI Specification 3.1.2](https://spec.openapis.org/oas/v3.1.2.html)、§4.8.10 Operation Object | 操作・パラメータ・応答を境界で定義する範囲の根拠にした。HTTP API に限定しないため、文書化済みの別通信方式も代替経路となる。適合確認は別能力なので `C20.interface-conformance` へ一方向に関連付けた。 |
+| [C08.mathematical-modeling](../data/capabilities/C08.mathematical-modeling.json) | [NIST/SEMATECH e-Handbook](https://www.itl.nist.gov/div898/handbook/pri/section5/pri5991.htm)、オンライン版、節内に版番号なし、§5.5.9.9.1 | 要因と応答を関数・係数で表し残差を比較する範囲の根拠にした。線形モデルや特定の推定法は必須ではない。観測表又は別の関係表現からも作成できるので前提能力は置かず、`C13.validation` を関連にした。 |
+| [C08.spatial-design](../data/capabilities/C08.spatial-design.json) | W3C [SVG 1.1 第2版](https://www.w3.org/TR/2011/REC-SVG11-20110816/shapes.html#RectElement)（2011-08-16勧告）§9.2 | 位置、幅、高さを指定する二次元の例。設計段階での配置や干渉の照合は本カタログの条件である。`C09.3d-modeling` に渡す方法と寸法表だけを成果とする方法がある。 |
+| [C08.ux-design](../data/capabilities/C08.ux-design.json) | 英国政府 [Mapping user journeys](https://www.gov.uk/service-manual/design/map-a-users-whole-problem)「Map user journeys together」、[Making prototypes](https://www.gov.uk/service-manual/design/making-prototypes)「Types of prototype」「Testing your prototypes」（オンライン版） | 利用者の行動・接点をたどり試作で操作を表す。`C13.validation` で目的への適合を調べる前に、操作の流れを設計案として示せる。 |
+| [C09.3d-modeling](../data/capabilities/C09.3d-modeling.json) | [Blender Manual 5.0](https://docs.blender.org/manual/en/5.0/modeling/meshes/introduction.html)、Introduction / Modeling Modes | 形状を作成し編集する能力を根拠にした。特定の編集モード、ファイル形式、レンダリングは範囲外である。既存モデル又は形状指定から進められるため前提能力はなく、形式を変える場合の経路として `C20.format-conversion` を一方向に関連付けた。 |
+| [C09.audio-editing](../data/capabilities/C09.audio-editing.json) | [Web Audio API 1.1](https://www.w3.org/TR/webaudio/)（2026-09-22 Working Draft）AudioBuffer、§1.26 OscillatorNode | 音声データの保持と波形生成の例。`C20.format-conversion` は出力形式を変える場合に関連し、同一形式のまま編集する経路もある。 |
+| [C09.circuit-data-generation](../data/capabilities/C09.circuit-data-generation.json) | [KiCad Documentation 9.0](https://docs.kicad.org/9.0/en/eeschema/eeschema.html)、Schematic Creation and Editing | 部品・接続を含む回路データと規則検査の区別を根拠にした。実物の組立て、電気的安全性、特定製品の操作は範囲外である。回路表記又は既存データから作れるため前提は置かず、接続の整合確認として `C20.interface-conformance` を関連にした。 |
+| [C09.code-editing](../data/capabilities/C09.code-editing.json) | [Visual Studio Code, Basic editing](https://code.visualstudio.com/docs/editing/codebasics)「Find and replace」（オンライン版）、Python [Errors and Exceptions](https://docs.python.org/3.12/tutorial/errors.html)（3.12.16）§8.1–8.2 | 指定範囲の編集と、構文不備と実行時例外の区別を参照した。`C13.static-inspection` で変更を調べられるが、作成・編集と検査を別に依頼する場合もある。 |
+| [C09.document-editing](../data/capabilities/C09.document-editing.json) | [ECMA-376](https://ecma-international.org/publications-and-standards/standards/ecma-376/)、第5版、Overview / Part 1 | 文書表現・パッケージと作成者／利用者の区別を根拠にした。Office Open XML 以外の文書形式も対象であり、変換は必須ではない。既存文書又は内容指定から進められ、形式が必要なときの経路として `C20.format-conversion` を関連にした。 |
+| [C09.physical-manufacturing](../data/capabilities/C09.physical-manufacturing.json) | NASA [Systems Engineering Handbook Rev 2](https://www.nasa.gov/reference/5-1-product-implementation/) §5.1.1.2.2 Purchase, Make, or Reuse the Product | 設計から実物を作る場合を採用し、調達だけの場合と分けた。`C08.spatial-design` で定めた寸法を使う場合も、既存の図面をそのまま使える場合もある。 |
+| [C09.structured-data-generation](../data/capabilities/C09.structured-data-generation.json) | [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html)、December 2017、§10 Generators | 生成物が構文に厳密に適合すべきことを根拠にした。JSON だけに限定せず、意味スキーマや特定の保存先は範囲外である。項目指定又は既存データから作成でき、品質確認として `C12.data-quality-check` を関連にした。 |
+| [C09.video-editing](../data/capabilities/C09.video-editing.json) | FFmpeg [Filter Documentation n8.0](https://github.com/FFmpeg/FFmpeg/blob/n8.0/doc/filters.texi) の color、trim、concat 各節 | 映像の生成、区間の切り出し、結合を区別する具体例。`C20.format-conversion` は出力形式を変える際に用いる。変更せずに同一形式の映像をまとめる場合もある。 |
+| [C10.device-operation](../data/capabilities/C10.device-operation.json) | [WoT Architecture 1.1](https://www.w3.org/TR/wot-architecture11/)、W3C Recommendation 2023-12-05、§6.5.1–6.5.2 | 状態を読む Property と状態を変え得る Action、入出力スキーマの区別を根拠にした。WoT、ネットワーク、特定機器の操作手順は必須ではない。公開済みの機器インターフェース又は安全な状態取得だけでも実行でき、観測との接続として `C11.system-state-observation` を一方向にした。 |
+
+## 境界の例
+
+- `C08.spatial-design` は「単純形状をどこにどの寸法で置くか」を定める。`C09.3d-modeling` はその指定又は既存モデルから三次元モデルを作成・編集する。形状条件とモデル制作を同一視しない。
+- `C08.mathematical-modeling` は変数・仮定・関係を表す。`C08.simulation` はそのモデルに条件を与えて結果を得る。どちらも検証結果そのものではない。
+- `C09.circuit-data-generation` は回路を表す制作データを扱う。`C09.physical-manufacturing` は安全な通常の物理成果物を設計条件から作る範囲であり、機器操作や危険な手順を含まない。

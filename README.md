@@ -15,7 +15,9 @@ A capability-first catalog of tools, knowledge, procedures and execution environ
 
 能力分類 v0.5（6グループ・23領域・166一般能力）、専門分野分類 v0.1（15領域・60下位分野）、能力評価 v0.1 はいずれも草案です。CLI、[Web版](https://ludi-uni.github.io/ai-capability-map/)、オフライン閲覧サイト、ローカルMCPで同じカタログを検索できます。
 
-一般能力166件のうち、**66件**に入出力・検証条件・リスクを記載しました。このうち**17件**には対応手段の評価があり、いずれも資料確認（E1）までです。Web版では「能力の詳細」から関連をたどり、「評価の詳細」でツールごとの確認範囲と結果を確認できます。
+一般能力**166件すべて**に説明・入出力・検証条件・リスクを記載し、**229件の関連**を登録しました。対応手段の評価があるのは**17件**で、いずれも資料確認（E1）までです。残る149件は手段の評価が未登録です。
+
+Web版では[能力一覧](https://ludi-uni.github.io/ai-capability-map/#view=capabilities)の「能力の詳細」から関連先と参照元をたどれます。ツールごとの確認範囲や結果は「評価の詳細」にあります。
 
 | 調査 | 対象と判断例 |
 |---|---|
@@ -24,6 +26,7 @@ A capability-first catalog of tools, knowledge, procedures and execution environ
 | [4.3c 対応手段のある能力](docs/phase4-3c-mapped-capabilities.md) | 画像編集に対応するという記録から、新規生成についても判断できるか |
 | [4.3d 関連先の26件](docs/phase4-3d-related-capabilities.md) | 承認と権限、差分と変更履歴など、関連する能力の使い分け |
 | [4.3e 要求分析と計画の13件](docs/phase4-3e-requirements-and-planning.md) | 週次集計の依頼から成功条件・工数・工程を決め、遅れが生じたときに再計画する例 |
+| [4.3f 残る100件と全体検証](docs/phase4-3f-index.md) | 探索、設計、制作、運用、協働など8分野の定義根拠と、実際に確認できた範囲 |
 
 ## 検索を試す
 

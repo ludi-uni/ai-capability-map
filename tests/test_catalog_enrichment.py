@@ -82,6 +82,114 @@ ENRICHED_RELATED = {
     "C06.progress-tracking": ("C06.replanning", "C11.system-state-observation"),
     "C06.replanning": ("C06.scheduling", "C17.approval-management"),
     "C06.process-selection": ("C03.constraints-analysis", "C17.risk-management"),
+    # Phase 4.3f: discovery
+    "C01.literature-search": ("C01.source-evaluation",),
+    "C01.market-research": ("C01.evidence-synthesis",),
+    "C01.patent-search": ("C02.information-classification",),
+    "C02.information-classification": ("C02.indexing",),
+    "C02.knowledge-relations": ("C02.information-classification",),
+    "C02.long-term-memory": ("C02.context-assembly",),
+    "C04.alternative-generation": ("C05.feasibility-assessment",),
+    "C04.concept-formation": ("C04.ideation",),
+    "C04.concept-planning": ("C06.task-decomposition",),
+    "C04.cross-domain-combination": ("C04.concept-formation",),
+    "C04.ideation": ("C04.alternative-generation",),
+    "C04.value-proposition": ("C03.problem-discovery",),
+    "C05.cost-benefit-analysis": ("C05.uncertainty-assessment",),
+    "C05.feasibility-assessment": ("C03.constraints-analysis",),
+    "C05.multi-criteria-evaluation": ("C03.success-criteria",),
+    "C05.prioritization": ("C06.scheduling",),
+    "C05.strategy-tradeoff": ("C05.multi-criteria-evaluation",),
+    "C05.uncertainty-assessment": ("C12.statistical-analysis",),
+    # Phase 4.3f: lifecycle
+    "C14.artifact-export": ("C14.packaging", "C19.artifact-provenance"),
+    "C14.delivery-confirmation": ("C14.publication", "C13.validation"),
+    "C14.deployment": ("C10.environment-initialization", "C15.monitoring"),
+    "C14.migration": ("C15.backup", "C20.format-conversion"),
+    "C14.publication": ("C14.packaging", "C19.artifact-provenance"),
+    "C15.backup": ("C19.artifact-provenance", "C19.state-restoration"),
+    "C15.fault-diagnosis": ("C15.monitoring", "C13.dynamic-testing"),
+    "C15.maintenance": ("C19.change-tracking", "C13.validation"),
+    "C15.monitoring": ("C11.system-state-observation", "C13.dynamic-testing"),
+    "C15.optimization": ("C12.statistical-analysis", "C13.validation"),
+    "C15.recovery": ("C19.state-restoration", "C14.deployment"),
+    "C15.retirement": ("C14.migration", "C19.artifact-provenance"),
+    "C20.component-integration": ("C20.interface-conformance", "C13.dynamic-testing"),
+    "C20.system-integration": ("C20.component-integration", "C20.protocol-connection"),
+    # Phase 4.3f: resources
+    "C07.budget-management": ("C07.cost-measurement",),
+    "C07.capacity-planning": ("C07.resource-allocation",),
+    "C07.cost-measurement": ("C12.transformation-aggregation",),
+    "C07.environmental-impact": ("C12.data-quality-check",),
+    "C07.procurement": ("C03.requirements-structuring",),
+    "C07.resource-allocation": ("C06.scheduling",),
+    "C23.customer-engagement": ("C23.customer-understanding",),
+    "C23.customer-understanding": ("C03.problem-discovery",),
+    "C23.marketing": ("C23.value-communication",),
+    "C23.sales-support": ("C04.value-proposition",),
+    "C23.segmentation": ("C01.market-research",),
+    "C23.value-communication": ("C23.segmentation",),
+    # Phase 4.3f: creation
+    "C08.architecture-design": ("C03.requirements-structuring",),
+    "C08.functional-decomposition": ("C06.task-decomposition",),
+    "C08.interface-design": ("C20.interface-conformance",),
+    "C08.mathematical-modeling": ("C13.validation",),
+    "C08.spatial-design": ("C09.3d-modeling",),
+    "C08.ux-design": ("C13.validation",),
+    "C09.3d-modeling": ("C20.format-conversion",),
+    "C09.audio-editing": ("C20.format-conversion",),
+    "C09.circuit-data-generation": ("C20.interface-conformance",),
+    "C09.code-editing": ("C13.static-inspection",),
+    "C09.document-editing": ("C20.format-conversion",),
+    "C09.physical-manufacturing": ("C08.spatial-design",),
+    "C09.structured-data-generation": ("C12.data-quality-check",),
+    "C09.video-editing": ("C20.format-conversion",),
+    "C10.device-operation": ("C11.system-state-observation",),
+    # Phase 4.3f: analysis
+    "C11.event-detection": ("C11.system-state-observation",),
+    "C11.performance-measurement": ("C13.test-design",),
+    "C11.physical-measurement": ("C12.data-quality-check",),
+    "C11.speech-recognition": ("C01.information-extraction",),
+    "C12.data-preprocessing": ("C12.data-quality-check",),
+    "C12.exploratory-analysis": ("C04.hypothesis-formation",),
+    "C12.numerical-computation": ("C13.reproducibility",),
+    "C12.prediction-causal-analysis": ("C12.statistical-analysis",),
+    "C12.visualization": ("C12.exploratory-analysis",),
+    "C13.formal-verification": ("C03.requirements-structuring",),
+    "C13.integration-testing": ("C20.interface-conformance",),
+    "C13.performance-evaluation": ("C11.performance-measurement",),
+    # Phase 4.3f: collaboration
+    "C16.collaborative-editing": ("C13.validation",),
+    "C16.communication": ("C03.requirements-extraction",),
+    "C16.delegation": ("C06.task-decomposition",),
+    "C16.education": ("C13.validation",),
+    "C16.reporting": ("C19.artifact-provenance",),
+    "C16.stakeholder-coordination": ("C03.requirements-structuring",),
+    "C16.translation": ("C13.independent-review",),
+    "C18.capability-discovery": ("C01.source-evaluation",),
+    "C18.failure-analysis": ("C18.gap-diagnosis", "C19.change-tracking"),
+    "C18.feedback-collection": ("C12.data-quality-check",),
+    "C18.gap-diagnosis": ("C13.validation",),
+    "C18.knowledge-update": ("C01.source-evaluation", "C19.change-tracking"),
+    "C18.procedure-improvement": ("C05.feasibility-assessment", "C13.validation"),
+    "C18.self-assessment": ("C13.independent-review",),
+    # Phase 4.3f: oversight
+    "C17.audit-trail": ("C16.reporting",),
+    "C17.exception-management": ("C18.failure-analysis",),
+    "C17.legal-contract-ip": ("C16.stakeholder-coordination",),
+    "C17.policy-management": ("C16.stakeholder-coordination",),
+    "C17.role-management": ("C16.delegation",),
+    "C21.cancellation": ("C21.execution-state",),
+    "C21.constraint-maintenance": ("C21.execution-state",),
+    "C21.execution-state": ("C21.result-collection",),
+    "C21.parallel-execution": ("C21.result-collection",),
+    "C21.result-collection": ("C16.reporting",),
+    # Phase 4.3f: safety
+    "C22.incident-containment": ("C15.recovery",),
+    "C22.privacy-protection": ("C02.long-term-memory",),
+    "C22.secret-management": ("C22.authentication-authorization",),
+    "C22.unsafe-operation-prevention": ("C17.approval-management",),
+    "C22.vulnerability-scanning": ("C17.risk-management",),
 }
 
 
@@ -89,6 +197,10 @@ class CatalogEnrichmentTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.catalog = Catalog(ROOT)
+
+    def test_all_general_capabilities_have_reviewed_definitions(self):
+        general = {key for key, record in self.catalog.capabilities.items() if record["level"] == 2}
+        self.assertEqual(set(ENRICHED_RELATED), general)
 
     def test_enriched_details(self):
         for capability_id in ENRICHED_RELATED:
@@ -112,6 +224,7 @@ class CatalogEnrichmentTests(unittest.TestCase):
                 self.assertIn(capability_id, {edge["id"] for edge in parent["children"]})
                 self.assertEqual(relations["requires"], [])
                 self.assertIn("requires_ids", relations["recorded_fields"])
+                self.assertIn("related_ids", relations["recorded_fields"])
                 self.assertCountEqual(
                     [edge["id"] for edge in relations["related"]], targets)
                 for edge in relations["related"]:
