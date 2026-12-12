@@ -13,7 +13,16 @@ A capability-first catalog of tools, knowledge, procedures and execution environ
 
 ## Status
 
-能力分類 v0.5（6グループ・23領域・166一般能力）、専門分野分類 v0.1（15領域・60下位分野）、能力評価 v0.1 はいずれも草案です。CLI、オフライン閲覧サイト、ローカルMCPで同じカタログを検索できます。[Phase 4.3a](docs/phase4-3a-catalog-enrichment-pilot.md) で12件の能力定義と関連を拡充しました。
+能力分類 v0.5（6グループ・23領域・166一般能力）、専門分野分類 v0.1（15領域・60下位分野）、能力評価 v0.1 はいずれも草案です。CLI、[Web版](https://ludi-uni.github.io/ai-capability-map/)、オフライン閲覧サイト、ローカルMCPで同じカタログを検索できます。
+
+一般能力166件のうち、**53件**に入出力・検証条件・リスクを記載しました。このうち**17件**には対応手段の評価があり、いずれも資料確認（E1）までです。Web版では「能力の詳細」から関連をたどり、「評価の詳細」でツールごとの確認範囲と結果を確認できます。
+
+| 調査 | 対象と判断例 |
+|---|---|
+| [4.3a 初回の12件](docs/phase4-3a-catalog-enrichment-pilot.md) | 文書取り込み、意味検索、ブラウザ操作などをどう定義するか |
+| [4.3b 似た能力の区別](docs/phase4-3b-capability-boundaries.md) | 出典をたどることと、資料を根拠に採用できるか判断することの違い |
+| [4.3c 対応手段のある能力](docs/phase4-3c-mapped-capabilities.md) | 画像編集に対応するという記録から、新規生成についても判断できるか |
+| [4.3d 関連先の26件](docs/phase4-3d-related-capabilities.md) | 承認と権限、差分と変更履歴など、関連する能力の使い分け |
 
 ## 検索を試す
 
@@ -22,10 +31,13 @@ A capability-first catalog of tools, knowledge, procedures and execution environ
 ```sh
 python scripts/search.py "Qdrant ベクトル検索"
 python scripts/search.py "Playwright ブラウザ" --format json
+python scripts/search.py "実験計画"
 python scripts/build_site.py --output dist/index.html
 ```
 
-最初の検索では、意味検索（`C02.semantic-search`）に対応するQdrantの記録が見つかります。`support: E1` は資料で機能を確認したこと、`outcome: not_tested` は動作試験の結果が未記録であることを示します。HTML版は生成した `dist/index.html` をブラウザで開いてください。
+最初の検索では、意味検索（`C02.semantic-search`）に対応するQdrantの記録が見つかります。`support: E1` は資料で機能を確認したこと、`outcome: not_tested` は動作試験の結果が未記録であることを示します。
+
+「実験計画」で見つかる試験設計（`C13.test-design`）のように、能力の定義だけがある項目も検索できます。`No recorded assessments` は、対応する手段の評価がまだ登録されていないという意味です。HTML版は生成した `dist/index.html` をブラウザで開いてください。
 
 [検索条件・Web版・MCPの使い方](docs/capability-search.md) · [Codex接続の確認手順](docs/codex-qualification.md)
 

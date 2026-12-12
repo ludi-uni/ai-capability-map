@@ -5,6 +5,92 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 
+def check_catalog_relations(cards, data):
+    """Compare every rendered link, including its direction, with the exported records."""
+    expected = set()
+    for row in data:
+        record = row["capability"]
+        for field, forward, reverse in (
+            ("related_ids", "関連先", "関連元（逆引き）"),
+            ("requires_ids", "前提となる能力", "この能力を前提とする項目"),
+        ):
+            for target in record.get(field, []):
+                expected.add((record["id"], forward, target))
+                expected.add((target, reverse, record["id"]))
+    links = cards.locator("details.definition a").evaluate_all("""links => {
+        const key = link => new URLSearchParams(link.hash.slice(1)).get("id");
+        return links.map(link => [
+            key(link.closest("article").querySelector(".item-actions a")),
+            link.closest("ul").getAttribute("aria-label"),
+            key(link)
+        ]);
+    }""")
+    observed = {tuple(link) for link in links}
+    assert observed == expected, (expected - observed, observed - expected)
+    assert len(links) == len(observed), "Duplicate capability links"
+
+
+def check_definition_links(page, cards, data):
+    page.locator("#query").fill("C13.test-design")
+    definition = cards.first.locator("details.definition")
+    expect(definition).to_have_count(1)
+    definition.locator("summary").press("Enter")
+    record = next(row["capability"] for row in data if row["capability"]["id"] == "C13.test-design")
+    for field in ("inputs", "outputs", "evidence_requirements", "risks"):
+        for value in record[field]:
+            expect(definition).to_contain_text(value)
+    expect(definition.get_by_text("関連先", exact=True)).to_be_visible()
+    expect(definition.get_by_text("関連元（逆引き）", exact=True)).to_be_visible()
+    expect(definition).to_contain_text("実施結果")
+    expect(definition).to_contain_text("無条件")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Definition overflow"
+
+    # Follow a recorded relation and navigate back using its reverse reference.
+    definition.locator('a[href="#view=capabilities&id=C13.reproducibility"]').click()
+    expect(cards).to_have_count(1)
+    expect(cards.first.locator("h3").first).to_have_text("再現性検証")
+    definition.locator("summary").click()
+    reverse = definition.get_by_role("list", name="関連元（逆引き）")
+    reverse.locator('a[href="#view=capabilities&id=C13.test-design"]').click()
+    expect(cards.first.locator("h3").first).to_have_text("試験設計")
+    expect(page.locator("#count")).to_contain_text("個別表示")
+
+
+def check_relation_cases(page, path):
+    # Exercise states absent from the real catalog in a separate, in-memory page.
+    def row(key, **fields):
+        return {"capability": {"id": key, "name": {"ja": key}, **fields}, "matches": []}
+
+    rows = [
+        row("C98.task", related_ids=["C98.note", "C98.missing"], requires_ids=["C98.step"]),
+        row("C98.step", requires_ids=["C98.base"]),
+        row("C98.base"), row("C98.note"), row("C98.blank", related_ids=[]),
+    ]
+    html = path.read_text(encoding="utf-8")
+    before, marker, rest = html.partition('<script id="catalog" type="application/json">')
+    assert marker
+    page.set_content(before + marker + json.dumps(rows) + rest[rest.index("</script>"):])
+    query = page.locator("#query")
+    details = page.locator("#results article details.definition")
+    query.fill("C98.task")
+    details.locator("summary").click()
+    required = details.get_by_role("list", name="前提となる能力", exact=True)
+    expect(required.get_by_role("link")).to_have_attribute("href", "#view=capabilities&id=C98.step")
+    expect(details).not_to_contain_text("C98.base")
+    related = details.get_by_role("list", name="関連先", exact=True)
+    expect(related).to_contain_text("C98.missing")
+    expect(related.get_by_role("link")).to_have_count(1)
+    query.fill("C98.step")
+    details.locator("summary").click()
+    expect(details.get_by_role("list", name="この能力を前提とする項目")).to_contain_text("C98.task")
+    query.fill("C98.note")
+    details.locator("summary").click()
+    expect(details).to_contain_text("C98.task")
+    expect(details).not_to_contain_text("前提")
+    query.fill("C98.blank")
+    expect(details).to_have_count(0)
+
+
 def run(path):
     url = path.resolve().as_uri()
     with sync_playwright() as p:
@@ -61,6 +147,8 @@ def run(path):
                             row["capability"]["id"] for row in data
                         }, "Progressive results skipped or repeated a capability"
 
+                    check_catalog_relations(cards, data)
+                    check_definition_links(page, cards, data)
                     for query, ids in (
                         ("PDF", ["C02.document-ingestion", "C11.text-recognition"]),
                         ("OCR", ["C11.text-recognition"]),
@@ -71,6 +159,10 @@ def run(path):
                         ("vector-search", ["C02.semantic-search"]),
                         ("Qdrant ベクトル検索", ["C02.semantic-search"]),
                         ("Playwright", ["C10.browser-operation"]),
+                        ("情報源 信頼性", ["C01.source-evaluation"]),
+                        ("主張 引用", ["C01.provenance-tracing"]),
+                        ("実験計画", ["C13.test-design"]),
+                        ("再実施 一致", ["C13.reproducibility"]),
                     ):
                         page.locator("#query").fill(query)
                         for expected in ids:
@@ -130,6 +222,9 @@ def run(path):
                     page.locator('[data-view="home"]').click()
                     expect(cards.first).to_be_visible()
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Horizontal overflow"
+                    fixture = context.new_page()
+                    fixture.on("pageerror", lambda error: errors.append(str(error)))
+                    check_relation_cases(fixture, path)
                     assert not errors, errors
                     print(f"PASS: {width}x{height} {scheme}")
                 finally:

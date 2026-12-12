@@ -51,6 +51,42 @@ class StaticSiteTests(unittest.TestCase):
         self.assertNotIn("__CATALOG__", page)
         self.assertNotIn("innerHTML", page)
 
+    def test_capability_detail_export_is_limited_to_allowlisted_fields(self):
+        page = build(SCRIPTS.parent)
+        payload = re.search(r'<script id="catalog" type="application/json">(.*?)</script>', page).group(1)
+        rows = json.loads(payload)
+        allowed = {
+            "id", "name", "status", "description", "parent_id", "level",
+            "inputs", "outputs", "evidence_requirements", "risks", "related_ids", "requires_ids",
+        }
+        self.assertTrue(rows)
+        catalog = Catalog(SCRIPTS.parent)
+        for row in rows:
+            source = catalog.capabilities[row["capability"]["id"]]
+            expected = {key: source[key] for key in allowed if key in source}
+            expected["search_aliases"] = aliases_for(source)
+            self.assertEqual(row["capability"], expected)
+        self.assertTrue(any("inputs" in row["capability"] for row in rows))
+        self.assertTrue(any("requires_ids" in row["capability"] for row in rows))
+
+    def test_definition_export_preserves_empty_and_missing_relations(self):
+        catalog = Catalog(SCRIPTS.parent)
+        first, second = list(catalog.capabilities.values())[:2]
+        first.update(related_ids=[], requires_ids=[second["id"]], risks=["</script>"],
+                     knowledge_ids=["knowledge.hidden"], domain_scope={"type": "unknown", "domain_ids": []})
+        second.pop("requires_ids", None)
+        with patch("build_site.Catalog", return_value=catalog):
+            page = build(SCRIPTS.parent)
+        payload = re.search(r'<script id="catalog" type="application/json">(.*?)</script>', page).group(1)
+        records = {row["capability"]["id"]: row["capability"] for row in json.loads(payload)}
+        exported = records[first["id"]]
+        self.assertEqual(exported["related_ids"], [])
+        self.assertEqual(exported["requires_ids"], [second["id"]])
+        self.assertEqual(exported["risks"], ["</script>"])
+        self.assertNotIn("knowledge_ids", exported)
+        self.assertNotIn("domain_scope", exported)
+        self.assertNotIn("requires_ids", records[second["id"]])
+
     def test_navigation_markup(self):
         page = build(SCRIPTS.parent)
         for view in ("home", "capabilities", "tools", "guide"):

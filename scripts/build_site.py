@@ -7,6 +7,10 @@ from pathlib import Path
 from capability_search import Catalog, load_records
 from web_search_terms import aliases_for
 
+CAPABILITY_FIELDS = ("id", "name", "status", "description", "parent_id", "level",
+                     "inputs", "outputs", "evidence_requirements", "risks",
+                     "related_ids", "requires_ids")
+
 TEMPLATE = r"""<!doctype html>
 <html lang="ja"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,6 +34,12 @@ h2{font-size:1.25rem}h3{font-size:1.05rem}small,.muted{color:var(--muted)}a{colo
 article p{margin:6px 0}summary{cursor:pointer;color:var(--accent)}dl{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,3fr);gap:8px 16px;margin:12px 0}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:8px;overflow-wrap:anywhere}details{margin-top:8px} @media(max-width:480px){dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:8px}}
 #more{display:block;margin:auto}[hidden]{display:none!important}.pair{border-top:1px solid var(--line);padding:12px 0}
 button,select{min-height:44px}summary{padding:8px 0}article{overflow-wrap:anywhere} .item-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.item-actions a{display:inline-block;padding:8px 0}.skip{position:absolute;left:12px;top:8px;padding:10px;background:var(--panel);color:var(--ink);transform:translateY(-200%)}.skip:focus{transform:none}.categories button[aria-pressed="true"]{background:var(--accent);color:var(--panel)} @media(max-width:600px){main{padding:16px 12px}header{padding:12px}nav button{flex:1 1 42%}.hero,article,.panel{padding:14px}.categories button{flex:1 1 44%}.controls label{flex:1 1 100%}.controls select{width:100%}#more{width:100%}}
+.definition[open]{background:var(--bg);border-radius:8px;padding:4px 14px 14px}
+.definition ul{margin:6px 0;padding-inline-start:22px}.definition li+li{margin-top:4px}
+.definition h4{margin:12px 0 4px}.definition small{display:block;margin-bottom:6px}
+.definition-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));column-gap:28px}
+.definition-grid:empty{display:none}.definition-grid a{display:inline-block;padding:4px 0}
+.definition-grid:not(:empty)+.definition-grid:not(:empty){border-top:1px solid var(--line);margin-top:10px}
 </style>
 <a class="skip" href="#main-content">本文へ移動</a>
 <header><strong>AI Capability Map</strong> · <a href="https://github.com/ludi-uni/ai-capability-map">GitHub</a>
@@ -116,6 +126,12 @@ function linkedEvidence(parent,ids,evidence){if(!ids.length){append(parent,"span
 
 let view="home", category="", limit=24, selectedId="";
 const roots=data.filter(r=>r.capability.parent_id===null);
+const capabilities=new Map(data.map(({capability:c})=>[c.id,{name:c.name.ja,relatedFrom:[],requiredBy:[]}]));
+// Only direct records contribute reverse links. Category membership is not a prerequisite.
+for(const {capability:c} of data){
+ for(const id of c.related_ids||[])capabilities.get(id)?.relatedFrom.push(c.id);
+ for(const id of c.requires_ids||[])capabilities.get(id)?.requiredBy.push(c.id);
+}
 const tools=new Map(JSON.parse(get("enabler-catalog").textContent).map(e=>[e.id,{enabler:e,links:[]}]));
 for(const row of data) for(const m of row.matches){
  if(!tools.has(m.enabler.id)) tools.set(m.enabler.id,{enabler:m.enabler,links:[]});
@@ -131,6 +147,49 @@ function inCategory(c){return !category||c.id===category||c.id.startsWith(catego
 function textFields(c){return [c.id,...Object.values(c.name),c.description||"",...(c.search_aliases||[])];}
 function toolFields(e){return [e.id,...Object.values(e.name),e.description||""];}
 function exactFields(c){return [c.id,...Object.values(c.name),c.description||""];}
+function detailGroup(parent,title){
+ const group=append(parent,"div","");
+ append(group,"h4",title);
+ return group;
+}
+function textList(parent,title,values,note){
+ if(!values?.length)return;
+ const group=detailGroup(parent,title);
+ const ul=append(group,"ul","");
+ for(const value of values)append(ul,"li",value);
+ if(note)append(group,"small",note);
+}
+function capabilityLinks(parent,title,ids){
+ if(!ids?.length)return;
+ const ul=append(detailGroup(parent,title),"ul","");
+ ul.setAttribute("aria-label",title);
+ for(const id of ids){
+  const li=append(ul,"li",""),target=capabilities.get(id);
+  if(target)shareLink(li,"capabilities",id,target.name+" ("+id+")");
+  else append(li,"span",id+"（参照先未登録）");
+ }
+}
+function showCapabilityDetails(parent,c){
+ const {relatedFrom,requiredBy}=capabilities.get(c.id);
+ const lists=[c.inputs,c.outputs,c.evidence_requirements,c.risks,c.related_ids,relatedFrom,requiredBy];
+ if(!lists.some(items=>items?.length)&&!("requires_ids" in c))return;
+ const d=append(parent,"details","");
+ d.className="definition";
+ append(d,"summary","能力の詳細");
+ const facts=append(d,"div",""),links=append(d,"div","");
+ facts.className=links.className="definition-grid";
+ textList(facts,"入力",c.inputs);
+ textList(facts,"出力",c.outputs);
+ textList(facts,"検証条件",c.evidence_requirements,"検証条件は能力を確かめる方法です。実施結果は手段ごとに記録します。");
+ textList(facts,"リスク",c.risks);
+ capabilityLinks(links,"関連先",c.related_ids);
+ capabilityLinks(links,"関連元（逆引き）",relatedFrom);
+ capabilityLinks(links,"前提となる能力",c.requires_ids);
+ if(c.requires_ids?.length===0){
+  append(detailGroup(links,"前提となる能力"),"p","無条件の前提は記録されていません。");
+ }
+ capabilityLinks(links,"この能力を前提とする項目",requiredBy);
+}
 function showPair(parent,m,label){
  const p=append(parent,"div","");p.className="pair";
  const a=m.assessment;
@@ -226,6 +285,7 @@ function render(start=0){
    const actions=append(a,"div","");actions.className="item-actions";shareLink(actions,"capabilities",row.c.id);
    if(row.c.description)append(a,"p",row.c.description);
    if(query&&!matches(exactFields(row.c))&&matches(textFields(row.c)))append(a,"small","関連キーワードで一致");
+   showCapabilityDetails(a,row.c);
    if(!row.pairs.length)append(a,"p","対応手段は未記録です。実現不可能という意味ではありません。");
    for(const m of row.pairs)showPair(a,m,m.enabler.name.ja);
   }
@@ -277,7 +337,9 @@ def build(root):
                 "support_levels": sorted({v["level"] for v in match["evidence"] if v["id"] in support}),
                 "evidence": [{k: v[k] for k in ("id", "level", "subject")} for v in match["evidence"]],
             })
-        rows.append({"capability": {**{k: c[k] for k in ("id", "name", "status", "description", "parent_id", "level") if k in c}, "search_aliases": aliases_for(c)}, "matches": pairs})
+        exported = {field: c[field] for field in CAPABILITY_FIELDS if field in c}
+        exported["search_aliases"] = aliases_for(c)
+        rows.append({"capability": exported, "matches": pairs})
     enablers = [{k: e[k] for k in ("id", "name", "types", "status", "source_ids", "description", "homepage") if k in e}
                 for _, e in sorted(catalog.enablers.items())]
     source_records = load_records(root, "sources")

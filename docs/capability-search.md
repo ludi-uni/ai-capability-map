@@ -40,6 +40,10 @@ Manual review after deployment: check initial home view, category selection and 
 
 ## Web UX: readable evaluations
 
+Open 能力の詳細 on a capability card to see its recorded inputs, outputs, validation criteria and risks. The criteria describe how to check a capability. Recorded outcomes belong to the individual assessments under 評価の詳細.
+
+関連先 lists the capability's direct links. 関連元（逆引き） lists records that link to it. Prerequisites and their reverse links appear separately. An explicitly empty `requires_ids` list displays a note that no unconditional prerequisite is recorded. An omitted field leaves that section out. Only direct references create links. Unknown target IDs remain visible as text. These additional fields do not change the search vocabulary or ranking rules.
+
 ツール一覧 includes knowledge and procedures. Evaluation details show version, date, scope, conditions, claim evidence, outcome evidence, the seven assessment axes and operational characteristics. Missing values remain unknown. The browser calculates no composite score. The guide explains E0–E5, outcomes and assessment axes in plain Japanese. The export includes links to original records and recorded sources. It omits source documents and evidence prose.
 
 ## Web UX 2: keyword discovery
