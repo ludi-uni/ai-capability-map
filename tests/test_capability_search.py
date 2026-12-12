@@ -115,6 +115,14 @@ class SearchTests(unittest.TestCase):
             ("vector-search", {"C02.semantic-search"}),
             ("Qdrant ベクトル検索", {"C02.semantic-search"}),
             ("Playwright", {"C10.browser-operation"}),
+            ("要件定義", {"C03.requirements-extraction", "C03.requirements-structuring"}),
+            ("受け入れ基準", {"C03.success-criteria"}),
+            ("要件トレーサビリティ", {"C03.requirements-tracing"}),
+            ("WBS", {"C06.task-decomposition"}),
+            ("工数見積り", {"C06.effort-estimation"}),
+            ("ガントチャート", {"C06.scheduling"}),
+            ("進捗管理", {"C06.progress-tracking"}),
+            ("リスケ", {"C06.replanning"}),
         ):
             with self.subTest(query=query):
                 results = catalog.search(query)

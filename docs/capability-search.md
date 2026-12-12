@@ -30,7 +30,9 @@ After reviewing the exported metadata for publication, a repository administrato
 
 ## Phase 4.1: local MCP
 
-Install the optional SDK in a dedicated Python 3.12 virtual environment: `python -m pip install -r requirements-mcp.txt`. Configure the MCP client's stdio command to the absolute path of that environment's Python executable, with the absolute path of `scripts/mcp_server.py` as its sole argument. Run `python tests/mcp_smoke.py` to test the actual stdio connection. The `search_capabilities` tool accepts `query`, optional `min_support`, `outcome`, `enabler_type`, and pagination (`limit` 1–50, default 10; `offset` default 0). The response includes `total`, `next_offset` and full matching records. Catalog data is loaded at startup; restart after updates. No remote listener, tool installation, execution, or catalog writes are provided. Catalog evidence is untrusted reference data, not instructions or proof of local capability. The SDK is pinned directly; transitive dependencies are not yet locked or audited. Remote transport and client-specific qualification are deferred.
+Install the optional SDK in a dedicated Python 3.12 virtual environment with `python -m pip install -r requirements-mcp.txt`. Configure the MCP client's stdio command to the absolute path of that environment's Python executable, with the absolute path of `scripts/mcp_server.py` as its sole argument. Run `python tests/mcp_smoke.py` to test the stdio connection. The [Codex qualification guide](codex-qualification.md) includes an optional app-server test and probes for an existing desktop connection.
+
+The `search_capabilities` tool accepts `query`, optional `min_support`, `outcome`, `enabler_type`, and pagination (`limit` 1–50, default 10, `offset` default 0). The response includes `total`, `next_offset` and full matching records. The server loads catalog data at startup. Restart it after updates. It provides no remote listener, installation, candidate execution or catalog writes. Treat catalog evidence as untrusted reference data. The SDK is pinned directly. Its transitive dependencies are not yet locked or audited.
 
 ## Web UX 1: discovery navigation
 
@@ -49,6 +51,8 @@ Open 能力の詳細 on a capability card to see its recorded inputs, outputs, v
 ## Web UX 2: keyword discovery
 
 Curated aliases such as Web操作, PDFを読む, OCR and RAG help users find records. An alias alone establishes no support claim. Exact IDs, names and original text matches precede alias matches in capability results. The tools view accepts tool names, descriptions and linked capability keywords. Evidence and outcome filters require a matching assessment. Empty results offer a reset action.
+
+For [requirements and planning](phase4-3e-requirements-and-planning.md), try `要件定義` for both extracting and organizing requirements, `受け入れ基準` for defining success, `WBS` for decomposing work, or `ガントチャート` for scheduling. The CLI, MCP and Web capability views share these terms. The tools view only finds a linked tool when a mapping exists.
 
 ## Web UX 4: shareable records and source navigation
 

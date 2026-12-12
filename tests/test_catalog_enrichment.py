@@ -68,6 +68,20 @@ ENRICHED_RELATED = {
     "C21.preflight-check": ("C22.authentication-authorization",),
     "C21.retry-control": ("C21.preflight-check", "C19.state-restoration"),
     "C22.authentication-authorization": ("C17.approval-management",),
+    # Phase 4.3e: requirements and project planning.
+    "C03.problem-discovery": ("C03.requirements-extraction", "C04.hypothesis-formation"),
+    "C03.requirements-extraction": ("C01.information-extraction", "C03.requirements-structuring"),
+    "C03.constraints-analysis": ("C03.requirements-structuring", "C06.scheduling"),
+    "C03.requirements-structuring": ("C03.requirements-tracing", "C06.task-decomposition"),
+    "C03.success-criteria": ("C13.test-design", "C13.validation"),
+    "C03.requirements-tracing": ("C19.change-tracking", "C03.success-criteria"),
+    "C06.task-decomposition": ("C06.dependency-analysis", "C06.effort-estimation"),
+    "C06.dependency-analysis": ("C06.scheduling",),
+    "C06.effort-estimation": ("C06.scheduling",),
+    "C06.scheduling": ("C06.progress-tracking",),
+    "C06.progress-tracking": ("C06.replanning", "C11.system-state-observation"),
+    "C06.replanning": ("C06.scheduling", "C17.approval-management"),
+    "C06.process-selection": ("C03.constraints-analysis", "C17.risk-management"),
 }
 
 

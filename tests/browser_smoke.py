@@ -163,6 +163,10 @@ def run(path):
                         ("主張 引用", ["C01.provenance-tracing"]),
                         ("実験計画", ["C13.test-design"]),
                         ("再実施 一致", ["C13.reproducibility"]),
+                        ("要件定義", ["C03.requirements-extraction", "C03.requirements-structuring"]),
+                        ("受け入れ基準", ["C03.success-criteria"]),
+                        ("WBS", ["C06.task-decomposition"]),
+                        ("ガントチャート", ["C06.scheduling"]),
                     ):
                         page.locator("#query").fill(query)
                         for expected in ids:
