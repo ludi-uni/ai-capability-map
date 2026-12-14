@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-07T01:22:22.917779+00:00",
+  "checked_at": "2026-12-14T01:57:50.850804+00:00",
   "observations": {
     "github_reviewed:PyPI:docling-slim:2.155.0": {
       "complete": true,
@@ -127,8 +127,8 @@
     "release:docling-project/docling": {
       "complete": true,
       "value": {
-        "published_at": "2026-12-02T10:11:54Z",
-        "tag_name": "v2.156.0"
+        "published_at": "2026-12-10T16:23:53Z",
+        "tag_name": "v2.158.0"
       }
     },
     "release:jgm/pandoc": {
@@ -148,8 +148,8 @@
     "release:qdrant/qdrant-client": {
       "complete": true,
       "value": {
-        "published_at": "2026-10-22T11:35:40Z",
-        "tag_name": "v1.20.0"
+        "published_at": "2026-12-11T11:21:39Z",
+        "tag_name": "v1.20.1"
       }
     },
     "release:qdrant/qdrant-js": {
