@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.breakthrough.pyscenedetect",
+  "name": {
+    "ja": "PySceneDetect"
+  },
+  "types": [
+    "observer"
+  ],
+  "source_ids": [
+    "source.breakthrough.pyscenedetect.cli-074"
+  ]
+}

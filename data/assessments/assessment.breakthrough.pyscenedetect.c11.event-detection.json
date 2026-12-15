@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.breakthrough.pyscenedetect.c11.event-detection",
+  "enabler_id": "enabler.breakthrough.pyscenedetect",
+  "capability_id": "C11.event-detection",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D10.video"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.breakthrough.pyscenedetect.c11.event-detection"
+  ],
+  "ratings": {},
+  "outcome": "not_tested",
+  "outcome_evidence_ids": [],
+  "tool_version": "0.7.4",
+  "checked_at": "2026-12-15",
+  "conditions": [
+    "公開資料の記載を確認。対象の導入・実行試験は未実施。",
+    "参照箇所：detect-content と list-scenes。例：scenedetect -i video.mp4 detect-content list-scenes",
+    "検出結果はしきい値や最短シーン長の設定に依存する。映像の意味や見どころの判定、クリップ生成はこの実例の対象外。"
+  ]
+}
