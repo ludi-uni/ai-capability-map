@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.breakthrough.pyscenedetect.cli-074",
+  "name": {
+    "ja": "PySceneDetect 0.7.4 CLIリファレンス"
+  },
+  "url": "https://www.scenedetect.com/docs/0.7.4/cli.html",
+  "checked_at": "2026-12-15",
+  "version": "0.7.4",
+  "license": null,
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}
