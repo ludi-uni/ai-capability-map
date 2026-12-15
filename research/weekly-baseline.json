@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T01:57:50.850804+00:00",
+  "checked_at": "2026-12-15T09:08:38.313126+00:00",
   "observations": {
     "github_reviewed:PyPI:docling-slim:2.155.0": {
       "complete": true,
@@ -127,8 +127,8 @@
     "release:docling-project/docling": {
       "complete": true,
       "value": {
-        "published_at": "2026-12-10T16:23:53Z",
-        "tag_name": "v2.158.0"
+        "published_at": "2026-12-14T09:57:09Z",
+        "tag_name": "v2.159.0"
       }
     },
     "release:jgm/pandoc": {
