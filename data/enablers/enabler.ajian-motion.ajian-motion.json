@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.ajian-motion.ajian-motion",
+  "name": {
+    "ja": "Ajian Motion"
+  },
+  "types": [
+    "controller"
+  ],
+  "source_ids": [
+    "source.ajian-motion.ajian-motion.avatar2026-01"
+  ],
+  "homepage": "https://github.com/Ajian-Motion/ajian-motion"
+}

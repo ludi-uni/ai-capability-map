@@ -6,15 +6,16 @@
   "capability_id": "C06.process-selection",
   "subject": "capability-support",
   "claim": "プロジェクトの特性とリスクに合わせて要求・手順の適用を調整し、変更と承認を記録する手順を提供する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.nasa.se-handbook.batch03-01"
   ],
   "tool_version": "NASA/SP-2016-6105 Rev 2",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　§3.11 Tailoring and Customization of NPR 7123.1 Requirements",
-    "NASAのNPR要求のtailoring向けであり、任意の手順省略、選択の有効性、他組織での承認やリスク受容を保証しない。"
+    "NASAのNPR要求のtailoring向けであり、任意の手順省略、選択の有効性、他組織での承認やリスク受容を保証しない。",
+    "【2026-12-30検証】【2026-12-30公式確認】NASA公式PDF「NASA Systems Engineering Handbook」（NASA SP-2016-6105 Rev2）で§3.11 Tailoring and Customization of NPR 7123.1 Requirements（tailoringの基準、Compliance Matrix、承認）を確認。C06.process-selectionに対応。任意の手順省略、選択の有効性、他組織での承認やリスク受容を保証しない。実案件への適用・実行は未検証（NOT_TESTED）。"
   ]
 }

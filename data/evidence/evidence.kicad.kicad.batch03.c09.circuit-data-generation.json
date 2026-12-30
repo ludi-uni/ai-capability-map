@@ -6,15 +6,18 @@
   "capability_id": "C09.circuit-data-generation",
   "subject": "capability-support",
   "claim": "回路記号を配置し、接続関係を記述して回路図を作成・編集できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.kicad.kicad.batch03-01"
   ],
-  "tool_version": "9.0.9",
-  "checked_at": "2026-12-12",
+  "tool_version": "10.0.9",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Introduction to the KiCad Schematic Editor、Schematic Creation and Editing",
-    "回路図データの作成範囲に限定。製造工程での受入れや実機の動作は別に検証する。"
-  ]
+    "回路図データの作成範囲に限定。製造工程での受入れや実機の動作は別に検証する。",
+    "【2026-12-30公式確認】公式KiCad 9.0マニュアル（9.0.9準拠）でSchematic Editorが回路図描画・フットプリント選択・ライブラリ管理・PCB側へのデータ転送を統合し、ERCやnetlist出力ができることを確認。実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、KiCad 10.0.9公式Linux AppImageを展開しkicad-cliで実行、Ubuntu 24.04 x86_64）: kicad-cli version=10.0.9、同梱デモpic_programmerの回路図からネットリスト出力（部品66件を含む107KB）成功、別デモ回路図のPDF出力（313KB）とERCレポート生成も成功した。ERCではデモ構成のライブラリ不足等による違反44件が報告された（ツール動作自体は正常）。Schematic Editor GUIでの回路図作成・編集操作、製造工程での受入れや実機動作は未検証のためPARTIAL。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+  ],
+  "execution_record": "実測（2026-12-30、KiCad 10.0.9公式Linux AppImageを展開しkicad-cliで実行、Ubuntu 24.04 x86_64）: kicad-cli version=10.0.9、同梱デモpic_programmerの回路図からネットリスト出力（部品66件を含む107KB）成功、別デモ回路図のPDF出力（313KB）とERCレポート生成も成功した。ERCではデモ構成のライブラリ不足等による違反44件が報告された（ツール動作自体は正常）。Schematic Editor GUIでの回路図作成・編集操作、製造工程での受入れや実機動作は未検証のためPARTIAL。"
 }

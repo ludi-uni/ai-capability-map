@@ -6,15 +6,16 @@
   "capability_id": "C04.ideation",
   "subject": "capability-support",
   "claim": "テーマと進行規則を定め、評価を後に回して参加者のアイデアを集める手順を示す。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.asq.brainstorming.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Brainstorming Procedure",
-    "発想を広げるための手順。新規性の判定や実現性評価、アイデアの自動生成は行わない。"
+    "発想を広げるための手順。新規性の判定や実現性評価、アイデアの自動生成は行わない。",
+    "【2026-12-30公式確認】公式ページでBrainstorming Procedure（ルール確認から記録まで）と実施条件を確認。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
   ]
 }

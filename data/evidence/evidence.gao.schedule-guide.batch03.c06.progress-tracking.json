@@ -6,15 +6,16 @@
   "capability_id": "C06.progress-tracking",
   "subject": "capability-support",
   "claim": "実績開始・終了・残作業・予測日をステータス日に反映し、計画との差と残作業の見通しを更新する手順を提供する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.gao.schedule-guide.batch03-01"
   ],
   "tool_version": "GAO-16-89G",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Best Practice 9 Updating the Schedule Using Actual Progress and Logic",
-    "米国政府プログラムの統合工程表向けであり、報告実績の正確さ、遅延原因、回復策の有効性や完了予測を保証しない。"
+    "米国政府プログラムの統合工程表向けであり、報告実績の正確さ、遅延原因、回復策の有効性や完了予測を保証しない。",
+    "【2026-12-30公式確認】同PDF目次でBest Practice 9 Updating the Schedule Using Actual Progress and Logicを確認。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
   ]
 }

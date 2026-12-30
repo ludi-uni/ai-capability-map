@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　About organization roles; Assigning an organization role",
-    "組織所有者権限が必要であり、責任範囲の実務上の妥当性や時点別の履歴管理は未検証。"
+    "組織所有者権限が必要であり、責任範囲の実務上の妥当性や時点別の履歴管理は未検証。",
+    "【2026-12-30公式確認】公式GitHub Docsで組織ロールが組織オーナー向けに、全面管理権限なしで特定操作を許可する粒度の制御であること、ユーザー/チームへの割当手順を確認。実行試験は未実施でNOT_TESTED。"
   ]
 }

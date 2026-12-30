@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Interaction triggers、Flows",
-    "画面の試作に限定。実装されたサービスの動作や利用者の理解・満足は別途確認する。"
+    "画面の試作に限定。実装されたサービスの動作や利用者の理解・満足は別途確認する。",
+    "【2026-12-30公式確認】公式Penpotヘルプでボード間接続によるプロトタイプ作成、Interaction triggers（On click等）とFlows（開始点と共有リンク）を確認。実行試験は未実施でNOT_TESTED。"
   ]
 }

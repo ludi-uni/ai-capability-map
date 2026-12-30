@@ -6,15 +6,18 @@
   "capability_id": "C19.change-tracking",
   "subject": "capability-support",
   "claim": "git log は親リンクをたどって到達可能なコミットの履歴を表示し、範囲又はパスで結果を絞り込める。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.git.git.batch03-01"
   ],
-  "tool_version": "2.50.0",
-  "checked_at": "2026-12-12",
+  "tool_version": "2.43.0",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　DESCRIPTION",
-    "ローカル又は取得済み履歴のみが対象で、変更の妥当性、完全な来歴又は外部同期は保証しない。"
-  ]
+    "ローカル又は取得済み履歴のみが対象で、変更の妥当性、完全な来歴又は外部同期は保証しない。",
+    "【2026-12-30実測】git 2.43.0、status --porcelainで' M f.txt'、commit後log --oneline 2件・show --statで変更ファイルと増減行数を確認。blame・履歴改変は未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "【2026-12-30実測】git 2.43.0、status --porcelainで' M f.txt'、commit後log --oneline 2件・show --statで変更ファイルと増減行数を確認。blame・履歴改変は未測。"
 }

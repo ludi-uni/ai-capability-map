@@ -16,11 +16,12 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": "v1.37",
-  "checked_at": "2026-12-12",
+  "tool_version": "v1.38.0",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Job termination and cleanup、activeDeadlineSeconds",
-    "ジョブの時間制限に限定。中断・再開時の計時条件を確認する。任意の費用上限や業務上の操作範囲を保証しない。"
+    "ジョブの時間制限に限定。中断・再開時の計時条件を確認する。任意の費用上限や業務上の操作範囲を保証しない。",
+    "【2026-12-30検証】【2026-12-30確認・E2】公式配布kubectl v1.38.0（dl.k8s.io、SHA256照合OK）でkubectl create job/cronjob --dry-run=clientによりbatch/v1 Job（restartPolicy=Never）とbatch/v1 CronJob（schedule='*/5 * * * *'）のマニフェスト生成を確認し、手書きJobマニフェスト（completions=4、parallelism=2、backoffLimit=2）とCronJobマニフェストのYAML構造も確認した。公式ドキュメントのJobs／CronJobページの存在も確認した。ただし本環境にはdocker/podman/kind/minikubeが無くdocker/podmanソケットも無いためkind/minikube等のクラスタは起動できず、kubectl apply --dry-run=clientは接続先サーバが無く（localhost:8080 connection refused）失敗した。よってPodの実実行・Job完了・失敗時再試行・CronJobの実スケジュール発火は未検証でNOT_TESTED。versionはkubectlクライアント版であり、クラスタ（コントロールプレーン／kubelet）の版や動作は未確認。環境はLinux x86_64。"
   ]
 }

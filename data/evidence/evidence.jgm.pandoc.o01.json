@@ -10,9 +10,11 @@
   "source_ids": [
     "source.jgm.pandoc.docs"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "3.15",
+  "checked_at": "2026-12-30",
   "conditions": [
-    "公開資料の確認のみ。機能評価の配布版は固定していない。実行試験なし。"
+    "公開資料の確認のみ。機能評価の配布版は固定していない。実行試験なし。",
+    "【2026-12-30実測】公式GitHub配布pandoc 3.15でMarkdown（見出し・強調・数式・表）→HTML（MathML・table）変換と、→docx→plain往復で内容保持を確認。PDF出力（LaTeX要）は未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Group by、利用日と請求月の違い",
-    "閲覧権限が必要。課金記録の反映遅れや利用日と請求月のずれがあり、任意の社内配賦基準への適合は未確認。"
+    "閲覧権限が必要。課金記録の反映遅れや利用日と請求月のずれがあり、任意の社内配賦基準への適合は未確認。",
+    "【2026-12-30検証】【2026-12-30公式確認】Google Cloud公式ドキュメント「Analyze billing data and cost trends with Reports」で、Group by（project／service／SKU／location等）、Permissions required to access reports、Charge period（旧Usage date）とBilling period（旧Invoice month）の違いを確認。C07.cost-measurementに対応。閲覧権限が必要で、課金記録の反映遅れや利用日と請求月のずれがあり、任意の社内配賦基準への適合は未確認。実アカウントでの実行は未検証（NOT_TESTED）。"
   ]
 }

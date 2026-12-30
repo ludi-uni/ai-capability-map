@@ -6,15 +6,18 @@
   "capability_id": "C13.static-inspection",
   "subject": "capability-support",
   "claim": "Pythonソースを選択した規則で静的に検査し、検出箇所とルール識別子を報告できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.astral-sh.ruff.batch03-01"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "0.17.8",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　ルールの選択、検査結果と終了状態",
-    "対象のファイルと有効な規則に限定。実行時の挙動や検査範囲外の品質は確認しない。"
-  ]
+    "対象のファイルと有効な規則に限定。実行時の挙動や検査範囲外の品質は確認しない。",
+    "実測（2026-12-30、Ruff 0.17.8、Python 3.12.3、公式PyPI配布をvenv導入）: 未使用importのファイルにruff check --select F401でF401検出・exit1、修正後はexit0。最小の静的検査のみで、ルール全体・自動修正・実プロジェクトでの精度は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "実測（2026-12-30、Ruff 0.17.8、Python 3.12.3、公式PyPI配布をvenv導入）: 未使用importのファイルにruff check --select F401でF401検出・exit1、修正後はexit0。最小の静的検査のみで、ルール全体・自動修正・実プロジェクトでの精度は未検証。"
 }

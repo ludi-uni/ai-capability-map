@@ -10,9 +10,9 @@ A capability-first catalog of tools, knowledge, procedures and execution environ
 
 ## いま使えるもの
 
-一般能力167件に、説明・入出力・検証条件・リスクと、対応手段を記録しました。手段は重複を除いて131件です。Web版、オフラインHTML、CLI、読み取り専用のローカルMCPから同じカタログを検索できます。
+一般能力167件に、説明・入出力・検証条件・リスクと、対応手段を記録しました。手段は重複を除いて132件です。Web版、オフラインHTML、CLI、読み取り専用のローカルMCPから同じカタログを検索できます。
 
-**評価の大半は資料確認（E1）までです。** 例外として、アバター駆動・モーション合成（C09.avatar-animation）の3件は実行確認（E3）以上で、うちOpenLive2D-Lite SDKは成功条件との照合（E4）まで記録しています。それ以外の候補の動作は未検証です。たとえば[タスク分解](https://ludi-uni.github.io/ai-capability-map/#view=capabilities&id=C06.task-decomposition)にはNASAの手順書を登録しています。作業範囲を分解する方法を参照できますが、担当者を自動で割り当てる機能は確認していません。
+**評価171件のうち、実行確認（E3）以上が77件、公式資料の詳細確認（E2）が93件、資料確認（E1）が1件です**（2026-12-30にCapability Scoutで検証した結果を反映）。成功条件との照合（E4）まで記録しているのはOpenLive2D-Lite SDKの1件で、E3の評価は実行記録を根拠に残しつつ outcome は not_tested のままです。たとえば[タスク分解](https://ludi-uni.github.io/ai-capability-map/#view=capabilities&id=C06.task-decomposition)にはNASAの手順書を登録しています。作業範囲を分解する方法を参照できますが、担当者を自動で割り当てる機能は確認していません。
 
 | 知りたいこと | 読む場所 |
 |---|---|
@@ -34,7 +34,7 @@ python scripts/search.py "Gherkin 試験設計" --enabler-type knowledge
 python scripts/build_site.py --output dist/index.html
 ```
 
-最初の検索では、意味検索（`C02.semantic-search`）に対応するQdrantの記録が見つかります。`support: E1` は資料で機能を確認したこと、`outcome: not_tested` は動作試験の結果が未記録であることを示します。
+最初の検索では、意味検索（`C02.semantic-search`）に対応するQdrantの記録が見つかります。`support: E3` は実行して機能を確認したこと、`outcome: not_tested` は成功条件との照合結果が未記録であることを示します。
 
 `type` は手段の種類です。Tesseract OCR は実行、NASAの作業分解ハンドブックは手順、Gherkinのシナリオ記述ガイドは知識に分類しています。`--min-support E2` を指定すると、資料確認までの候補は除外されます。HTML版は生成した `dist/index.html` をブラウザで開いてください。
 

@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.ajian-motion.ajian-motion.avatar2026.c09.avatar-animation",
+  "enabler_id": "enabler.ajian-motion.ajian-motion",
+  "capability_id": "C09.avatar-animation",
+  "subject": "capability-support",
+  "claim": "定番ジェスチャーをオフライン生成し、JSON/BVHとして書き出せることを実行で確認した。",
+  "level": "E3",
+  "source_ids": [
+    "source.ajian-motion.ajian-motion.avatar2026-01"
+  ],
+  "tool_version": "v6.3.1",
+  "checked_at": "2026-12-30",
+  "conditions": [
+    "定番ジェスチャーのオフライン生成とJSON/BVH書き出し向き。VRMへの転送はexperimental。",
+    "同梱キャラクターAC02は商用利用条件に注意（エンジン・例モーションはMIT）。",
+    "ビューアでの見た目・VRM転送・同梱キャラクターは未確認。成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "2026-12-30に公式リポジトリ（v6.3.1、commit 094e335）をPython 3.12.3＋NumPy 1.26.4＋SciPy 1.11.4で実行し、motion.py --listで18モーション列挙、--example run --seconds 4 --speed 3.42でJSON生成（241フレーム/60fps、約410KB）、--checkでslide/pop/fingers/fall/load/grip全て上限内、--example 06-waveでBVH書き出し（51ジョイント）成功を確認した。README推奨はPython 3.10/3.11だが3.12でも動作した。"
+}

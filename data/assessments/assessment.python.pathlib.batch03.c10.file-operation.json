@@ -16,11 +16,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": "3.12.16",
-  "checked_at": "2026-12-12",
+  "tool_version": "3.12.3",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Reading and writing files、Path.read_text、Path.write_text",
-    "対象パスの識別と権限が前提。上書き範囲、復元手段や文字コードは利用側で管理する。"
+    "対象パスの識別と権限が前提。上書き範囲、復元手段や文字コードは利用側で管理する。",
+    "実測（2026-12-30、Python 3.12.3標準ライブラリ）: Path.write_text/read_text往復一致。権限エラー・上書き運用は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

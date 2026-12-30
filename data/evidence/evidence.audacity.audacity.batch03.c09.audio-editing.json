@@ -6,15 +6,18 @@
   "capability_id": "C09.audio-editing",
   "subject": "capability-support",
   "claim": "音や無音の区間を生成し、カーソル位置への挿入や選択区間の置き換えに使える。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.audacity.audacity.batch03-01"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "4.0.2",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Generate Menu 冒頭、Tone、Silence",
-    "合成音や無音区間の生成・編集に限定。文章からの読み上げ、話者の再現や完成音質は対象外。"
-  ]
+    "合成音や無音区間の生成・編集に限定。文章からの読み上げ、話者の再現や完成音質は対象外。",
+    "【2026-12-30ソース確認】公式マニュアルGenerate Menuを確認。Tone（5波形）・Silence・Chirp・Noise・DTMF等の生成、カーソル位置への挿入／選択範囲の置換、振幅0〜1（既定0.8）とDuration指定、マクロ利用時の注意が明記されている。最新版は4.0.2（公式GitHubリリース、Linux x86_64 AppImage 73.7MB）。実測は、AppImage取得時に/tmp容量不足でダウンロードが完了せず、GUIアプリのヘッドレス実行も未実施のため見送り（E2）。容量確保後にAppImage＋Xvfbでのマクロ実行検証が可能。 【2026-12-30検証】実測（2026-12-30、Linux x86_64、公式GitHubリリースaudacity-linux-4.0.2-x86_64.AppImageを展開、Xvfb仮想ディスプレイ）: --versionで'Audacity4 4.0.2'を表示し、ffmpeg生成の440Hz・1秒WAVを開いてGUI起動したところプロセスが維持され、ログでlibsndfileによるImport成功（Open succeeded）と履歴登録を確認。本環境にlibEGL.so.1/libOpenGL.so.0が無く、Ubuntu公式deb（libegl1/libopengl0 1.7.0-1build1）を展開してLD_LIBRARY_PATHで補う必要があった。GUI上でのトーン生成・編集・書き出し操作や実オーディオデバイス再生は未検証のためPARTIAL。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+  ],
+  "execution_record": "実測（2026-12-30、Linux x86_64、公式GitHubリリースaudacity-linux-4.0.2-x86_64.AppImageを展開、Xvfb仮想ディスプレイ）: --versionで'Audacity4 4.0.2'を表示し、ffmpeg生成の440Hz・1秒WAVを開いてGUI起動したところプロセスが維持され、ログでlibsndfileによるImport成功（Open succeeded）と履歴登録を確認。本環境にlibEGL.so.1/libOpenGL.so.0が無く、Ubuntu公式deb（libegl1/libopengl0 1.7.0-1build1）を展開してLD_LIBRARY_PATHで補う必要があった。GUI上でのトーン生成・編集・書き出し操作や実オーディオデバイス再生は未検証のためPARTIAL。"
 }

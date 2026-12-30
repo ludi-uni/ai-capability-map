@@ -14,11 +14,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": "26.8",
-  "checked_at": "2026-12-12",
+  "tool_version": "24.2.7.2",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Writing、Desktop Publishing with LibreOffice Writer",
-    "文書作成と書式設定が対象。文章の事実確認、他の閲覧環境での組版の一致は別途確認する。"
+    "文書作成と書式設定が対象。文章の事実確認、他の閲覧環境での組版の一致は別途確認する。",
+    "【2026-12-30公式確認・実測】公式ヘルプでWriterが図表・表・チャートを含む文書を作成しODF/Word/HTML保存とPDF書き出しができることを確認。加えてローカルのLibreOffice 24.2.7.2でheadless変換（txt→ODT、writer8フィルタ）を実行し、生成ODTのcontent.xmlに本文が含まれることを確認してPASS。版表記を実測版24.2.7.2へ更新（公式ヘルプはlatest）。GUIでの書式編集や他環境での組版一致は未確認。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

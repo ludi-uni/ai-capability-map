@@ -59,9 +59,11 @@
   },
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "1.21.0",
+  "checked_at": "2026-12-30",
   "conditions": [
-    "公開資料の確認のみ。対象版固定・実行試験なし。"
+    "公開資料の確認のみ。対象版固定・実行試験なし。",
+    "【2026-12-30実測】公式GitHub配布（musl版）1.21.0起動、collection作成（Cosine/3次元）・2点upsert・近傍検索でalpha score 0.994がbeta 0.110より上位。埋め込み生成自体は対象外・大規模は未測。gnu版はglibc 2.43要求で本環境不可。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

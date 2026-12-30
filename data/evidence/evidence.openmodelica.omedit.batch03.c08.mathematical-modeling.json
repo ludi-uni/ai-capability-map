@@ -6,15 +6,18 @@
   "capability_id": "C08.mathematical-modeling",
   "subject": "capability-support",
   "claim": "モデルの構成を図やModelicaのテキストで作成・編集し、モデル化した要素の関係を記述できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.openmodelica.omedit.batch03-01"
   ],
-  "tool_version": "1.27.1",
-  "checked_at": "2026-12-12",
+  "tool_version": "1.28.0",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　OMEdit の機能一覧、Diagram View と Modelica Text View",
-    "Modelicaで記述できる対象に限定。数式や仮定の導出、現実の対象への適合は自動評価しない。"
-  ]
+    "Modelicaで記述できる対象に限定。数式や仮定の導出、現実の対象への適合は自動評価しない。",
+    "【2026-12-30公式確認】公式OpenModelica User's Guide v1.27.1でOMEditがModelicaモデルの作成・閲覧・編集・シミュレーションと結果プロットを提供すること、Diagram View等の構成を確認。実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、OpenModelica公式APTリポジトリ（build.openmodelica.org、noble release）のomc/omedit等1.28.0-1 debを展開、Ubuntu 24.04 x86_64）: omc v1.28.0でモデルDecay（der(x)=-x、x(0)=1）をsimulate(stopTime=1.0)し、結果CSVでx(1)=0.367876（e^-1=0.367879と一致）を確認した。不足したlibminizipとlapack/blasの開発用リンクは公式deb・システムライブラリで補った。OMEdit GUI自体はQt6系ライブラリ44件が不足し起動できておらず、図編集・Modelica Text View等のGUI操作は未検証のためPARTIAL。openmodelicaup経由の導入はchannels.json取得が接続タイムアウトで不可だった。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+  ],
+  "execution_record": "実測（2026-12-30、OpenModelica公式APTリポジトリ（build.openmodelica.org、noble release）のomc/omedit等1.28.0-1 debを展開、Ubuntu 24.04 x86_64）: omc v1.28.0でモデルDecay（der(x)=-x、x(0)=1）をsimulate(stopTime=1.0)し、結果CSVでx(1)=0.367876（e^-1=0.367879と一致）を確認した。不足したlibminizipとlapack/blasの開発用リンクは公式deb・システムライブラリで補った。OMEdit GUI自体はQt6系ライブラリ44件が不足し起動できておらず、図編集・Modelica Text View等のGUI操作は未検証のためPARTIAL。openmodelicaup経由の導入はchannels.json取得が接続タイムアウトで不可だった。"
 }

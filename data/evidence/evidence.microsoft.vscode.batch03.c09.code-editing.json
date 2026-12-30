@@ -6,15 +6,18 @@
   "capability_id": "C09.code-editing",
   "subject": "capability-support",
   "claim": "ソースファイル内で対象文字列を検索し、指定範囲で置換する編集を支援する。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.microsoft.vscode.batch03-01"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "1.151.1",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Find and replace、Advanced find and replace options",
-    "ソース編集の一部が対象。仕様からのコード自動生成、実行結果、変更が意図どおりかの確認は含まない。"
-  ]
+    "ソース編集の一部が対象。仕様からのコード自動生成、実行結果、変更が意図どおりかの確認は含まない。",
+    "【2026-12-30公式確認】公式VS CodeドキュメントでFind and replaceとAdvanced find and replace options（Match Case・Whole Word・Regular Expression等）を確認。実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Visual Studio Code 1.151.1公式Linux x64 tarball、Ubuntu 24.04 x86_64）: code CLIで--version（1.151.1、コミット5333c1dd…、x64）と--list-extensions（空、exit 0）を確認し、Xvfb仮想ディスプレイ上でサンプルファイルを開くGUI起動を試みてuser-data-dir配下にCache等の初期化データが生成されることを確認した。GUI上でのテキスト編集・検索置換・拡張機能導入等の実操作は未実施のためPARTIAL。コード生成や変更の意図適合は対象外。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+  ],
+  "execution_record": "実測（2026-12-30、Visual Studio Code 1.151.1公式Linux x64 tarball、Ubuntu 24.04 x86_64）: code CLIで--version（1.151.1、コミット5333c1dd…、x64）と--list-extensions（空、exit 0）を確認し、Xvfb仮想ディスプレイ上でサンプルファイルを開くGUI起動を試みてuser-data-dir配下にCache等の初期化データが生成されることを確認した。GUI上でのテキスト編集・検索置換・拡張機能導入等の実操作は未実施のためPARTIAL。コード生成や変更の意図適合は対象外。"
 }

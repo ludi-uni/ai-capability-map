@@ -6,13 +6,16 @@
   "capability_id": "C10.browser-operation",
   "subject": "capability-support",
   "claim": "公式Locators文書はブラウザ内の要素を指定し操作する方法を説明している。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.microsoft.playwright.manual"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "1.66.1",
+  "checked_at": "2026-12-30",
   "conditions": [
-    "公開ドキュメントによる評価。実行・版固定なし。"
-  ]
+    "公開ドキュメントによる評価。実行・版固定なし。",
+    "【2026-12-30実測】npm playwright 1.66.1+Chrome Headless Shell 161.0.8219.4でsetContent・title取得・fill・clickでDOM更新・evaluate(1+2=3)を確認。実サイト遷移・Firefox/WebKitは未測。ブラウザDLはCDNから直接取得して使用。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "【2026-12-30実測】npm playwright 1.66.1+Chrome Headless Shell 161.0.8219.4でsetContent・title取得・fill・clickでDOM更新・evaluate(1+2=3)を確認。実サイト遷移・Firefox/WebKitは未測。ブラウザDLはCDNから直接取得して使用。"
 }

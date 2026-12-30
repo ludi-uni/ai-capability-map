@@ -17,10 +17,12 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "0.20.0",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Backing up",
-    "バックアップ先の準備が必要。読み取れないファイルを含まない部分的なスナップショットができる場合があり、全件の保存と復旧の可否は別に確認する。"
+    "バックアップ先の準備が必要。読み取れないファイルを含まない部分的なスナップショットができる場合があり、全件の保存と復旧の可否は別に確認する。",
+    "【2026-12-30実測】公式GitHub配布restic 0.20.0でローカルrepo init・backup・snapshots・restore latestで内容一致・check成功。リモートbackend・大容量は未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

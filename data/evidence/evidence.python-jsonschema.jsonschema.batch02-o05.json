@@ -10,10 +10,12 @@
   "source_ids": [
     "source.python-jsonschema.jsonschema.batch02-license"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "4.26.0",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の確認のみ。配布版の固定・実行試験なし。",
-    "指定したスキーマへの適合性に限る。"
+    "指定したスキーマへの適合性に限る。",
+    "実測（2026-12-30、jsonschema 4.26.0、Python 3.12.3、公式PyPI配布）: 小スキーマに適合データはvalidate通過、型不一致はValidationError。複雑なスキーマ・参照解決は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

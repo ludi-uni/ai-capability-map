@@ -6,15 +6,16 @@
   "capability_id": "C13.independent-review",
   "subject": "capability-support",
   "claim": "変更の作成者以外にレビューを依頼し、コメントや承認、修正要求を変更に対応付けて記録できる。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.github.pull-request-reviews.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　レビュー状態、Requesting reviews、Required reviews",
-    "別の担当者にレビューを依頼・記録する支援に限定。独立性や所見の妥当性を自動で保証する機能ではない。"
+    "別の担当者にレビューを依頼・記録する支援に限定。独立性や所見の妥当性を自動で保証する機能ではない。",
+    "【2026-12-30公式確認】公式GitHub DocsでPRレビューの判断（Comment/Approve/Request changes）、特定の人・チームへのレビュー依頼、required reviewsによるマージ前承認必須化を確認。実行試験は未実施でNOT_TESTED。"
   ]
 }

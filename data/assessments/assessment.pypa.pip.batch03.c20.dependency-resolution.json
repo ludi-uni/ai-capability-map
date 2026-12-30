@@ -17,10 +17,12 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "26.3.1",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Backtracking、依存関係の競合",
-    "利用できるパッケージ情報と対象環境に依存する。互換版が常に見つかることや実行時の正常動作は保証されない。"
+    "利用できるパッケージ情報と対象環境に依存する。互換版が常に見つかることや実行時の正常動作は保証されない。",
+    "【2026-12-30検証】【2026-12-30実測】公式PyPI配布pip 26.3.1をPython 3.12.3のvenvへ導入し、pip install --dry-run --ignore-installed --reportでhttpx>=0.27の依存解決を実行：httpx 0.29.0、httpcore 1.0.9、h11 0.16.0、anyio 4.17.0、idna 3.22、typing_extensions 4.16.0、certifi 2026.11.20の計7件が解決されexit 0、レポートJSONにも同内容が記録された。競合ケースhttpx==0.29.0＋httpcore==0.18.0（httpxはhttpcore==1.*を要求）はResolutionImpossibleでexit 1となり、競合理由が表示された。dry-runのため対象パッケージの実インストール、sdistビルド、私設インデックス、他プラットフォーム向け解決は未検証。環境はLinux x86_64。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

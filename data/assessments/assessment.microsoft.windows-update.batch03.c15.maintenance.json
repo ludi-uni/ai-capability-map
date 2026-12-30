@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　How Windows updates work",
-    "対象は対応するWindowsクライアントの更新処理。適用後の機能や他のソフトウェアとの互換性は別途検証する。"
+    "対象は対応するWindowsクライアントの更新処理。適用後の機能や他のソフトウェアとの互換性は別途検証する。",
+    "【2026-12-30公式確認】公式Microsoft LearnでWindows更新の4フェーズ（Scan/Download/Install/Commit and restart）と品質更新・機能更新の区分、サービシングチャネルを確認。Windows実機での適用試験は未実施でNOT_TESTED。"
   ]
 }

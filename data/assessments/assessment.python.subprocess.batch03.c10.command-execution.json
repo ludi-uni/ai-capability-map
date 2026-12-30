@@ -16,11 +16,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": "3.12.16",
-  "checked_at": "2026-12-12",
+  "tool_version": "3.12.3",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Using the subprocess Module、run、CompletedProcess",
-    "実行先のプログラム、OSの権限や引数に依存する。操作の許可や隔離、終了後の成果物の正しさは別に確認する。"
+    "実行先のプログラム、OSの権限や引数に依存する。操作の許可や隔離、終了後の成果物の正しさは別に確認する。",
+    "実測（2026-12-30、Python 3.12.3標準ライブラリ）: subprocess.run()で子プロセス（python -c）実行、stdout取得・returncode0。タイムアウト・パイプ・権限まわりは未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

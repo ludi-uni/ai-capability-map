@@ -10,9 +10,11 @@
   "source_ids": [
     "source.docling-project.docling.license"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "2.159.2",
+  "checked_at": "2026-12-30",
   "conditions": [
-    "公開資料の確認のみ。対象版固定・実行試験なし。"
+    "公開資料の確認のみ。対象版固定・実行試験なし。",
+    "追記（2026-12-30）: 公式PyPI配布の導入を試行したが、依存が重く時間制限（270秒）内に完了せず（1回目は/tmp容量不足でも失敗）、実行検証は未実施。PyPIで最新版2.159.2の存在のみ確認。よってE2・NOT_TESTEDとし、変換精度・CLI動作は未検証。 【2026-12-30検証】実測（2026-12-30、Linux x86_64、Python 3.12.3、公式PyPI配布docling-slim[cli,format-html,format-docx,format-pdf,convert-core]==2.159.2をvenv導入）: Python APIのDocumentConverterで自作HTML（見出し・段落・表）とDOCX（見出し・段落）をMarkdownへ変換し、両方ConversionStatus.SUCCESSで表・見出し・本文が正しく出力されることを確認。ただしフル版docling（standard、torch 547MB等）は導入が時間制限と/tmp容量不足で完了せず、slim版ではCLIのconvertがフル版必須として拒否された。PDF変換・OCR・レイアウト/表構造モデル・変換精度全般は未検証のためPARTIAL。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
   ]
 }

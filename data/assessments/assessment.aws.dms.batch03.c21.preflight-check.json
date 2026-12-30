@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Enabling and working with premigration assessments for a task",
-    "対応する評価項目だけが対象で、移行の成功、全互換性又は実行後の整合性は保証しない。"
+    "対応する評価項目だけが対象で、移行の成功、全互換性又は実行後の整合性は保証しない。",
+    "【2026-12-30公式確認】公式DMSガイドでpremigration assessmentが移行タスク実行前に問題を特定する仕組みであること、data type assessmentとpremigration assessment runの2方式を確認。AWSアカウント・課金を伴う実行は行わずNOT_TESTED。"
   ]
 }

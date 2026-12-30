@@ -6,15 +6,16 @@
   "capability_id": "C19.artifact-provenance",
   "subject": "capability-support",
   "claim": "ビルド成果物の由来をソースへ、ソースの由来を変更履歴へたどるための来歴情報の区分を示す。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.slsa.provenance.batch03-01"
   ],
   "tool_version": "v1.2",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Provenance、Build provenance と Source provenance",
-    "来歴を記述するための仕様知識。情報の収集・署名・内容の検証は別途必要。"
+    "来歴を記述するための仕様知識。情報の収集・署名・内容の検証は別途必要。",
+    "【2026-12-30公式確認】公式仕様v1.2ページでprovenanceの定義とBuild/Source provenanceへの分岐を確認。版一致。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
   ]
 }

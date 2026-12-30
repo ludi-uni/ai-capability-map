@@ -1,4 +1,9 @@
-"""Check the provenance and limits of the third documentation-only batch."""
+"""Check the provenance and limits of the third batch.
+
+The batch was registered documentation-only (E1); on 2026-12-30 the
+Capability Scout verification upgraded most records to E2/E3, so the
+level assertions below accept E1-E3 instead of pinning E1.
+"""
 from pathlib import Path
 import subprocess
 import sys
@@ -43,7 +48,9 @@ class DocumentedMappingTests(unittest.TestCase):
                 self.assertNotIn(evidence["id"], evidence_ids)
                 evidence_ids.add(evidence["id"])
                 self.assertEqual(assessment["support_evidence_ids"], [evidence["id"]])
-                self.assertEqual(evidence["level"], "E1")
+                self.assertIn(evidence["level"], ("E1", "E2", "E3"))
+                if evidence["level"] == "E3":
+                    self.assertTrue(evidence["execution_record"].strip())
                 self.assertEqual(evidence["subject"], "capability-support")
                 self.assertTrue(evidence["claim"].strip())
                 for key in ("capability_id", "enabler_id", "conditions", "checked_at", "tool_version"):
@@ -69,7 +76,7 @@ class DocumentedMappingTests(unittest.TestCase):
                     (row["capability"]["id"], m["enabler"]["id"])
                     for row in rows for m in row["matches"]
                 })
-                self.assertEqual(self.catalog.search(query, min_support="E2"), [])
+                self.assertEqual(self.catalog.search(query, min_support="E4"), [])
                 self.assertEqual(self.catalog.search(query, outcome="pass"), [])
                 if role != "executor":
                     self.assertEqual(self.catalog.search(query, enabler_type="executor"), [])
@@ -80,5 +87,5 @@ class DocumentedMappingTests(unittest.TestCase):
             encoding="utf-8",
         )
         line = next(line for line in output.splitlines() if "enabler.nasa.wbs-handbook" in line)
-        for field in ("type: procedure", "support: E1", "outcome: not_tested"):
+        for field in ("type: procedure", "support: E2", "outcome: not_tested"):
             self.assertIn(field, line)

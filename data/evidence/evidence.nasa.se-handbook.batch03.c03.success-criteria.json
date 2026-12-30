@@ -6,15 +6,16 @@
   "capability_id": "C03.success-criteria",
   "subject": "capability-support",
   "claim": "期待する効果を測る尺度と、目的・活動・検証方法を対応付ける検証行列の考え方を提供する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.nasa.se-handbook.batch03-01"
   ],
   "tool_version": "NASA/SP-2016-6105 Rev 2",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　§4.1.1.2.6 Measures of Effectiveness、Appendix E Validation Requirements Matrix",
-    "NASA製品の検証・妥当性確認向けであり、関係者の合意、個別の判定値、試験結果や成功達成は証明しない。"
+    "NASA製品の検証・妥当性確認向けであり、関係者の合意、個別の判定値、試験結果や成功達成は証明しない。",
+    "【2026-12-30検証】【2026-12-30公式確認】NASA公式PDF「NASA Systems Engineering Handbook」（表紙にNASA SP-2016-6105 Rev2と明記）でMeasures of Effectiveness（MOEsはシステム目標達成に対応する成功の尺度）およびAppendix E Validation Requirements Matrixを確認。C03.success-criteriaに対応。関係者の合意、個別の判定値、試験結果や成功達成は証明しない。実案件への適用・実行は未検証（NOT_TESTED）。"
   ]
 }

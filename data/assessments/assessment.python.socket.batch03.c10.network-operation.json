@@ -16,11 +16,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": "3.12.16",
-  "checked_at": "2026-12-12",
+  "tool_version": "3.12.3",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Socket Objects、connect、send、recv",
-    "対象の通信方式やOS、許可された接続範囲に依存する。配送や相手側処理の完了は別の確認対象。"
+    "対象の通信方式やOS、許可された接続範囲に依存する。配送や相手側処理の完了は別の確認対象。",
+    "実測（2026-12-30、Python 3.12.3標準ライブラリ）: 127.0.0.1ループバックで接続・送受信（echo）成功（外部接続なし）。実ネットワーク・TLS・配送保証は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

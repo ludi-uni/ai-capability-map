@@ -6,15 +6,16 @@
   "capability_id": "C17.approval-management",
   "subject": "capability-support",
   "claim": "環境を参照するジョブについて指定レビューアの承認を必要条件として管理する機能を提供する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.github.actions.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Required reviewers",
-    "GitHubの環境設定、プラン及び権限に依存し、承認判断の妥当性や一般の変更承認への適用は未検証。"
+    "GitHubの環境設定、プラン及び権限に依存し、承認判断の妥当性や一般の変更承認への適用は未検証。",
+    "【2026-12-30公式確認】公式GitHub Docsでrequired reviewers（最大6ユーザー/チーム、1人の承認で進行、self-review防止設定可）と、Free/Pro/Teamでは公開リポジトリのみというプラン制限を確認。実行試験は未実施でNOT_TESTED。"
   ]
 }

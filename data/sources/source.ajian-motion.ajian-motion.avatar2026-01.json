@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.ajian-motion.ajian-motion.avatar2026-01",
+  "name": {
+    "ja": "Ajian Motion — 公式リポジトリ"
+  },
+  "url": "https://github.com/Ajian-Motion/ajian-motion",
+  "checked_at": "2026-12-30",
+  "version": "v6.3.1",
+  "license": "MIT（エンジン・例モーション。bundled character AC02は別途非商用条件）",
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

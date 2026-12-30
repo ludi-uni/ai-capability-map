@@ -6,15 +6,16 @@
   "capability_id": "C01.provenance-tracing",
   "subject": "capability-support",
   "claim": "資料の派生、改訂、引用、一次資料との関係を区別して記述するモデルを提供する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.w3c.prov-dm.batch03-01"
   ],
   "tool_version": "2013-04-30",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　§5.2 Derivations",
-    "確認した関係を記録するための仕様。引用元の自動発見や一次資料の真偽判定は行わない。"
+    "確認した関係を記録するための仕様。引用元の自動発見や一次資料の真偽判定は行わない。",
+    "【2026-12-30公式確認】W3C Recommendation 2013-04-30であることと§5.2 Derivationsを含む構成を確認。版一致。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
   ]
 }

@@ -6,15 +6,18 @@
   "capability_id": "C12.data-preprocessing",
   "subject": "capability-support",
   "claim": "学習用データから特徴ごとの平均と分散を求め、その統計量に基づいて別の入力の尺度をそろえられる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.scikit-learn.scikit-learn.batch03-02"
   ],
   "tool_version": "1.10.0",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　StandardScaler、fit、transform",
-    "数値特徴量の標準化に限定。データの分割、外れ値の扱い、利用目的への適合は利用者が確認する。"
-  ]
+    "数値特徴量の標準化に限定。データの分割、外れ値の扱い、利用目的への適合は利用者が確認する。",
+    "【2026-12-30検証】【2026-12-30実測】公式PyPI配布scikit-learn 1.10.0（Python 3.12.3 venv）でStandardScalerを[[1,10],[3,20],[5,30]]にfit：mean=[3,20]、scale=[1.633,8.165]（母標準偏差）、変換後の列平均0・列標準偏差（母）1、inverse_transformで元データへ往復一致を確認した。疎行列、欠損値・外れ値を含むデータ、Pipeline内での前処理リーク回避の運用は未検証。環境はLinux x86_64。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "【2026-12-30実測】公式PyPI配布scikit-learn 1.10.0（Python 3.12.3 venv）でStandardScalerを[[1,10],[3,20],[5,30]]にfit：mean=[3,20]、scale=[1.633,8.165]（母標準偏差）、変換後の列平均0・列標準偏差（母）1、inverse_transformで元データへ往復一致を確認した。疎行列、欠損値・外れ値を含むデータ、Pipeline内での前処理リーク回避の運用は未検証。環境はLinux x86_64。"
 }

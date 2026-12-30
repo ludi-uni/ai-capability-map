@@ -6,15 +6,18 @@
   "capability_id": "C12.transformation-aggregation",
   "subject": "capability-support",
   "claim": "指定した列などをキーに行をグループ化し、各グループに集計処理を適用して結果をまとめられる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.pandas-dev.pandas.batch03-02"
   ],
   "tool_version": "3.1.2",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　DataFrame.groupby、Examples",
-    "入力表と集計規則が必要。欠測キーの扱いや二重計上の有無はデータごとに確認する。"
-  ]
+    "入力表と集計規則が必要。欠測キーの扱いや二重計上の有無はデータごとに確認する。",
+    "【2026-12-30検証】【2026-12-30実測】公式PyPI配布pandas 3.1.2（Python 3.12.3 venv、numpy 2.6.0）で6行のDataFrameをcat列でgroupby集計：a群はval合計9・平均3.0・件数3・qty合計12、b群はval合計60・平均20.0・件数3・qty合計3と手計算に一致。派生列amount=val*qtyの群別合計もa=44、b=60で一致した。大規模データ、CSV/Parquet等の入出力、日時・欠損値・カテゴリ型の扱いは未検証。環境はLinux x86_64。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "【2026-12-30実測】公式PyPI配布pandas 3.1.2（Python 3.12.3 venv、numpy 2.6.0）で6行のDataFrameをcat列でgroupby集計：a群はval合計9・平均3.0・件数3・qty合計12、b群はval合計60・平均20.0・件数3・qty合計3と手計算に一致。派生列amount=val*qtyの群別合計もa=44、b=60で一致した。大規模データ、CSV/Parquet等の入出力、日時・欠損値・カテゴリ型の扱いは未検証。環境はLinux x86_64。"
 }

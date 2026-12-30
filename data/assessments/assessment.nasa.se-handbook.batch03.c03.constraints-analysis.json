@@ -15,10 +15,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "NASA/SP-2016-6105 Rev 2",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　§4.1.1.1 Inputs、§4.2.1.2.1 Define Constraints, Functional and Behavioral Expectations",
-    "NASAのシステム工学向けであり、法令の適用判断や制約衝突の解消、対象案件での網羅性は証明しない。"
+    "NASAのシステム工学向けであり、法令の適用判断や制約衝突の解消、対象案件での網羅性は証明しない。",
+    "【2026-12-30公式確認】公式PDF表紙でNASA/SP-2016-6105 Rev2、§4.2.1.2.1 Define Constraints等の存在を確認。版一致。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
   ]
 }

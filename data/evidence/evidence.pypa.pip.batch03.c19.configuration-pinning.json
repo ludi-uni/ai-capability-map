@@ -6,15 +6,18 @@
   "capability_id": "C19.configuration-pinning",
   "subject": "capability-support",
   "claim": "依存パッケージの版を指定でき、導入済みの構成から間接依存も含めた版の一覧を記録できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.pypa.pip.batch03-01"
   ],
   "tool_version": "26.3.1",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Pinning the package versions",
-    "Pythonパッケージの版指定に限る。配布物の同一性、OSや実行環境全体の一致は別に確認する。"
-  ]
+    "Pythonパッケージの版指定に限る。配布物の同一性、OSや実行環境全体の一致は別に確認する。",
+    "実測（2026-12-30、pip 26.3.1、Python 3.12.3）: 版固定jsonschema==4.26.0のinstall --dry-run解決成功、存在しないrequests==0.0.0は解決失敗（No matching distribution）として検出。実インストールの再現性（ハッシュ固定等）は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "実測（2026-12-30、pip 26.3.1、Python 3.12.3）: 版固定jsonschema==4.26.0のinstall --dry-run解決成功、存在しないrequests==0.0.0は解決失敗（No matching distribution）として検出。実インストールの再現性（ハッシュ固定等）は未検証。"
 }

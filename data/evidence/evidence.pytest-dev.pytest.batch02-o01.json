@@ -10,10 +10,12 @@
   "source_ids": [
     "source.pytest-dev.pytest.batch02-docs"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "9.2.0",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の確認のみ。配布版の固定・実行試験なし。",
-    "テストと対象コードが用意された Python 環境での実行に限る。"
+    "テストと対象コードが用意された Python 環境での実行に限る。",
+    "実測（2026-12-30、pytest 9.2.0、Python 3.12.3、公式PyPI配布）: 最小テスト1件がpassed。フィクスチャ・プラグイン・大規模スイートは未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

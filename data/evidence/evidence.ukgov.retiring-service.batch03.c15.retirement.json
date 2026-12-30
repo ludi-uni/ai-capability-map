@@ -6,15 +6,16 @@
   "capability_id": "C15.retirement",
   "subject": "capability-support",
   "claim": "サービス廃止では、廃止後に利用者のニーズをどう満たすかを検討し、変更、今後の行動及びデータの扱いを利用者へ通知する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.ukgov.retiring-service.batch03-01"
   ],
   "tool_version": "2025-08-26",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Consider user needs / Telling your users",
-    "個別の法的保存義務、技術停止、データ移行又は通知到達は保証しない。"
+    "個別の法的保存義務、技術停止、データ移行又は通知到達は保証しない。",
+    "【2026-12-30公式確認】公式ページでConsider user needsとTelling your users等の廃止手順を確認。更新2025-08-26と版表記が一致。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
   ]
 }

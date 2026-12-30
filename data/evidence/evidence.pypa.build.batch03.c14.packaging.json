@@ -6,15 +6,18 @@
   "capability_id": "C14.packaging",
   "subject": "capability-support",
   "claim": "build は既定でソース配布物と wheel を生成し、wheel を sdist から作成する。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.pypa.build.batch03-01"
   ],
   "tool_version": "1.6.1",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Building both source and wheel distributions",
-    "バックエンド、依存関係、対象 Python・プラットフォーム及び配布物の内容は別途検証が必要。"
-  ]
+    "バックエンド、依存関係、対象 Python・プラットフォーム及び配布物の内容は別途検証が必要。",
+    "実測（2026-12-30、build 1.6.1、Python 3.12.3、公式PyPI配布）: 最小プロジェクトをpython -m build --wheel --no-isolationでwheel化成功（バックエンドsetuptools 84.2.1は事前導入）。隔離ビルドでの依存取得とsdistは未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "実測（2026-12-30、build 1.6.1、Python 3.12.3、公式PyPI配布）: 最小プロジェクトをpython -m build --wheel --no-isolationでwheel化成功（バックエンドsetuptools 84.2.1は事前導入）。隔離ビルドでの依存取得とsdistは未検証。"
 }

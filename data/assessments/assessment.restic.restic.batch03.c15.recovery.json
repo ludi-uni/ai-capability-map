@@ -17,10 +17,12 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "0.20.0",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Restoring from a snapshot",
-    "既存ファイルを既定で上書きし得るため、業務復旧、整合性及び復旧時間は確認しない。"
+    "既存ファイルを既定で上書きし得るため、業務復旧、整合性及び復旧時間は確認しない。",
+    "【2026-12-30検証】【2026-12-30実測】公式GitHub配布restic 0.20.0（linux-amd64、SHA256SUMS照合OK）でローカルリポジトリをinitし、テキスト2件（うち1件はサブディレクトリ）とランダムバイナリ100000バイトの計3件（97.687 KiB）をbackupしてスナップショット作成、checkで「no errors were found」、restore latest --verifyがexit 0で完了し、復元先と元のdiff一致と全3件のSHA256一致を確認した。リモートバックエンド（S3等）、保持ポリシー／prune、増分バックアップの2回目以降、大容量データ、パスワード紛失時の復旧不可性の運用面は未検証。環境はLinux x86_64。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

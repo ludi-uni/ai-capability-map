@@ -16,11 +16,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": "5.2",
-  "checked_at": "2026-12-12",
+  "tool_version": "6.1.4",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　User objects、Permissions and Authorization",
-    "Djangoの標準的な認証構成が対象。個別業務での権限規則の妥当性や全操作への適用は別途確認する。"
+    "Djangoの標準的な認証構成が対象。個別業務での権限規則の妥当性や全操作への適用は別途確認する。",
+    "【2026-12-30実測】先行実測でDjango 6.1.4を用い、pbkdf2によるパスワードハッシュとauthenticateによる認証を確認しPASS。版表記を実測版6.1.4へ更新。個別業務の権限規則の妥当性は別途確認。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

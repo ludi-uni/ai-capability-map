@@ -6,15 +6,18 @@
   "capability_id": "C11.performance-measurement",
   "subject": "capability-support",
   "claim": "試験中に得たサンプルから、処理ごとの所要時間の中央値やパーセンタイル、スループットを表示できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.apache.jmeter.batch03-01"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "5.6.3",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Aggregate Report",
-    "試験計画と測定対象の準備が必要。負荷条件の妥当性や目標の達成は別に判断する。"
-  ]
+    "試験計画と測定対象の準備が必要。負荷条件の妥当性や目標の達成は別に判断する。",
+    "【2026-12-30公式確認】公式Component ReferenceでAggregate ReportがListeners配下に掲載され、Samplersがsample results（success/fail・elapsed time・data size等）を生成しlistenersで閲覧できることを確認。Java環境がなく実行試験は未実施のためNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Linux x86_64、Apache公式dlcdn配布apache-jmeter-5.6.3.tgz、Temurin JDK 21.0.13.1）: 非GUI実行でテスト計画（2スレッド×5ループ）を実行し、内蔵JavaTestサンプラ（Sleep_Time=10ms）10サンプル全てsuccess=true・応答コード200、summaryは10件・平均10ms・最小10ms・最大11ms・エラー0%でJTL出力も確認。ただしHTTPサンプラは本検証環境のサンドボックスがJavaからの直接TCP接続を遮断するため（応答に遮断メッセージが混入し全件ClientProtocolException/SocketException）、127.0.0.1のローカルHTTPサーバ相手でも成功応答を検証できなかった。実HTTP負荷・Aggregate Report等のGUIリスナー・大規模負荷での妥当性は未検証のためPARTIAL。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+  ],
+  "execution_record": "実測（2026-12-30、Linux x86_64、Apache公式dlcdn配布apache-jmeter-5.6.3.tgz、Temurin JDK 21.0.13.1）: 非GUI実行でテスト計画（2スレッド×5ループ）を実行し、内蔵JavaTestサンプラ（Sleep_Time=10ms）10サンプル全てsuccess=true・応答コード200、summaryは10件・平均10ms・最小10ms・最大11ms・エラー0%でJTL出力も確認。ただしHTTPサンプラは本検証環境のサンドボックスがJavaからの直接TCP接続を遮断するため（応答に遮断メッセージが混入し全件ClientProtocolException/SocketException）、127.0.0.1のローカルHTTPサーバ相手でも成功応答を検証できなかった。実HTTP負荷・Aggregate Report等のGUIリスナー・大規模負荷での妥当性は未検証のためPARTIAL。"
 }

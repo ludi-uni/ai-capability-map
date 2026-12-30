@@ -6,15 +6,16 @@
   "capability_id": "C23.segmentation",
   "subject": "capability-support",
   "claim": "登録済みの連絡先を条件で絞り、対象者のグループを構成できる。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.intuit.mailchimp.batch03-03"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　About segments、Segmenting options",
-    "使える条件と組み合わせはプランや登録データに依存する。利用許可、区分の妥当性や母集団の代表性は別に確認する。"
+    "使える条件と組み合わせはプランや登録データに依存する。利用許可、区分の妥当性や母集団の代表性は別に確認する。",
+    "【2026-12-30検証】【2026-12-30公式確認】Mailchimp公式ヘルプ「Getting Started with Segments」で「About segments」（条件による連絡先の絞り込み、Free/Essentialsは最大10条件、Standard以上はadvanced segment builderで無制限・入れ子条件）と「Segmenting options」を確認。C23.segmentationに対応。使える条件はプランや登録データに依存し、利用許可・区分の妥当性・母集団の代表性は別に確認する。実アカウントでの実行は未検証（NOT_TESTED）。"
   ]
 }

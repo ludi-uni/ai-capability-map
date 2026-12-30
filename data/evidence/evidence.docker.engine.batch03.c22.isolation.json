@@ -6,15 +6,18 @@
   "capability_id": "C22.isolation",
   "subject": "capability-support",
   "claim": "Linuxコンテナでプロセスなどの可視範囲を分け、資源使用量を制限・計測する仕組みを提供する。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.docker.engine.batch03-01"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "29.10.2",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Kernel namespaces、Control groups",
-    "Linuxのコンテナ環境が対象。共有範囲や構成により隔離は不完全になり得る。資源制限だけで他のデータへのアクセスを防ぐとはみなさない。"
-  ]
+    "Linuxのコンテナ環境が対象。共有範囲や構成により隔離は不完全になり得る。資源制限だけで他のデータへのアクセスを防ぐとはみなさない。",
+    "【2026-12-30実測】公式静的配布29.10.2でdockerd起動（vfs/bridge=none）・docker infoでServer応答・hello-worldイメージpull成功。ただしコンテナ実行は本サンドボックスのsetns operation not permittedで失敗し、隔離実行そのものは未確認のためPARTIAL。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+  ],
+  "execution_record": "【2026-12-30実測】公式静的配布29.10.2でdockerd起動（vfs/bridge=none）・docker infoでServer応答・hello-worldイメージpull成功。ただしコンテナ実行は本サンドボックスのsetns operation not permittedで失敗し、隔離実行そのものは未確認のためPARTIAL。"
 }

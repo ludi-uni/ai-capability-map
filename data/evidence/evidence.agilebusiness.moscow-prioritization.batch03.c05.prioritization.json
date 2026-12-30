@@ -6,15 +6,16 @@
   "capability_id": "C05.prioritization",
   "subject": "capability-support",
   "claim": "要求を時間枠ごとのMust・Should・Could・Won’tに区分し、必須範囲と余裕を可視化する実務手順を提供する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.agilebusiness.moscow-prioritization.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　MoSCoW Rules／Balancing the Priorities",
-    "DSDMの時間枠付き開発向けであり、優先度の正しさ、工数比率の普遍性、日程・実装や事業価値を保証しない。"
+    "DSDMの時間枠付き開発向けであり、優先度の正しさ、工数比率の普遍性、日程・実装や事業価値を保証しない。",
+    "【2026-12-30公式確認】公式ページでMoSCoW 4分類の定義、Rules、Balancing the Priorities（Must上限目安・Could目安）を確認。DSDMの時間枠前提も明示。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
   ]
 }

@@ -6,15 +6,16 @@
   "capability_id": "C16.translation",
   "subject": "capability-support",
   "claim": "文書を選択した言語へ翻訳したコピーとして作成する機能を提供する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.google.docs-translation.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Translate a document",
-    "Google Docs形式と対応言語が必要であり、用途・用語・地域条件への適合や訳文品質は未検証。"
+    "Google Docs形式と対応言語が必要であり、用途・用語・地域条件への適合や訳文品質は未検証。",
+    "【2026-12-30公式確認】公式GoogleヘルプでTools＞Translate documentから言語を選んで翻訳コピーを新規作成できること、Microsoft Office編集時は表示されずGoogle Docs形式への変換が必要なことを確認。実行試験は未実施でNOT_TESTED。"
   ]
 }

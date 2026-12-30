@@ -16,11 +16,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "3.68.0",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Description、再実行の対象と依存グラフ",
-    "再現性検証のうち再実施を支援する。保存済み結果の再利用や入力・環境の差を確認し、結果の一致基準は別途適用する。"
+    "再現性検証のうち再実施を支援する。保存済み結果の再利用や入力・環境の差を確認し、結果の一致基準は別途適用する。",
+    "【2026-12-30公式確認】公式DVCドキュメントでdvc reproがdvc.yamlの依存グラフを復元し必要なステージを正しい順序で実行して結果を再生成すること、--dry等のオプションを確認。実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Linux x86_64、Python 3.12.3、公式PyPI配布dvc==3.68.0をvenv導入）: gitリポジトリ内でdvc initし、dvc.yamlに単一ステージ（python3 make.py、deps=make.py、outs=out.txt）を定義して'dvc repro'を実行、out.txt生成とdvc.lock作成を確認。2回目のreproは'Stage make didn't change, skipping'、'dvc status'は'Data and pipelines are up to date.'となった。リモートストレージへのpush/pull・データ版管理・複数ステージやパラメータ実験は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

@@ -10,9 +10,11 @@
   "source_ids": [
     "source.ngspice.ngspice.manual"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "44.2",
+  "checked_at": "2026-12-30",
   "conditions": [
-    "公開ドキュメントによる評価。実行・版固定なし。"
+    "公開ドキュメントによる評価。実行・版固定なし。",
+    "【2026-12-30実測】Debian配布ngspice 44.2バッチモードで5V・1k/1k分圧回路の動作点解析v(out)=2.500000Vと理論値一致。過渡解析・実デバイスモデルは未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

@@ -6,15 +6,16 @@
   "capability_id": "C04.alternative-generation",
   "subject": "capability-support",
   "claim": "判断課題と評価条件に適合し得る設計・運用・費用・日程の異なる代替案を特定する工程を提供する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.nasa.se-handbook.batch03-03"
   ],
   "tool_version": "NASA/SP-2016-6105 Rev 2",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　§6.8.1.2.2 Identify Alternative Solutions to Address Decision Issues",
-    "NASAの意思決定分析向けであり、候補の採用、実現可能性、優劣や完全な候補集合は保証しない。"
+    "NASAの意思決定分析向けであり、候補の採用、実現可能性、優劣や完全な候補集合は保証しない。",
+    "【2026-12-30検証】【2026-12-30公式確認】NASA公式「6.8 Decision Analysis」で§6.8.1.2.2 Identify Alternative Solutions to Address Decision Issues（設計・運用・コスト・スケジュールの観点から代替案を特定、brainstormingや文献調査等の生成方法）を確認。C04.alternative-generationに対応。候補の採用、実現可能性、優劣や完全な候補集合は保証しない。実案件への適用・実行は未検証（NOT_TESTED）。"
   ]
 }

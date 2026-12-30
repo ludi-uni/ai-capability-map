@@ -6,15 +6,16 @@
   "capability_id": "C04.cross-domain-combination",
   "subject": "capability-support",
   "claim": "基底分野から対象分野へ属性ではなく関係を対応付け、表面的類似と類推を区別する理論的知見を提供する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.gentner.structure-mapping.batch03-01"
   ],
   "tool_version": "1983年4月",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Abstract",
-    "認知科学の理論であり、異分野への転用の成立、効果、安全性や実装可能性を保証しない。"
+    "認知科学の理論であり、異分野への転用の成立、効果、安全性や実装可能性を保証しない。",
+    "【2026-12-30公式確認】出版社ページで1983年4月初出とAbstract（構造写像の2原理）を確認。版・能力対応が一致。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
   ]
 }
