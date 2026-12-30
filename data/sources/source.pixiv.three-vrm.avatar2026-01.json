@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.pixiv.three-vrm.avatar2026-01",
+  "name": {
+    "ja": "@pixiv/three-vrm — 公式リポジトリ"
+  },
+  "url": "https://github.com/pixiv/three-vrm",
+  "checked_at": "2026-12-30",
+  "version": "v3.7.0",
+  "license": "MIT",
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

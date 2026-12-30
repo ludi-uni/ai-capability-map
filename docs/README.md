@@ -13,6 +13,7 @@
 - [データモデル](data-model.md)
 - [カタログ ID の方針](catalog-id-policy.md)
 - [ライセンス方針](licensing-policy.md)
+- [貢献者クレジット](contributors.md)
 
 ## カタログを検索して使う
 

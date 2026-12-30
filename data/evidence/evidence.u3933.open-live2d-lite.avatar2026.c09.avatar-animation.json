@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.u3933.open-live2d-lite.avatar2026.c09.avatar-animation",
+  "enabler_id": "enabler.u3933.open-live2d-lite",
+  "capability_id": "C09.avatar-animation",
+  "subject": "capability-support",
+  "claim": "PSDをブラウザで2.5Dアバター化し、瞬き・口・頭の傾きの3パラメータで駆動できることを実測した。",
+  "level": "E4",
+  "source_ids": [
+    "source.u3933.open-live2d-lite.avatar2026-01"
+  ],
+  "tool_version": "v1.0.0",
+  "checked_at": "2026-12-28",
+  "conditions": [
+    "描画確認はヘッドレスChromiumのソフトウェア描画（SwiftShader）で、実機GPUブラウザでのFPS確認は未実施。",
+    "自動割当は全パーツではなく、素材によっては手動調整が要る。",
+    "NaN入力はエンジンが無視するが、接続側でNaNガードを入れることが望ましい。"
+  ],
+  "execution_record": "2026-12-26にローカルHTTPサーバーとPlaywright（Chromium）で公式studioを開き、サンプル「ミナ」のWebGL描画とSmileボタンの動作を目視確認（エラー0件）。配布PSDは約12秒で変換し23/28パーツを自動割当。2026-12-28にサンプルPSDを公式変換スクリプトで8.3秒で変換し、瞬き（eyeYaw→ParamEyeLOpen/ROpen）・口（mouthY→ParamMouthOpenY）・頭の傾き（headTilt→ParamAngleZ、±18度）の写像でエンジン内部状態が指定値どおりになること、範囲外値のクランプ、外部送信コードがないことを確認した。",
+  "success_criteria": "サンプルが欠けなく描画されること、PSD変換で必須パーツが割り当てられること、3パラメータの写像値がエンジン内部状態と一致すること、範囲外入力で破綻しないこと、外部送信がないこと。",
+  "verification_result": "2026-12-27に顔PSD合成後も72/77パーツ割当・必須パーツ充足・エラー0件で、顔アップの各パーツ描画と笑顔プリセットで口が開く差分を目視確認し、位置ずれや二重描画はなかった。3パラメータ写像とクランプも指定値どおりだった。"
+}

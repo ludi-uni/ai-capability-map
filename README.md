@@ -10,9 +10,9 @@ A capability-first catalog of tools, knowledge, procedures and execution environ
 
 ## いま使えるもの
 
-一般能力166件に、説明・入出力・検証条件・リスクと、対応手段を1件ずつ記録しました。手段は重複を除いて127件です。Web版、オフラインHTML、CLI、読み取り専用のローカルMCPから同じカタログを検索できます。
+一般能力167件に、説明・入出力・検証条件・リスクと、対応手段を記録しました。手段は重複を除いて131件です。Web版、オフラインHTML、CLI、読み取り専用のローカルMCPから同じカタログを検索できます。
 
-**すべての評価は資料確認（E1）までです。** 候補の動作は未検証です。たとえば[タスク分解](https://ludi-uni.github.io/ai-capability-map/#view=capabilities&id=C06.task-decomposition)にはNASAの手順書を登録しています。作業範囲を分解する方法を参照できますが、担当者を自動で割り当てる機能は確認していません。
+**評価の大半は資料確認（E1）までです。** 例外として、アバター駆動・モーション合成（C09.avatar-animation）の3件は実行確認（E3）以上で、うちOpenLive2D-Lite SDKは成功条件との照合（E4）まで記録しています。それ以外の候補の動作は未検証です。たとえば[タスク分解](https://ludi-uni.github.io/ai-capability-map/#view=capabilities&id=C06.task-decomposition)にはNASAの手順書を登録しています。作業範囲を分解する方法を参照できますが、担当者を自動で割り当てる機能は確認していません。
 
 | 知りたいこと | 読む場所 |
 |---|---|

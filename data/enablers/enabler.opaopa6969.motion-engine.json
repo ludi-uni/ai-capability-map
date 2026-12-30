@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.opaopa6969.motion-engine",
+  "name": {
+    "ja": "motion-engine"
+  },
+  "types": [
+    "runtime",
+    "controller"
+  ],
+  "source_ids": [
+    "source.opaopa6969.motion-engine.avatar2026-01"
+  ],
+  "homepage": "https://github.com/opaopa6969/motion-engine"
+}

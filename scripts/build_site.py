@@ -205,6 +205,7 @@ function showPair(parent,m,label){
  field(dl,"確認日",a.checked_at);
  field(dl,"適用範囲",a.domain_scope.type==="cross-domain"?"分野横断":a.domain_scope.type==="specific"?a.domain_scope.domain_ids.join("、"):"不明");
  field(dl,"確認条件",(a.conditions||[]).join(" / "));
+ if((a.contributors||[]).length)field(dl,"貢献者",a.contributors.map(c=>c.display_name+(c.contribution?"（"+c.contribution+"）":"")).join("、"));
  append(d,"h3","能力に対応する根拠");linkedEvidence(d,a.support_evidence_ids,m.evidence);
  append(d,"h3","動作検証の根拠");linkedEvidence(d,a.outcome_evidence_ids,m.evidence);
  append(d,"h3","AIからの使いやすさ");
@@ -333,7 +334,7 @@ def build(root):
             support = set(a["support_evidence_ids"])
             # Publish only selected structured metadata, not source documents or evidence prose.
             pairs.append({
-                "assessment": {**{k: a[k] for k in ("id", "capability_id", "status", "outcome", "tool_version", "checked_at", "domain_scope", "support_evidence_ids", "outcome_evidence_ids", "conditions", "ratings")}, "operational": a.get("operational", {})},
+                "assessment": {**{k: a[k] for k in ("id", "capability_id", "status", "outcome", "tool_version", "checked_at", "domain_scope", "support_evidence_ids", "outcome_evidence_ids", "conditions", "ratings")}, "operational": a.get("operational", {}), "contributors": a.get("contributors", [])},
                 "enabler": {k: e[k] for k in ("id", "name", "types", "status", "source_ids", "description", "homepage") if k in e},
                 "support_levels": sorted({v["level"] for v in match["evidence"] if v["id"] in support}),
                 "evidence": [{k: v[k] for k in ("id", "level", "subject")} for v in match["evidence"]],

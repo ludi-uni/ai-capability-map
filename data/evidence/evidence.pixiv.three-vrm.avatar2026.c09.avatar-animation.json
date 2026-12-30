@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.pixiv.three-vrm.avatar2026.c09.avatar-animation",
+  "enabler_id": "enabler.pixiv.three-vrm",
+  "capability_id": "C09.avatar-animation",
+  "subject": "capability-support",
+  "claim": "Three.js上でVRMの正規化ポーズと表情を駆動できることを実行で確認した。",
+  "level": "E3",
+  "source_ids": [
+    "source.pixiv.three-vrm.avatar2026-01"
+  ],
+  "tool_version": "v3.7.0",
+  "checked_at": "2026-12-30",
+  "conditions": [
+    "合成スケルトンと合成モーフでのヘッドレス契約検証で、実VRM読み込みとWebGL描画は未確認。成功条件との照合（E4）は未実施のためoutcomeはnot_tested。",
+    "モーション生成そのものではなく、表示と駆動の部品。"
+  ],
+  "execution_record": "2026-12-30に公式CDN配布物v3.7.0とthree@0.186.0をサンドボックスで実行し、正規化ポーズで頭を0.3 rad傾けると実ボーンへ伝播すること、表情blink 0.5がモーフ0.5に、aa 1.0×重み0.8が0.8になること、範囲外値のクランプを確認した。"
+}

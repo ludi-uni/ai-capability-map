@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.opaopa6969.motion-engine.avatar2026.c09.avatar-animation",
+  "enabler_id": "enabler.opaopa6969.motion-engine",
+  "capability_id": "C09.avatar-animation",
+  "subject": "capability-support",
+  "claim": "レンダラー非依存に手続き的ポーズを合成し、ジェスチャーやIKを含む姿勢を返すことを実行で確認した。",
+  "level": "E3",
+  "source_ids": [
+    "source.opaopa6969.motion-engine.avatar2026-01"
+  ],
+  "tool_version": "v0.12.0",
+  "checked_at": "2026-12-29",
+  "conditions": [
+    "ヘッドレス数値検証のみで、VRMに当てた見た目の自然さは未確認。成功条件との照合（E4）は未実施のためoutcomeはnot_tested。",
+    "語彙は麻雀由来が中心で、一般的なジェスチャー語彙の網羅は未確認。",
+    "Poseを返す部品のため、表示系への適用側の配線が必要。"
+  ],
+  "execution_record": "2026-12-29に公式CDN配布物をサンドボックスで実行し、同一入力600フレームの決定性、42ボーンとroot出力の有限性、Gesture「nod」とRootAct「bowDeep」の動作とidleへの収束、二骨IKの往復誤差1.1e-16を確認した。依存と通信コードはなかった。"
+}
