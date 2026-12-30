@@ -6,16 +6,17 @@
   "capability_id": "C23.value-communication",
   "subject": "capability-support",
   "claim": "解決する問題と便益を整理し、技術担当、意思決定者、利用者の違いに応じて説明を組み立てる手引きを提供する。",
-  "level": "E2",
+  "level": "E1",
   "source_ids": [
     "source.ukgov.customer-profile.batch03-01"
   ],
   "tool_version": "2025-12-02",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Ideal Customer Profile、課題と便益の説明と受け手別の訴求",
     "説明の準備を支援する資料。実際の発信、受け手の理解や成約の実証は含まない。",
-    "【2026-12-30検証】【2026-12-30公式確認】GOV.UK公式「Track 3: Ideal Customer Profile」（Published: 2025-12-02）で、Ideal Customer Profileの定義、顧客の課題・pains・gainsの理解、value propositionsによる便益の具体化、buyer personas別の訴求、Customer Profile templateを確認。版表記2025-12-02とC23.value-communicationに対応。説明の準備を支援する資料であり、実際の発信、受け手の理解や成約の実証は含まない。実案件への適用・実行は未検証（NOT_TESTED）。"
+    "【2026-12-30検証】【2026-12-30公式確認】GOV.UK公式「Track 3: Ideal Customer Profile」（Published: 2025-12-02）で、Ideal Customer Profileの定義、顧客の課題・pains・gainsの理解、value propositionsによる便益の具体化、buyer personas別の訴求、Customer Profile templateを確認。版表記2025-12-02とC23.value-communicationに対応。説明の準備を支援する資料であり、実際の発信、受け手の理解や成約の実証は含まない。実案件への適用・実行は未検証（NOT_TESTED）。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }

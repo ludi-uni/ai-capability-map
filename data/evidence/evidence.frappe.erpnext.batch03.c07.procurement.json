@@ -6,16 +6,17 @@
   "capability_id": "C07.procurement",
   "subject": "capability-support",
   "claim": "見積依頼を基に供給者からの見積もりを記録し、品目・数量・費用条件を比較する情報を整理できる。",
-  "level": "E2",
+  "level": "E1",
   "source_ids": [
     "source.frappe.erpnext.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Create a Supplier Quotation from an RFQ、Supplier Quotation Comparison",
     "仕入先と見積条件の登録が必要。調達先の妥当性、発注権限、契約の履行確認は別に扱う。",
-    "【2026-12-30公式確認】公式ERPNextドキュメントでRFQからSupplier Quotationを作成し数量・単価・有効期限等を構造化記録でき、Supplier Quotation Comparisonで比較できることを確認。実行試験は未実施でNOT_TESTED。"
+    "【2026-12-30公式確認】公式ERPNextドキュメントでRFQからSupplier Quotationを作成し数量・単価・有効期限等を構造化記録でき、Supplier Quotation Comparisonで比較できることを確認。実行試験は未実施でNOT_TESTED。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }

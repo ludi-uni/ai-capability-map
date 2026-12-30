@@ -17,11 +17,12 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "GAO-16-89G",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Best Practice 4 Establishing the Duration of All Activities／Calendars",
     "米国政府プログラムの統合工程表向けであり、期限達成、日程の現実性、資源可用性や将来の完了を保証しない。",
-    "【2026-12-30公式確認】同PDF目次でBest Practice 4 Establishing the Duration of All ActivitiesとCalendarsを確認。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
+    "【2026-12-30公式確認】同PDF目次でBest Practice 4 Establishing the Duration of All ActivitiesとCalendarsを確認。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }

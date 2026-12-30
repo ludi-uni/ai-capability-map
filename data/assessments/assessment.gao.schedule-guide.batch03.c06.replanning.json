@@ -17,11 +17,12 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "GAO-16-89G",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Best Practice 10 Maintaining a Baseline Schedule／Strategies for Recovery and Acceleration",
     "米国政府プログラムの統合工程表向けであり、再計画の承認、回復の成功、基準変更の正当性や影響の完全性を保証しない。",
-    "【2026-12-30公式確認】同PDF目次でBest Practice 10 Maintaining a Baseline Scheduleと回復・加速戦略の節を確認。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
+    "【2026-12-30公式確認】同PDF目次でBest Practice 10 Maintaining a Baseline Scheduleと回復・加速戦略の節を確認。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }

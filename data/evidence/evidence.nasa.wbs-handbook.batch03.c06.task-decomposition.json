@@ -6,16 +6,17 @@
   "capability_id": "C06.task-decomposition",
   "subject": "capability-support",
   "claim": "作業範囲を階層図として表し、各要素の内容をWBS辞書で定める手順を示す。",
-  "level": "E2",
+  "level": "E1",
   "source_ids": [
     "source.nasa.wbs-handbook.batch03-01"
   ],
   "tool_version": "NASA/SP-20250006071",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　§3.4 WBS Development Techniques、§3.4.3–4",
     "NASAプロジェクトの分解手法を参照する。個別作業の担当割り当てや見積もりの自動実行は含まない。",
-    "【2026-12-30公式確認】公式PDFでNASA/SP-20250006071（2025年6月、Rev E）、§3.4 WBS Development Techniquesと要素ツリー・辞書の節を確認。版一致。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
+    "【2026-12-30公式確認】公式PDFでNASA/SP-20250006071（2025年6月、Rev E）、§3.4 WBS Development Techniquesと要素ツリー・辞書の節を確認。版一致。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }

@@ -15,11 +15,12 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "NASA/SP-2016-6105 Rev 2",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　§4.2 Technical Requirements Definition、§4.4 Design Solution Definition",
     "NASAのシステム設計向けであり、候補の技術的・法的・経済的実現可能性、実装結果や承認を保証しない。",
-    "【2026-12-30検証】【2026-12-30公式確認】NASA公式PDF「NASA Systems Engineering Handbook」（NASA SP-2016-6105 Rev2）で§4.2 Technical Requirements Definition、§4.4 Design Solution Definition、およびfeasibility（desired systemの実現可能性、performance／cost／schedule feasibilityの評価）に関する記述を確認。C05.feasibility-assessmentに対応。候補の技術的・法的・経済的実現可能性、実装結果や承認を保証しない。実案件への適用・実行は未検証（NOT_TESTED）。"
+    "【2026-12-30検証】【2026-12-30公式確認】NASA公式PDF「NASA Systems Engineering Handbook」（NASA SP-2016-6105 Rev2）で§4.2 Technical Requirements Definition、§4.4 Design Solution Definition、およびfeasibility（desired systemの実現可能性、performance／cost／schedule feasibilityの評価）に関する記述を確認。C05.feasibility-assessmentに対応。候補の技術的・法的・経済的実現可能性、実装結果や承認を保証しない。実案件への適用・実行は未検証（NOT_TESTED）。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }

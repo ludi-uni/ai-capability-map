@@ -6,16 +6,17 @@
   "capability_id": "C09.physical-manufacturing",
   "subject": "capability-support",
   "claim": "指定された三次元形状をもとに、樹脂の試作品などの物理的な成果物を造形する装置として案内されている。",
-  "level": "E2",
+  "level": "E1",
   "source_ids": [
     "source.formlabs.form4.batch03-01"
   ],
   "tool_version": "Form 4",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　How the Form 4 Resin 3D Printer Works",
     "実機、対応材料、設備と適切な管理体制が必要。造形・加工は実施しておらず、完成品の精度や用途適合は評価していない。",
-    "【2026-12-30公式確認】公式Form 4ページでLFD（Low Force Display）方式により樹脂を硬化させる仕組みと50µmピクセル等の仕様表記を確認。実機造形は実施しておらずNOT_TESTED。"
+    "【2026-12-30公式確認】公式Form 4ページでLFD（Low Force Display）方式により樹脂を硬化させる仕組みと50µmピクセル等の仕様表記を確認。実機造形は実施しておらずNOT_TESTED。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }
