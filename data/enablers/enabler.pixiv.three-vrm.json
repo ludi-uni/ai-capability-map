@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.pixiv.three-vrm",
+  "name": {
+    "ja": "@pixiv/three-vrm"
+  },
+  "types": [
+    "runtime"
+  ],
+  "source_ids": [
+    "source.pixiv.three-vrm.avatar2026-01"
+  ],
+  "homepage": "https://github.com/pixiv/three-vrm"
+}

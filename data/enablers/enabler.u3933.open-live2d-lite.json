@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "enabler.u3933.open-live2d-lite",
+  "name": {
+    "ja": "OpenLive2D-Lite SDK"
+  },
+  "types": [
+    "executor",
+    "runtime"
+  ],
+  "source_ids": [
+    "source.u3933.open-live2d-lite.avatar2026-01"
+  ],
+  "homepage": "https://github.com/u3933/open-live2d-lite"
+}

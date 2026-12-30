@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "source.u3933.open-live2d-lite.avatar2026-01",
+  "name": {
+    "ja": "OpenLive2D-Lite SDK — 公式リポジトリ"
+  },
+  "url": "https://github.com/u3933/open-live2d-lite",
+  "checked_at": "2026-12-28",
+  "version": "v1.0.0",
+  "license": "MIT",
+  "usage": "reference-only",
+  "redistribution": "unknown"
+}

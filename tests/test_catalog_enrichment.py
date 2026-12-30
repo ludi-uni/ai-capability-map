@@ -144,6 +144,7 @@ ENRICHED_RELATED = {
     "C09.physical-manufacturing": ("C08.spatial-design",),
     "C09.structured-data-generation": ("C12.data-quality-check",),
     "C09.video-editing": ("C20.format-conversion",),
+    "C09.avatar-animation": ("C09.3d-modeling", "C09.video-editing", "C20.format-conversion"),
     "C10.device-operation": ("C11.system-state-observation",),
     # Phase 4.3f: analysis
     "C11.event-detection": ("C11.system-state-observation",),

@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "assessment.u3933.open-live2d-lite.avatar2026.c09.avatar-animation",
+  "enabler_id": "enabler.u3933.open-live2d-lite",
+  "capability_id": "C09.avatar-animation",
+  "domain_scope": {
+    "type": "specific",
+    "domain_ids": [
+      "D09.3d-cg"
+    ]
+  },
+  "support_evidence_ids": [
+    "evidence.u3933.open-live2d-lite.avatar2026.c09.avatar-animation"
+  ],
+  "ratings": {},
+  "outcome": "pass",
+  "outcome_evidence_ids": [
+    "evidence.u3933.open-live2d-lite.avatar2026.c09.avatar-animation.outcome"
+  ],
+  "tool_version": "v1.0.0",
+  "checked_at": "2026-12-28",
+  "conditions": [
+    "描画確認はヘッドレスChromiumのソフトウェア描画（SwiftShader）で、実機GPUブラウザでのFPS確認は未実施。",
+    "自動割当は全パーツではなく、素材によっては手動調整が要る。",
+    "NaN入力はエンジンが無視するが、接続側でNaNガードを入れることが望ましい。"
+  ],
+  "contributors": [
+    {
+      "display_name": "めい",
+      "github_username": null,
+      "contribution": "候補の提案と実測"
+    }
+  ]
+}
