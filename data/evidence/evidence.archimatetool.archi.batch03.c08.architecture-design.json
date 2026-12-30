@@ -6,15 +6,18 @@
   "capability_id": "C08.architecture-design",
   "subject": "capability-support",
   "claim": "ArchiMateモデルの要素と関係をビューに配置し、関係者が着目する観点に応じて構成を表現できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.archimatetool.archi.batch03-01"
   ],
-  "tool_version": "5.12.0",
-  "checked_at": "2026-12-12",
+  "tool_version": "5.12.1",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Creating a New View、Viewpoints",
-    "モデルの作成・表現を支援する。設計判断、要求との整合性や実装の妥当性を自動で保証しない。"
-  ]
+    "モデルの作成・表現を支援する。設計判断、要求との整合性や実装の妥当性を自動で保証しない。",
+    "【2026-12-30公式確認】公式Archi User Guide（Version 5.12.0）でCreating a New View、Viewpoints等の目次とモデル作成・表現機能を確認。GUI実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Archi 5.12.1公式Linux版Archi-Linux64-5.12.1.tgz同梱JRE、Xvfb仮想ディスプレイ、Ubuntu 24.04 x86_64）: 公式CLI（-application com.archimatetool.commandline.app）で--help表示、--createEmptyModelによる空モデル作成、--saveModelで.archimateファイル保存（Strategy/Business/Application等のフォルダ構造を確認）、--xmlexchange.exportでOpen Exchange XML出力と検証（Validated）成功を確認した。GUIでのビュー作成・要素配置・図の編集操作は未実施のためPARTIAL。設計判断や要求との整合性の保証は対象外。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+  ],
+  "execution_record": "実測（2026-12-30、Archi 5.12.1公式Linux版Archi-Linux64-5.12.1.tgz同梱JRE、Xvfb仮想ディスプレイ、Ubuntu 24.04 x86_64）: 公式CLI（-application com.archimatetool.commandline.app）で--help表示、--createEmptyModelによる空モデル作成、--saveModelで.archimateファイル保存（Strategy/Business/Application等のフォルダ構造を確認）、--xmlexchange.exportでOpen Exchange XML出力と検証（Validated）成功を確認した。GUIでのビュー作成・要素配置・図の編集操作は未実施のためPARTIAL。設計判断や要求との整合性の保証は対象外。"
 }

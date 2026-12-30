@@ -6,15 +6,16 @@
   "capability_id": "C16.stakeholder-coordination",
   "subject": "capability-support",
   "claim": "コメント、返信、アクション項目を関係者に割り当て、議論の終了を記録する機能を提供する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.google.docs.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Use comments & action items",
-    "共有権限が必要であり、関係者間の合意成立又は未解決対立の解消は保証しない。"
+    "共有権限が必要であり、関係者間の合意成立又は未解決対立の解消は保証しない。",
+    "【2026-12-30検証】【2026-12-30公式確認】Google Docs Editors Help公式ページ（support.google.com/docs/answer/6239410）で「Use comments, action items & emoji reactions」および「Use action items／Assign an action item in a comment」（担当割当・再割当・完了）を確認。C16.stakeholder-coordinationに対応。共有権限が必要であり、関係者間の合意成立や未解決対立の解消は保証しない。実文書での実行は未検証（NOT_TESTED）。"
   ]
 }

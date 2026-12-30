@@ -6,15 +6,18 @@
   "capability_id": "C12.visualization",
   "subject": "capability-support",
   "claim": "値を棒の位置、高さ、幅に割り当て、ラベルや誤差表示を伴う棒グラフを作成できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.matplotlib.matplotlib.batch03-01"
   ],
   "tool_version": "3.11.2",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　bar、Parameters、Returns",
-    "棒グラフの描画に限定。尺度の選択や読み取りやすさ、元データの信頼性は別に評価する。"
-  ]
+    "棒グラフの描画に限定。尺度の選択や読み取りやすさ、元データの信頼性は別に評価する。",
+    "実測（2026-12-30、matplotlib 3.11.2、Python 3.12.3、公式PyPI配布）: Aggバックエンドで棒グラフを描画しPNG保存（5178 bytes）。対話表示・見た目の品質評価は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "実測（2026-12-30、matplotlib 3.11.2、Python 3.12.3、公式PyPI配布）: Aggバックエンドで棒グラフを描画しPNG保存（5178 bytes）。対話表示・見た目の品質評価は未検証。"
 }

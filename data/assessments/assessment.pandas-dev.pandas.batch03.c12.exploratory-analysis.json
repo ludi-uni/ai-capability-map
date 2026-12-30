@@ -17,10 +17,12 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "3.1.2",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　DataFrame.describe、Examples",
-    "表の記述統計に限る。欠測の影響、集団差や因果関係の解釈は自動で確定しない。"
+    "表の記述統計に限る。欠測の影響、集団差や因果関係の解釈は自動で確定しない。",
+    "実測（2026-12-30、pandas 3.1.2、Python 3.12.3、公式PyPI配布）: DataFrame.describeの平均4.667、groupby合計{'a':4,'b':10}を確認（合成小表）。欠測・大規模データ・解釈は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

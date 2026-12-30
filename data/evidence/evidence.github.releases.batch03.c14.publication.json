@@ -6,15 +6,16 @@
   "capability_id": "C14.publication",
   "subject": "capability-support",
   "claim": "GitHub release はソフトウェア、リリースノート及びバイナリへのリンクをまとめ、利用者へ配布できる。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.github.releases.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　About releases",
-    "リポジトリ権限、公開範囲、添付物の完全性及び利用者の取得は未確認。"
+    "リポジトリ権限、公開範囲、添付物の完全性及び利用者の取得は未確認。",
+    "【2026-12-30公式確認】公式GitHub DocsでReleasesがGitタグに基づきソフトウェア・リリースノート・バイナリリンクを配布用にパッケージ化する仕組みであること、閲覧はread権限・管理はwrite権限であることを確認。実行試験は未実施でNOT_TESTED。"
   ]
 }

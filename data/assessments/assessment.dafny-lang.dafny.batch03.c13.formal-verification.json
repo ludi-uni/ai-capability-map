@@ -16,11 +16,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": "4.9.1",
-  "checked_at": "2026-12-12",
+  "tool_version": "4.11.0",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　§7.1.1–7.1.2 Requires Clause、Ensures Clause",
-    "Dafnyで表現した対象と仮定に限定。未証明の条件や、記述した性質が利用目的に合うかは別途確認する。"
+    "Dafnyで表現した対象と仮定に限定。未証明の条件や、記述した性質が利用目的に合うかは別途確認する。",
+    "【2026-12-30公式確認】公式Dafny Reference Manual v4.9.1で§7.1.1 Requires Clause、§7.1.2 Ensures Clauseを含む仕様節の構成を確認。Dafny実行環境がなく検証試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Linux x86_64、公式GitHubリリースdafny-4.11.0-x64-ubuntu-22.04.zip）: ensures y>=0 かつ y==x||y==-x を持つAbsメソッドは'dafny verify'で1 verified・0 errors・exit 0、ensures y>0 に対してy:=xとする不正メソッドは事後条件を証明できない旨のエラー・1 verified/1 error・exit 4となり、証明成功と失敗の両方を正しく判定することを確認。登録版4.9.1ではなく検証時点の最新版4.11.0での実測。コード生成・大規模プログラム・検証時間の特性は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

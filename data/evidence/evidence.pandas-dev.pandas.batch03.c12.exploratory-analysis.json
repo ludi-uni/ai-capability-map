@@ -6,15 +6,18 @@
   "capability_id": "C12.exploratory-analysis",
   "subject": "capability-support",
   "claim": "数値列の件数、平均、分位点やカテゴリ列の種類数・最頻値などを要約し、列ごとの分布の探索を支援する。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.pandas-dev.pandas.batch03-01"
   ],
   "tool_version": "3.1.2",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　DataFrame.describe、Examples",
-    "表の記述統計に限る。欠測の影響、集団差や因果関係の解釈は自動で確定しない。"
-  ]
+    "表の記述統計に限る。欠測の影響、集団差や因果関係の解釈は自動で確定しない。",
+    "実測（2026-12-30、pandas 3.1.2、Python 3.12.3、公式PyPI配布）: DataFrame.describeの平均4.667、groupby合計{'a':4,'b':10}を確認（合成小表）。欠測・大規模データ・解釈は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "実測（2026-12-30、pandas 3.1.2、Python 3.12.3、公式PyPI配布）: DataFrame.describeの平均4.667、groupby合計{'a':4,'b':10}を確認（合成小表）。欠測・大規模データ・解釈は未検証。"
 }

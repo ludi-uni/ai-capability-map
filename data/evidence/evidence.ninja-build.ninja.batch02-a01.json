@@ -10,10 +10,12 @@
   "source_ids": [
     "source.ninja-build.ninja.batch02-docs"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "1.13.2",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の確認のみ。配布版の固定・実行試験なし。",
-    "用意済みのビルド定義と必要なコンパイラーなどの実行環境が前提。"
+    "用意済みのビルド定義と必要なコンパイラーなどの実行環境が前提。",
+    "【2026-12-30実測】公式GitHub配布ninja 1.13.2でcpルール実行、再実行時no work to do、入力変更後のみ再実行し出力更新を確認。実コンパイル規模の依存グラフは未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

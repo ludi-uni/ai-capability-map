@@ -16,11 +16,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "17.1.6",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Consumer testing、Provider verification",
-    "記述したやり取りの範囲が対象。未記載の操作や連携全体の業務上の正しさは判定しない。"
+    "記述したやり取りの範囲が対象。未記載の操作や連携全体の業務上の正しさは判定しない。",
+    "【2026-12-30実測】npm @pact-foundation/pact 17.1.6のPactV3でモックサーバ起動、GET /items/1が200・{id:1,name:widget}を返し、integer/stringマッチャ付き契約JSON生成を確認。Provider verificationは未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

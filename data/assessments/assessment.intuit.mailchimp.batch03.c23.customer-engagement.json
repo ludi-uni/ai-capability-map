@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Add a trigger、View stats and queue",
-    "対象プラン、連絡許可、送信設定に依存する。満足や利用継続への効果は未検証。"
+    "対象プラン、連絡許可、送信設定に依存する。満足や利用継続への効果は未検証。",
+    "【2026-12-30公式確認】公式Mailchimpヘルプでmarketing automation flowの作成、trigger追加（最大3件、プラン依存）、View stats and queueでの統計・キュー確認を確認。登録・送信を伴う実行は行わずNOT_TESTED。"
   ]
 }

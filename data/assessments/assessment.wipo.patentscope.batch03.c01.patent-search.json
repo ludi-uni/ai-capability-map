@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Search Interfaces、Families in PATENTSCOPE",
-    "参照版の説明と収録範囲に限定。現在の国別収録状況や個別の権利関係は別途確認が必要。"
+    "参照版の説明と収録範囲に限定。現在の国別収録状況や個別の権利関係は別途確認が必要。",
+    "【2026-12-30公式確認】公式ユーザーガイド（2020年5月更新）でSearch InterfacesとFamilies in PATENTSCOPE、収録範囲の説明を確認。ガイドが2020年版のため現行画面との差異がありうる点に注意。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
   ]
 }

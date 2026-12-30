@@ -6,15 +6,16 @@
   "capability_id": "C04.hypothesis-formation",
   "subject": "capability-support",
   "claim": "観察から検証可能な仮説を立て、観測・分析・結論で反復的に見直す手順を提供する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.nasa.scientific-method.batch03-01"
   ],
   "tool_version": "2018-06-06",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　The scientific method’s steps",
-    "気候科学の一般説明であり、仮説の真偽、因果関係、予測の正確さや個別の実験設計を保証しない。"
+    "気候科学の一般説明であり、仮説の真偽、因果関係、予測の正確さや個別の実験設計を保証しない。",
+    "【2026-12-30公式確認】公式ページで科学的方法の手順（仮説形成が第1段階）を確認。公開2018-06-06（更新2024-10-22）。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
   ]
 }

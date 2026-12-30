@@ -14,11 +14,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "5.3.0",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　TSV output",
-    "入力画像に合った言語データが必要。認識精度や複雑な段組みの読み順は別途検証する。"
+    "入力画像に合った言語データが必要。認識精度や複雑な段組みの読み順は別途検証する。",
+    "【2026-12-30実測】Debian配布tesseract 5.3.0+eng traineddataで生成画像2行「Hello Tesseract 12345 / Capability Scout test」を完全一致で認識、TSV信頼度約95。日本語・手書き・複雑レイアウトは未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

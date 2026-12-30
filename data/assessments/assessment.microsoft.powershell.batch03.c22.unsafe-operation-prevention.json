@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Using -WhatIf、Confirm の説明",
-    "この機能を正しく実装した処理に限定。全ての操作を自動的に止めたり、影響や権限を完全に評価したりする仕組みではない。"
+    "この機能を正しく実装した処理に限定。全ての操作を自動的に止めたり、影響や権限を完全に評価したりする仕組みではない。",
+    "【2026-12-30公式確認】公式Microsoft Learn（PowerShell 7.5）で-WhatIfが変更せずに実行内容を表示すること、-Confirmが実行前に確認を求めること、SupportsShouldProcessによる実装方法を確認。pwsh環境がなく実行試験は未実施でNOT_TESTED。"
   ]
 }

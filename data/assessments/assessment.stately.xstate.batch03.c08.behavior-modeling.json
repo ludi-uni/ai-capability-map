@@ -16,11 +16,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": "v5",
-  "checked_at": "2026-12-12",
+  "tool_version": "5.33.5",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Events and transitions、遷移先と条件の定義",
-    "離散的な状態遷移の記述に限定。未定義の事象やモデルと実際の対象との対応は別に検査する。"
+    "離散的な状態遷移の記述に限定。未定義の事象やモデルと実際の対象との対応は別に検査する。",
+    "【2026-12-30実測】npm xstate 5.33.5でidle→loading→success、RESET→FETCH→REJECT→failure、context count加算、can()による遷移可否（failureでFETCH不可/RETRY可）を確認。並行状態・invokeは未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

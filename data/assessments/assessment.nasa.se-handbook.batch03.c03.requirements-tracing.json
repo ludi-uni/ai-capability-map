@@ -15,10 +15,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "NASA/SP-2016-6105 Rev 2",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　§6.2.1.2.2–3 Requirements Management、Traceability",
-    "NASAの要求管理向けであり、未記録の関係を推定したり、変更影響の完全性や成果物の正しさを保証しない。"
+    "NASAの要求管理向けであり、未記録の関係を推定したり、変更影響の完全性や成果物の正しさを保証しない。",
+    "【2026-12-30検証】【2026-12-30公式確認】NASA公式「6.2 Requirements Management」で§6.2.1.2.2 Conduct Requirements Management（bidirectional traceabilityの維持）と§6.2.1.2.3 Conduct Expectations and Requirements Traceability（親要求へのトレース、traceability matrix）を確認。C03.requirements-tracingに対応。未記録の関係を推定したり、変更影響の完全性や成果物の正しさを保証しない。実案件への適用・実行は未検証（NOT_TESTED）。"
   ]
 }

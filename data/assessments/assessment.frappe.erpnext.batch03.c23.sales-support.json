@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Create a Quotation、Items",
-    "案件情報と提供条件の設定が必要。提案内容の承認、顧客との合意、受注の成立は別に確認する。"
+    "案件情報と提供条件の設定が必要。提案内容の承認、顧客との合意、受注の成立は別に確認する。",
+    "【2026-12-30公式確認】公式ERPNextドキュメントでQuotationがLead/Customer向けに品目・数量・価格・税・有効期限・条件を記録し、受諾後にSales Orderへ変換できることを確認。実行試験は未実施でNOT_TESTED。"
   ]
 }

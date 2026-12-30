@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Market research and competitive analysis",
-    "米国の小規模事業向けの調査手順。市場データの自動取得や個別市場の予測は含まない。"
+    "米国の小規模事業向けの調査手順。市場データの自動取得や個別市場の予測は含まない。",
+    "【2026-12-30公式確認】公式ページで事業計画のMarket analysis節（業界見通し・対象市場・競合調査）を確認。節名は現行ページではMarket analysis。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
   ]
 }

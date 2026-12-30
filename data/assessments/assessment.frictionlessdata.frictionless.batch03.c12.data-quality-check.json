@@ -16,11 +16,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "5.21.0",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Validating Data、Data Errors",
-    "入力形式や適用した規則の範囲に限る。記入内容が現実と一致するかは原資料との照合が必要。"
+    "入力形式や適用した規則の範囲に限る。記入内容が現実と一致するかは原資料との照合が必要。",
+    "実測（2026-12-30、frictionless 5.21.0、Python 3.12.3、公式PyPI配布）: 正常CSVはResource.validate()でvalid=True、列不足CSVはvalid=False（相対パスで実行、絶対パスは安全でないとして拒否された）。スキーマ指定の検証や他形式は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

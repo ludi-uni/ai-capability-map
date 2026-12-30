@@ -16,11 +16,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "2026.12.4",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　States、Actions（/api/services）での状態変更とアクションの違い",
-    "設定済みの連携と許可が必要。表現される状態の変更だけでは機器の動作を意味せず、実物の応答は別途確認する。"
+    "設定済みの連携と許可が必要。表現される状態の変更だけでは機器の動作を意味せず、実物の応答は別途確認する。",
+    "【2026-12-30公式確認】公式Home Assistant ContributorsドキュメントでREST API（/api/）のStates取得・変更とActions（/api/services）呼び出しの違い、状態変更だけでは機器を操作せず実操作はaction呼び出しであること、認証トークン必須を確認。実機・実環境での実行は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Home Assistant Core 2026.12.4公式PyPI配布、Python 3.14.11（本版は>=3.14.2必須）、Ubuntu 24.04 x86_64ローカル起動）: REST APIでonboarding状態取得→ユーザー作成（auth_code取得）→/auth/tokenでアクセストークン交換→GET /api/が'API running.'→input_boolean.test_switchの状態取得（off）→POST /api/services/input_boolean/turn_on（200）→状態がonへ変化、までを一連で確認した。実デバイス連携（実物の応答）・フロントエンド操作・多数の統合コンポーネントは未検証。状態変更が機器動作を意味するかは連携ごとに別途確認が必要。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

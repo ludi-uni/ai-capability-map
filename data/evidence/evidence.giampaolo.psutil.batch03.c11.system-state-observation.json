@@ -6,15 +6,18 @@
   "capability_id": "C11.system-state-observation",
   "subject": "capability-support",
   "claim": "PythonからCPU使用率、メモリの状態、個別プロセスの情報を取得できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.giampaolo.psutil.batch03-01"
   ],
   "tool_version": "7.2.2",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　System related functions — CPU、Memory、Processes",
-    "利用するOSと権限により取得範囲が異なる。観測した状態だけで異常や原因を判定しない。"
-  ]
+    "利用するOSと権限により取得範囲が異なる。観測した状態だけで異常や原因を判定しない。",
+    "実測（2026-12-30、psutil 7.2.2、Python 3.12.3、公式PyPI配布、Linux）: cpu_count()=4、virtual_memory().total>0、自プロセスis_running()=True。OS・権限で取得範囲が変わる点と異常判定は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "実測（2026-12-30、psutil 7.2.2、Python 3.12.3、公式PyPI配布、Linux）: cpu_count()=4、virtual_memory().total>0、自プロセスis_running()=True。OS・権限で取得範囲が変わる点と異常判定は未検証。"
 }

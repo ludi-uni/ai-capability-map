@@ -10,9 +10,11 @@
   "source_ids": [
     "source.burntsushi.ripgrep.license"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "14.1.0",
+  "checked_at": "2026-12-30",
   "conditions": [
-    "公開資料の確認のみ。対象版固定・実行試験なし。"
+    "公開資料の確認のみ。対象版固定・実行試験なし。",
+    "【2026-12-30実測】既存rg 14.1.0で2ファイル再帰検索・行番号・-c件数・--json出力（match位置6-12）・無一致exit 1を確認。大規模リポジトリ性能・バイナリ判定は未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

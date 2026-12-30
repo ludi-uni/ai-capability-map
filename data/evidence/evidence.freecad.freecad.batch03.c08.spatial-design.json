@@ -6,15 +6,18 @@
   "capability_id": "C08.spatial-design",
   "subject": "capability-support",
   "claim": "実寸の単位と数値などのパラメータを用いて形状を定義し、寸法条件に応じて設計を編集できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.freecad.freecad.batch03-01"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "26.3.0",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Made to build for the real world、A wi(l)dly parametric environment",
-    "形状や拘束条件を与える設計作業を支援する。全条件の両立、製作可能性や完成品の寸法は別に確認する。"
-  ]
+    "形状や拘束条件を与える設計作業を支援する。全条件の両立、製作可能性や完成品の寸法は別に確認する。",
+    "【2026-12-30公式確認】公式Featuresページで実世界単位での精密ソリッドモデルの作成・編集・書き出しと、パラメトリック環境（形状がプロパティや他オブジェクトに基づく）を確認。実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、FreeCAD 26.3.0公式Linux AppImageを展開しfreecadcmdで実行、Ubuntu 24.04 x86_64）: Part::Box（10×20×30）を作成しrecompute後に体積6000.0・表面積2200.0・Shape.isValid()=True、パラメータLengthを5へ変更して再計算すると体積3000.0になるパラメトリック追従を確認した。GUIでのスケッチ拘束・複雑形状・製作可能性や寸法精度の検証は未実施。最小の形状生成とパラメータ変更のみの確認である。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "実測（2026-12-30、FreeCAD 26.3.0公式Linux AppImageを展開しfreecadcmdで実行、Ubuntu 24.04 x86_64）: Part::Box（10×20×30）を作成しrecompute後に体積6000.0・表面積2200.0・Shape.isValid()=True、パラメータLengthを5へ変更して再計算すると体積3000.0になるパラメトリック追従を確認した。GUIでのスケッチ拘束・複雑形状・製作可能性や寸法精度の検証は未実施。最小の形状生成とパラメータ変更のみの確認である。"
 }

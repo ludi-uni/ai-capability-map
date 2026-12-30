@@ -17,10 +17,12 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "5.3.1",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　benchmark-compare、benchmark-compare-fail",
-    "Pythonの対象ベンチマークと比較条件の設定が必要。異なる環境の結果の比較可能性や実利用での性能は未確認。"
+    "Pythonの対象ベンチマークと比較条件の設定が必要。異なる環境の結果の比較可能性や実利用での性能は未確認。",
+    "実測（2026-12-30、pytest-benchmark 5.3.1＋pytest 9.2.0、Python 3.12.3、公式PyPI配布）: benchmarkフィクスチャでsum(range(1000))を計測し統計表を出力（mean約16.3us、環境依存）。比較・回帰判定（benchmark-compare）は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

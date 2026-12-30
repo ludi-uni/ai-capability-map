@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "2026",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Chapter 6 Shortlist appraisal／Methods of analysis",
-    "英国政府の公共投資評価向けであり、数値・貨幣換算・割引率の妥当性、採択や費用対効果の結論を保証しない。"
+    "英国政府の公共投資評価向けであり、数値・貨幣換算・割引率の妥当性、採択や費用対効果の結論を保証しない。",
+    "【2026-12-30検証】【2026-12-30公式確認】GOV.UK公式「The Green Book (2026)」で、Introduction（費用・便益・リスク評価の枠組み）とShortlist appraisal／Chapter 6（social cost-benefit analysis・social cost-effectiveness analysis）を確認。版表記2026とC05.cost-benefit-analysisに対応。英国政府の公共投資評価向けであり、数値・貨幣換算・割引率の妥当性、採択や費用対効果の結論を保証しない。実案件への適用・実行は未検証（NOT_TESTED）。"
   ]
 }

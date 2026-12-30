@@ -6,15 +6,18 @@
   "capability_id": "C20.component-integration",
   "subject": "capability-support",
   "claim": "フロー上でノードの入出力を接続し、既存の接続の間に別のノードを挿入できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.openjs.node-red.batch03-01"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "5.0.12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Wires、Splitting wires",
-    "対応するノードと入出力端子が必要。接続後のデータ解釈や業務処理の妥当性は別途検証する。"
-  ]
+    "対応するノードと入出力端子が必要。接続後のデータ解釈や業務処理の妥当性は別途検証する。",
+    "【2026-12-30公式確認】公式Node-REDドキュメントでノードのポート間をドラッグして配線すること、Splitting wiresでワイヤ途中へのノード挿入ができることを確認。実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Linux x86_64、Node.js v24.22.1、公式npm配布node-red@5.0.12）: flows.jsonにhttp in（GET /hello）→function（payload生成）→http responseのフローを定義して127.0.0.1:18881で起動し、curlで{\"hello\":\"node-red\",\"n\":42}のJSON応答と、エディタ画面のHTTP 200を確認。GUI上でのワイヤ配線操作・追加ノード・認証や永続化設定は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "実測（2026-12-30、Linux x86_64、Node.js v24.22.1、公式npm配布node-red@5.0.12）: flows.jsonにhttp in（GET /hello）→function（payload生成）→http responseのフローを定義して127.0.0.1:18881で起動し、curlで{\"hello\":\"node-red\",\"n\":42}のJSON応答と、エディタ画面のHTTP 200を確認。GUI上でのワイヤ配線操作・追加ノード・認証や永続化設定は未検証。"
 }

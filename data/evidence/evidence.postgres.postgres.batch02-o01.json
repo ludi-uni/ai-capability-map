@@ -10,10 +10,12 @@
   "source_ids": [
     "source.postgres.postgres.batch02-docs"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "15.18",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の確認のみ。配布版の固定・実行試験なし。",
-    "動作中の PostgreSQL サーバーへの接続と適切な権限が必要。"
+    "動作中の PostgreSQL サーバーへの接続と適切な権限が必要。",
+    "【2026-12-30実測】Debian配布PostgreSQL 15.18でinitdb・サーバ起動（unix socket）・CREATE TABLE・INSERT 2行・SELECT取得・server_version確認・正常停止。レプリケーション・負荷は未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

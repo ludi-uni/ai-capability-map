@@ -59,10 +59,12 @@
   },
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "2.43.0",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の確認のみ。配布版の固定・実行試験なし。",
-    "ローカルリポジトリでのコミット・ブランチ・履歴参照に限る。"
+    "ローカルリポジトリでのコミット・ブランチ・履歴参照に限る。",
+    "【2026-12-30実測】git 2.43.0、/tmp新規repoでinit・commit・branch feature・checkout往復で内容切替（feature=旧版/main=新版）・log確認。リモート同期は未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

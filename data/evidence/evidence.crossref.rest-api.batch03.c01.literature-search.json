@@ -6,15 +6,18 @@
   "capability_id": "C01.literature-search",
   "subject": "capability-support",
   "claim": "刊行期間や文献種別などで登録メタデータを絞り、候補のDOIやタイトルを取得できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.crossref.rest-api.batch03-01"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "公開API（2026-12-30確認、版表記なし）",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Use filter and query parameters、Be selective with fields",
-    "Crossref収録メタデータの探索に限定。本文の取得、索引の網羅性や採用判断は含まない。"
-  ]
+    "Crossref収録メタデータの探索に限定。本文の取得、索引の網羅性や採用判断は含まない。",
+    "【2026-12-30実測】先行実測でCrossref REST APIへの公開GETが200で応答することを確認しPASS。収録メタデータ検索の範囲に限る。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "【2026-12-30実測】先行実測でCrossref REST APIへの公開GETが200で応答することを確認しPASS。収録メタデータ検索の範囲に限る。"
 }

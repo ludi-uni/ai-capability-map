@@ -6,15 +6,16 @@
   "capability_id": "C17.policy-management",
   "subject": "capability-support",
   "claim": "リポジトリのブランチまたはタグに適用する規則セットを作成、変更、監視する機能を提供する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.github.rulesets.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　About rulesets; Managing rulesets",
-    "リポジトリ権限と対象プランに依存し、組織規則全般の版・発効・周知状態を管理できることは未検証。"
+    "リポジトリ権限と対象プランに依存し、組織規則全般の版・発効・周知状態を管理できることは未検証。",
+    "【2026-12-30公式確認】公式GitHub DocsでRulesetsがリポジトリのブランチ・タグへの操作を制御すること、プランによる利用可否（Freeは公開リポジトリ、Pro/Team/Enterprise Cloudは非公開も可）を確認。実行試験は未実施でNOT_TESTED。"
   ]
 }

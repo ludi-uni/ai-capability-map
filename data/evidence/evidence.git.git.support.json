@@ -6,13 +6,16 @@
   "capability_id": "C19.diff-retrieval",
   "subject": "capability-support",
   "claim": "git diff公式文書は作業ツリーやコミット等の差分を取得する方法を説明している。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.git.git.manual"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "2.43.0",
+  "checked_at": "2026-12-30",
   "conditions": [
-    "公開ドキュメントによる評価。実行・版固定なし。"
-  ]
+    "公開ドキュメントによる評価。実行・版固定なし。",
+    "【2026-12-30実測】git 2.43.0、/tmp repoで未コミット変更のgit diffが-unified形式で-two/+TWO/+threeを正確に表示。バイナリdiff・マージ競合表示は未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "【2026-12-30実測】git 2.43.0、/tmp repoで未コミット変更のgit diffが-unified形式で-two/+TWO/+threeを正確に表示。バイナリdiff・マージ競合表示は未測。"
 }

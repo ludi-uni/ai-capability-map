@@ -6,15 +6,18 @@
   "capability_id": "C13.integration-testing",
   "subject": "capability-support",
   "claim": "複数のAPI要求を順序付けて実行し、要求間でデータを渡してテスト結果を記録する処理を構成できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.postman.collection-runner.batch03-01"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "6.2.3",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Collection Runner の実行順序、条件分岐、テスト結果の記録",
-    "接続可能な試験環境と検査条件が必要。ここではHTTP APIを通じた連携に限定し、未試験のシステム全体には一般化しない。"
-  ]
+    "接続可能な試験環境と検査条件が必要。ここではHTTP APIを通じた連携に限定し、未試験のシステム全体には一般化しない。",
+    "【2026-12-30公式確認】公式PostmanドキュメントでCollection Runnerがコレクション内のリクエストを選択順に送信し各テスト結果を記録すること、scriptsでリクエスト間データ受け渡しや条件分岐ができることを確認。実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Postman公式CLI Newman 6.2.3をnpm導入、Node.js v24.22.1、Ubuntu 24.04 x86_64）: ローカルHTTPサーバ相手に2リクエストのコレクションを実行し、ステータス200・JSONボディ検証・コレクション変数の引き継ぎ（1件目の応答値42を2件目のクエリへ使用）を含むアサーション3件すべて成功、失敗0・exit 0、JSONレポート出力も確認した。Postman GUIのCollection Runner画面自体の操作、外部API・認証付き環境・大規模コレクションは未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "実測（2026-12-30、Postman公式CLI Newman 6.2.3をnpm導入、Node.js v24.22.1、Ubuntu 24.04 x86_64）: ローカルHTTPサーバ相手に2リクエストのコレクションを実行し、ステータス200・JSONボディ検証・コレクション変数の引き継ぎ（1件目の応答値42を2件目のクエリへ使用）を含むアサーション3件すべて成功、失敗0・exit 0、JSONレポート出力も確認した。Postman GUIのCollection Runner画面自体の操作、外部API・認証付き環境・大規模コレクションは未検証。"
 }

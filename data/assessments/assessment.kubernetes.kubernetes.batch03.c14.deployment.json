@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "v1.37",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Deployments / Use Case",
-    "Kubernetes クラスタ、権限、イメージ及び個別ワークロードの成功は未確認。"
+    "Kubernetes クラスタ、権限、イメージ及び個別ワークロードの成功は未確認。",
+    "【2026-12-30確認のみ】公式kubectl v1.37.0クライアント取得・version確認。クラスタが無くDeployment dry-runもAPIサーバ接続不可で、デプロイ実行は未検証のためE2・NOT_TESTED。"
   ]
 }

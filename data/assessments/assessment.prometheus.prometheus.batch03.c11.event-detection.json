@@ -16,11 +16,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "3.17.0",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Defining alerting rules、for・keep_firing_for",
-    "指標の収集と判定式の設定が必要。発生原因の特定や通知の到達確認は対象外。"
+    "指標の収集と判定式の設定が必要。発生原因の特定や通知の到達確認は対象外。",
+    "【2026-12-30実測】公式GitHub配布3.17.0でpromtool check config/rules成功、自己scrapeでup=1取得、アラートルールvector(1)>0がfiring状態になることをAPIで確認。Alertmanager通知到達は未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

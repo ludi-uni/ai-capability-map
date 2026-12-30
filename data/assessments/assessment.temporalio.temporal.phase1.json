@@ -51,9 +51,11 @@
   },
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "1.33.0",
+  "checked_at": "2026-12-30",
   "conditions": [
-    "公開資料の確認のみ。対象版固定・実行試験なし。"
+    "公開資料の確認のみ。対象版固定・実行試験なし。",
+    "【2026-12-30公式確認】公式TemporalドキュメントでDurable ExecutionがEvent Historyに各ステップを記録し、Worker停止時は別Workerが再生して停止地点から継続すること、完了済みステップは再実行されないことを確認。実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Temporal公式CLI 1.11.0同梱Server 1.33.0のstart-dev＋公式Python SDK temporalio 1.38.0、Python 3.12.3、Ubuntu 24.04 x86_64）: シグナル待ちで停止するワークフローを開始し、シグナル前はstatus=RUNNING（1）で待機、resumeシグナル送信後にアクティビティが実行され結果'hello batchD'で完了することを確認した（pause-resume相当）。サーバ再起動をまたぐ耐久性・本番クラスタ構成・リトライ/タイムアウト等の詳細挙動は未検証。devサーバ（SQLite）での最小確認である。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

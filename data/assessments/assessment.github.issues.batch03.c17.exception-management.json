@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Metadata on issues、Efficient communication",
-    "Issueとして登録した事象の追跡に限定。規則上の例外を自動検知したり、例外承認や解決を保証したりする機能とは区別する。"
+    "Issueとして登録した事象の追跡に限定。規則上の例外を自動検知したり、例外承認や解決を保証したりする機能とは区別する。",
+    "【2026-12-30公式確認】公式GitHub DocsでIssuesがバグ・機能・タスク等を計画・議論・追跡する仕組みであること、issue types・labels・milestones等のメタデータ付与と担当者割当を確認。実行試験は未実施でNOT_TESTED。"
   ]
 }

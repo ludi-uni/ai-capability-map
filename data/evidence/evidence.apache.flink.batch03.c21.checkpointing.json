@@ -6,15 +6,18 @@
   "capability_id": "C21.checkpointing",
   "subject": "capability-support",
   "claim": "処理状態と入力ストリーム上の位置をチェックポイントから復元できるように保存する。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.apache.flink.batch03-01"
   ],
-  "tool_version": "2.1.1",
-  "checked_at": "2026-12-12",
+  "tool_version": "2.3.1",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Checkpointing、Prerequisites",
-    "再読込可能な入力と状態の保存先が必要。外部出力を含む重複防止の成否は構成ごとに確認する。"
-  ]
+    "再読込可能な入力と状態の保存先が必要。外部出力を含む重複防止の成否は構成ごとに確認する。",
+    "【2026-12-30公式確認】Flink 2.1公式ドキュメントでcheckpointingが状態とストリーム位置を回復し障害なし実行と同じセマンティクスを与えること、前提として再読込可能な永続ソースと状態保存先が必要なことを確認。Java環境がなく実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Apache Flink 2.3.1公式バイナリflink-2.3.1-bin-scala_2.12.tgz、Temurin JDK 21.0.13.1、Ubuntu 24.04 x86_64ローカル実行環境）: enableCheckpointing(3000ms, EXACTLY_ONCE)＋filesystemチェックポイントストレージ（state.checkpoints.dir）でfromSequence→keyBy→sumの長時間ジョブを40秒実行し、合計6772まで処理する間にchk-12/_metadataを含むチェックポイントが生成されることを確認した。スタンドアロンクラスタ（JobManager/TaskManager分離）ではTaskManagerがResourceManagerへ接続できず（Pekko association failed）クラスタ構成での検証は未実施。チェックポイントからの復旧（failover/restore）・exactly-onceの外部出力整合・大規模状態は未検証のためPARTIAL。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+  ],
+  "execution_record": "実測（2026-12-30、Apache Flink 2.3.1公式バイナリflink-2.3.1-bin-scala_2.12.tgz、Temurin JDK 21.0.13.1、Ubuntu 24.04 x86_64ローカル実行環境）: enableCheckpointing(3000ms, EXACTLY_ONCE)＋filesystemチェックポイントストレージ（state.checkpoints.dir）でfromSequence→keyBy→sumの長時間ジョブを40秒実行し、合計6772まで処理する間にchk-12/_metadataを含むチェックポイントが生成されることを確認した。スタンドアロンクラスタ（JobManager/TaskManager分離）ではTaskManagerがResourceManagerへ接続できず（Pekko association failed）クラスタ構成での検証は未実施。チェックポイントからの復旧（failover/restore）・exactly-onceの外部出力整合・大規模状態は未検証のためPARTIAL。"
 }

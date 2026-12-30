@@ -6,15 +6,18 @@
   "capability_id": "C12.numerical-computation",
   "subject": "capability-support",
   "claim": "条件を満たす区間で一変数関数の根を数値的に求め、許容誤差や反復上限を指定して収束情報を取得できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.scipy.scipy.batch03-01"
   ],
-  "tool_version": "1.18.0",
-  "checked_at": "2026-12-12",
+  "tool_version": "1.18.1",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Parameters、Returns、Notes",
-    "連続性と区間端での符号など、手法の適用条件を満たす場合に限定。全ての根の探索は含まない。"
-  ]
+    "連続性と区間端での符号など、手法の適用条件を満たす場合に限定。全ての根の探索は含まない。",
+    "実測（2026-12-30、scipy 1.18.1、Python 3.12.3、公式PyPI配布）: brentqで√2=1.4142135624、ttest_indでp=0.0213（合成小データ）。適用条件の判定や解釈は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "実測（2026-12-30、scipy 1.18.1、Python 3.12.3、公式PyPI配布）: brentqで√2=1.4142135624、ttest_indでp=0.0213（合成小データ）。適用条件の判定や解釈は未検証。"
 }

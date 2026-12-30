@@ -15,10 +15,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Send a comment to a specific person",
-    "相手の通知受領や理解は別途確認が必要であり、送信対象の適切性は保証しない。"
+    "相手の通知受領や理解は別途確認が必要であり、送信対象の適切性は保証しない。",
+    "【2026-12-30検証】【2026-12-30公式確認】Google Docs Editors Help公式ページ（support.google.com/docs/answer/6239410）で「Send a comment to a specific person」（@指定で相手にメール通知）を確認。C16.communicationに対応。相手の通知受領や理解は別途確認が必要であり、送信対象の適切性は保証しない。実文書での実行は未検証（NOT_TESTED）。"
   ]
 }

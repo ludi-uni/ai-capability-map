@@ -15,10 +15,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "NASA/SP-2016-6105 Rev 2",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　§4.3 Logical Decomposition",
-    "システム工学の論理分解と導出要求の検証を扱う。分解の完全性や最終設計の妥当性を自動で保証しない。"
+    "システム工学の論理分解と導出要求の検証を扱う。分解の完全性や最終設計の妥当性を自動で保証しない。",
+    "【2026-12-30検証】【2026-12-30公式確認】NASA公式PDF「NASA Systems Engineering Handbook」（NASA SP-2016-6105 Rev2）で§4.3 Logical Decomposition（論理分解プロセスと導出要求、成果物の捕捉）を確認。C08.functional-decompositionに対応。分解の完全性や最終設計の妥当性を自動で保証しない。実案件への適用・実行は未検証（NOT_TESTED）。"
   ]
 }

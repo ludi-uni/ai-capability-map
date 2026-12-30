@@ -6,15 +6,18 @@
   "capability_id": "C12.prediction-causal-analysis",
   "subject": "capability-support",
   "claim": "説明変数と目的変数から回帰モデルを学習し、新たな入力に対する数値を予測できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.scikit-learn.scikit-learn.batch03-03"
   ],
   "tool_version": "1.10.0",
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　fit、predict",
-    "予測の部分だけを支援する。要因に介入した場合の因果効果を示すものではなく、予測誤差は別途評価する。"
-  ]
+    "予測の部分だけを支援する。要因に介入した場合の因果効果を示すものではなく、予測誤差は別途評価する。",
+    "【2026-12-30検証】【2026-12-30実測】公式PyPI配布scikit-learn 1.10.0（Python 3.12.3 venv）でRandomForestRegressor（n_estimators=200、random_state=42）を合成データ300件（y=3*x1-2*x2+0.5*x3+ノイズ0.1、学習225件／テスト75件）で学習し、テストR2=0.966、MAE=0.436、特徴量重要度は真の係数の大きさ順（x1>x2>x3）となり、同seed再学習で予測が一致することも確認した。これは予測性能の確認であり、因果効果の同定・推定は未検証（RandomForest単体では因果関係は示せない）。実データ、ハイパーパラメータ探索、分布シフト下の性能も未検証。環境はLinux x86_64。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "【2026-12-30実測】公式PyPI配布scikit-learn 1.10.0（Python 3.12.3 venv）でRandomForestRegressor（n_estimators=200、random_state=42）を合成データ300件（y=3*x1-2*x2+0.5*x3+ノイズ0.1、学習225件／テスト75件）で学習し、テストR2=0.966、MAE=0.436、特徴量重要度は真の係数の大きさ順（x1>x2>x3）となり、同seed再学習で予測が一致することも確認した。これは予測性能の確認であり、因果効果の同定・推定は未検証（RandomForest単体では因果関係は示せない）。実データ、ハイパーパラメータ探索、分布シフト下の性能も未検証。環境はLinux x86_64。"
 }

@@ -52,10 +52,12 @@
   },
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
-  "checked_at": "2026-12-02",
+  "tool_version": "2.43.0",
+  "checked_at": "2026-12-30",
   "conditions": [
-    "公開ドキュメントによる評価。実行・版固定なし。"
+    "公開ドキュメントによる評価。実行・版固定なし。",
+    "【2026-12-30実測】git 2.43.0、/tmp repoで未コミット変更のgit diffが-unified形式で-two/+TWO/+threeを正確に表示。バイナリdiff・マージ競合表示は未測。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ],
   "support_evidence_ids": [
     "evidence.git.git.support"

@@ -6,15 +6,16 @@
   "capability_id": "C04.value-proposition",
   "subject": "capability-support",
   "claim": "顧客が達成したいこと、支障、求める便益と、提供内容の対応を整理するキャンバスを紹介する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.strategyzer.value-proposition-canvas.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Value Proposition Canvas overview",
-    "提案を構成するための枠組みの参照に限定。需要の実証や製品の購入、別売の教材の利用は含まない。"
+    "提案を構成するための枠組みの参照に限定。需要の実証や製品の購入、別売の教材の利用は含まない。",
+    "【2026-12-30公式確認】公式ページでValue Proposition Canvasの概要（顧客ジョブ・ペイン・ゲインと提供価値の対応）を確認。詳細なplaybookは有料、テンプレートは無料配布と明示。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
   ]
 }

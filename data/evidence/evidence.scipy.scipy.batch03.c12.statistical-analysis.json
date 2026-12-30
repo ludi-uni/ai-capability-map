@@ -6,15 +6,18 @@
   "capability_id": "C12.statistical-analysis",
   "subject": "capability-support",
   "claim": "独立な二標本の平均を比較する検定で、分散に関する仮定などを指定し、統計量とp値を得られる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.scipy.scipy.batch03-02"
   ],
-  "tool_version": "1.18.0",
-  "checked_at": "2026-12-12",
+  "tool_version": "1.18.1",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Parameters、Returns、Notes",
-    "二標本の比較に限定。独立性などの前提や検定結果の解釈は別に確認する。"
-  ]
+    "二標本の比較に限定。独立性などの前提や検定結果の解釈は別に確認する。",
+    "【2026-12-30検証】【2026-12-30実測】公式PyPI配布SciPy 1.18.1（Python 3.12.3 venv）でttest_indを実行：平均5.05の群（n=6）と平均4.35の群（n=6）でt=6.481、p=7.07e-05、df=10となり、同一標本同士ではt=0・p=1.0となることも確認した。合成小標本のみで、正規性・等分散などの前提確認、多重比較補正、ttest以外の統計手法は未検証。環境はLinux x86_64。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "【2026-12-30実測】公式PyPI配布SciPy 1.18.1（Python 3.12.3 venv）でttest_indを実行：平均5.05の群（n=6）と平均4.35の群（n=6）でt=6.481、p=7.07e-05、df=10となり、同一標本同士ではt=0・p=1.0となることも確認した。合成小標本のみで、正規性・等分散などの前提確認、多重比較補正、ttest以外の統計手法は未検証。環境はLinux x86_64。"
 }

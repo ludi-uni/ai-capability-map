@@ -6,15 +6,16 @@
   "capability_id": "C11.physical-measurement",
   "subject": "capability-support",
   "claim": "基板上のプロセッサに内蔵した温度センサーから温度を取得し、周囲の温度を推定する教材例を提供する。",
-  "level": "E1",
+  "level": "E2",
   "source_ids": [
     "source.microbit.microbit.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-12",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Temperature sensor",
-    "対象機器と読み取り処理が必要。プロセッサの温度に基づく近似で、校正済みの室温測定を保証しない。"
+    "対象機器と読み取り処理が必要。プロセッサの温度に基づく近似で、校正済みの室温測定を保証しない。",
+    "【2026-12-30公式確認】公式micro:bitページで温度センサーがプロセッサ内部にあり気温の近似を与えること、加速度・光・コンパス等の内蔵センサーを確認。実機測定は未実施でNOT_TESTED。"
   ]
 }

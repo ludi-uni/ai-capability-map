@@ -6,15 +6,18 @@
   "capability_id": "C11.speech-recognition",
   "subject": "capability-support",
   "claim": "音声ファイルを入力として、コマンドラインやPythonから発話の書き起こしを取得できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.openai.whisper.batch03-01"
   ],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "20250625",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Command-line usage、Python usage",
-    "対応するモデルと音声処理環境が必要。言語別の精度、話者分離やリアルタイム性能は未確認。"
-  ]
+    "対応するモデルと音声処理環境が必要。言語別の精度、話者分離やリアルタイム性能は未確認。",
+    "【2026-12-30確認のみ】PyPI公式openai-whisper最新20250625（MIT、依存にtorch/triton等）を確認。本環境にtorchが無く導入・モデル取得・音声認識実行は未実施のためE2・NOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Linux x86_64、Python 3.12.3、公式PyPI配布openai-whisper==20250625、torch 2.16.0+cpu、ffmpeg有り）: tinyモデル（72.1MB）を取得し、公式リポジトリのサンプル音声tests/jfk.flac（英語約11秒）をCPU・fp16無効で文字起こしした結果、'And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.'と正しく出力された。依存のtritonは未導入（--no-deps導入＋numba/tiktoken等を個別導入、numpyはnumba互換のため2.6未満に固定）。日本語・他モデル・長尺音声・話者分離・リアルタイム性能は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "実測（2026-12-30、Linux x86_64、Python 3.12.3、公式PyPI配布openai-whisper==20250625、torch 2.16.0+cpu、ffmpeg有り）: tinyモデル（72.1MB）を取得し、公式リポジトリのサンプル音声tests/jfk.flac（英語約11秒）をCPU・fp16無効で文字起こしした結果、'And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country.'と正しく出力された。依存のtritonは未導入（--no-deps導入＋numba/tiktoken等を個別導入、numpyはnumba互換のため2.6未満に固定）。日本語・他モデル・長尺音声・話者分離・リアルタイム性能は未検証。"
 }

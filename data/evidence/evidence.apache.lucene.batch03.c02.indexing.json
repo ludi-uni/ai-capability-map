@@ -6,15 +6,18 @@
   "capability_id": "C02.indexing",
   "subject": "capability-support",
   "claim": "文書を索引に追加し、対象を指定して更新・削除できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.apache.lucene.batch03-01"
   ],
-  "tool_version": "9.12.1",
-  "checked_at": "2026-12-12",
+  "tool_version": "10.6.1",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　IndexWriter クラス説明、addDocument・updateDocument・deleteDocuments",
-    "文書と索引対象の項目を準備する必要がある。更新の検索側への反映時期や検索品質は別の確認対象。"
-  ]
+    "文書と索引対象の項目を準備する必要がある。更新の検索側への反映時期や検索品質は別の確認対象。",
+    "【2026-12-30確認】先行確認でLucene 10.6.1を確認。Java環境がないためIndexWriter等の実行試験は未実施でNOT_TESTED。版表記を10.6.1へ更新。 【2026-12-30検証】実測（2026-12-30、Linux x86_64、Maven Central公式配布lucene-core/analysis-common 10.6.1、Temurin JDK 21.0.13.1でコンパイル・実行）: ByteBuffersDirectoryへWhitespaceAnalyzerで文書2件（'crab cream croquette tasty'と'plain rice bowl'）をIndexWriterで索引・commitし、TermQuery(body=croquette)でtotalHits=1・該当文書とスコア取得、存在しない語sushiではtotalHits=0を確認。登録版9.12.1ではなく検証時点の最新版10.6.1での実測。永続ディレクトリ・更新/削除・日本語解析・検索品質や大規模索引は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "実測（2026-12-30、Linux x86_64、Maven Central公式配布lucene-core/analysis-common 10.6.1、Temurin JDK 21.0.13.1でコンパイル・実行）: ByteBuffersDirectoryへWhitespaceAnalyzerで文書2件（'crab cream croquette tasty'と'plain rice bowl'）をIndexWriterで索引・commitし、TermQuery(body=croquette)でtotalHits=1・該当文書とスコア取得、存在しない語sushiではtotalHits=0を確認。登録版9.12.1ではなく検証時点の最新版10.6.1での実測。永続ディレクトリ・更新/削除・日本語解析・検索品質や大規模索引は未検証。"
 }

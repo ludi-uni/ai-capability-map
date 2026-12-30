@@ -16,11 +16,13 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
-  "checked_at": "2026-12-12",
+  "tool_version": "6.1.0",
+  "checked_at": "2026-12-30",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Adding RDF to a repository、ステートメントの取得・削除例",
-    "識別子、関係の語彙と根拠は利用側で指定する。関係の妥当性や同名概念の識別は別途確認する。"
+    "識別子、関係の語彙と根拠は利用側で指定する。関係の妥当性や同名概念の識別は別途確認する。",
+    "【2026-12-30確認】先行確認でRDF4J 6.1.0（Java 25+要求）を確認。Java環境がないためRepository操作の実行試験は未実施でNOT_TESTED。版表記を6.1.0へ更新。 【2026-12-30検証】実測（2026-12-30、Eclipse RDF4J 6.1.0公式SDKのConsole、Temurin JRE 25.0.5.1（6.1.0はJava 25必須でJava 21ではUnsupportedClassVersionError）、Ubuntu 24.04 x86_64）: メモリリポジトリbatchdを作成し、Turtleファイル（ex:alice ex:knows ex:bob等2トリプル）をloadして投入、SPARQL SELECTでalice→bobの1件が返ることを確認した。Java API経由のプログラム利用・永続化ストア・推論・大規模データは未検証。識別子や語彙の妥当性は利用側の指定に依存する。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

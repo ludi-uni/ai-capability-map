@@ -50,8 +50,9 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "RFC 9110 (2022)",
-  "checked_at": "2026-12-02",
+  "checked_at": "2026-12-30",
   "conditions": [
-    "公開資料の参照による評価。実行試験なし。"
+    "公開資料の参照による評価。実行試験なし。",
+    "【2026-12-30公式確認】公式RFCでRFC 9110（2022年6月、Standards Track、HTTPセマンティクス定義）を確認。版一致。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
   ]
 }
