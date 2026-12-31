@@ -16,13 +16,15 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
+  "tool_version": "gh 2.102.0",
   "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　About releases",
     "リポジトリ権限、公開範囲、添付物の完全性及び利用者の取得は未確認。",
     "【2026-12-30公式確認】公式GitHub DocsでReleasesがGitタグに基づきソフトウェア・リリースノート・バイナリリンクを配布用にパッケージ化する仕組みであること、閲覧はread権限・管理はwrite権限であることを確認。実行試験は未実施でNOT_TESTED。",
-    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。",
+    "【2026-12-31実測（2026-12-31、Linux x86_64、公式gh CLI 2.102.0をGH_HOST=127.0.0.1のローカルHTTPSモック（GitHub Enterprise形式 /api/v3・/api/graphql）相手に実行、外部送信なし）: gh release listがGraphQL（Release型イントロスペクション＋RepositoryReleaseListクエリ）でv1.2.0をLatestとして表示し、REST releases一覧でもtag・draft=false・添付資産1件を解析。実GitHubでのリリース作成・公開・添付物配布は未検証（読み取り面のみ）のためPARTIAL。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
   ]
 }

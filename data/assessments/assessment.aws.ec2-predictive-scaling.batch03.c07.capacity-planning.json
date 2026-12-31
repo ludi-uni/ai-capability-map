@@ -16,13 +16,15 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
+  "tool_version": "botocore 1.45.11 (Auto Scaling API 2011-01-01)",
   "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　メトリクスの分析と forecast only モード",
     "対象はEC2 Auto Scalingグループ。履歴と予測に適した負荷指標が必要で、未知の需要変化やサービス水準の維持は別途評価する。",
     "【2026-12-30公式確認】公式ガイドで予測スケーリングがCloudWatchメトリクス（最低24時間、過去最大14日分析）から48時間先までの時間別容量予測を生成し、forecast onlyモードで評価できることを確認。AWS実行は行わずNOT_TESTED。",
-    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。",
+    "【2026-12-31実測（2026-12-31、Linux x86_64、AWS公式SDK botocore 1.45.11をPyPIから取得、ダミー認証情報、botocore StubberでHTTP送信前に遮断）: PutScalingPolicy（PolicyType=PredictiveScaling、ASGCPUUtilization目標50、Mode=ForecastOnly、SchedulingBufferTime=300、HonorMaxCapacity）とGetPredictiveScalingForecast（48時間窓、LoadForecast/CapacityForecast解析）のリクエスト構築と応答解析を確認。Mode列挙はForecastAndScale/ForecastOnlyのみ。実CloudWatch履歴からの予測生成・精度・実スケーリングは未検証のためPARTIAL。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
   ]
 }

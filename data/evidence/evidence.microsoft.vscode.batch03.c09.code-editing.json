@@ -11,13 +11,14 @@
     "source.microsoft.vscode.batch03-01"
   ],
   "tool_version": "1.151.1",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Find and replace、Advanced find and replace options",
     "ソース編集の一部が対象。仕様からのコード自動生成、実行結果、変更が意図どおりかの確認は含まない。",
     "【2026-12-30公式確認】公式VS CodeドキュメントでFind and replaceとAdvanced find and replace options（Match Case・Whole Word・Regular Expression等）を確認。実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Visual Studio Code 1.151.1公式Linux x64 tarball、Ubuntu 24.04 x86_64）: code CLIで--version（1.151.1、コミット5333c1dd…、x64）と--list-extensions（空、exit 0）を確認し、Xvfb仮想ディスプレイ上でサンプルファイルを開くGUI起動を試みてuser-data-dir配下にCache等の初期化データが生成されることを確認した。GUI上でのテキスト編集・検索置換・拡張機能導入等の実操作は未実施のためPARTIAL。コード生成や変更の意図適合は対象外。",
-    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+    "【2026-12-31検証】実測（2026-12-31、Visual Studio Code 1.151.1公式Linux x64 tarball、Ubuntu 24.04 x86_64、Xvfb仮想ディスプレイ＋XTest合成入力、サインインはスキップ）: code CLIで--version（1.151.1、コミット5333c1dd678257d8b3d71cbd683e0923ad2d3d0d、x64）と、ローカル作成VSIXの--install-extension成功・--list-extensions --show-versionsでscout.scout-test@0.0.1表示を確認した。GUIでsample.txt（hello scout／HELLO scout／hello world）を開きCtrl+HのFind/ReplaceでMatch Case有効時にhelloが2件に絞られることを確認し、goodbyeへReplace Allして保存、ファイルがgoodbye scout／HELLO scout／goodbye worldになったことを確認した。拡張はonStartupFinishedで起動しvscodeVersion=1.151.1のマーカーを書き出した。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ],
-  "execution_record": "実測（2026-12-30、Visual Studio Code 1.151.1公式Linux x64 tarball、Ubuntu 24.04 x86_64）: code CLIで--version（1.151.1、コミット5333c1dd…、x64）と--list-extensions（空、exit 0）を確認し、Xvfb仮想ディスプレイ上でサンプルファイルを開くGUI起動を試みてuser-data-dir配下にCache等の初期化データが生成されることを確認した。GUI上でのテキスト編集・検索置換・拡張機能導入等の実操作は未実施のためPARTIAL。コード生成や変更の意図適合は対象外。"
+  "execution_record": "実測（2026-12-31、Visual Studio Code 1.151.1公式Linux x64 tarball、Ubuntu 24.04 x86_64、Xvfb仮想ディスプレイ＋XTest合成入力、サインインはスキップ）: code CLIで--version（1.151.1、コミット5333c1dd678257d8b3d71cbd683e0923ad2d3d0d、x64）と、ローカル作成VSIXの--install-extension成功・--list-extensions --show-versionsでscout.scout-test@0.0.1表示を確認した。GUIでsample.txt（hello scout／HELLO scout／hello world）を開きCtrl+HのFind/ReplaceでMatch Case有効時にhelloが2件に絞られることを確認し、goodbyeへReplace Allして保存、ファイルがgoodbye scout／HELLO scout／goodbye worldになったことを確認した。拡張はonStartupFinishedで起動しvscodeVersion=1.151.1のマーカーを書き出した。"
 }

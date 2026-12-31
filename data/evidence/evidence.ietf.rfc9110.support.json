@@ -6,15 +6,18 @@
   "capability_id": "C20.protocol-connection",
   "subject": "capability-support",
   "claim": "HTTPの共通セマンティクス、要求・応答、メソッド等の仕様を提供し、HTTP接続の設計・実装に必要な知識を補う。接続を実行するものではない。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.ietf.rfc9110.reference"
   ],
-  "tool_version": "RFC 9110 (2022)",
+  "tool_version": "RFC 9110 (2022) / curl 8.5.0 + Python 3.12.3",
   "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の参照による評価。実行試験なし。",
     "【2026-12-30公式確認】公式RFCでRFC 9110（2022年6月、Standards Track、HTTPセマンティクス定義）を確認。版一致。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。",
-    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
-  ]
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。",
+    "【2026-12-31実測】RFC自体は実行物でないため、独立実装同士（curl 8.5.0クライアントとPython 3.12.3標準http.server、127.0.0.1ローカル、HTTP/1.1）でセマンティクスを実行確認し7項目全て合格: GET 200＋Content-Length/Content-Type/Last-Modifiedと本文一致、HEAD 200で同一メタデータ・本文なし、If-Modified-Since一致で304・本文なし、古いIf-Modified-Sinceで200全文、欠落資源で404、静的ハンドラ未対応POSTで501。Range・ETag・認証・キャッシュ制御の全網羅やHTTP/2・HTTP/3は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "RFC自体は実行物でないため、独立実装同士（curl 8.5.0クライアントとPython 3.12.3標準http.server、127.0.0.1ローカル、HTTP/1.1）でセマンティクスを実行確認し7項目全て合格: GET 200＋Content-Length/Content-Type/Last-Modifiedと本文一致、HEAD 200で同一メタデータ・本文なし、If-Modified-Since一致で304・本文なし、古いIf-Modified-Sinceで200全文、欠落資源で404、静的ハンドラ未対応POSTで501。Range・ETag・認証・キャッシュ制御の全網羅やHTTP/2・HTTP/3は未検証。"
 }

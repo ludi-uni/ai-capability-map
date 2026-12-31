@@ -16,13 +16,15 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
+  "tool_version": ".NET 10.0.14",
   "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Cancellation in Managed Threads",
     "停止要求の通知に限定。受け取り側の協調が必要で、要求の受理や停止完了の確認、既存の副作用の取消しは別に扱う。",
     "【2026-12-30確認】先行確認済み。dotnet環境がないためCancellationToken等の実行試験は未実施でNOT_TESTED。",
-    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。",
+    "【2026-12-31実測】公式.NET SDK 10.0.114（builds.dotnet.microsoft.com、runtime 10.0.14）でC#プログラムをRoslyn 5.0.0でコンパイル・実行しALL_PASS（exit 0）。Cancel()後、協調キャンセルするTaskがOperationCanceledExceptionで終了し、Status WaitingForActivation→Canceled、IsCanceled=Trueを確認。環境はLinux x86_64。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

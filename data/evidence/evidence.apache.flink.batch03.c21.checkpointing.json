@@ -11,13 +11,14 @@
     "source.apache.flink.batch03-01"
   ],
   "tool_version": "2.3.1",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Checkpointing、Prerequisites",
     "再読込可能な入力と状態の保存先が必要。外部出力を含む重複防止の成否は構成ごとに確認する。",
     "【2026-12-30公式確認】Flink 2.1公式ドキュメントでcheckpointingが状態とストリーム位置を回復し障害なし実行と同じセマンティクスを与えること、前提として再読込可能な永続ソースと状態保存先が必要なことを確認。Java環境がなく実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Apache Flink 2.3.1公式バイナリflink-2.3.1-bin-scala_2.12.tgz、Temurin JDK 21.0.13.1、Ubuntu 24.04 x86_64ローカル実行環境）: enableCheckpointing(3000ms, EXACTLY_ONCE)＋filesystemチェックポイントストレージ（state.checkpoints.dir）でfromSequence→keyBy→sumの長時間ジョブを40秒実行し、合計6772まで処理する間にchk-12/_metadataを含むチェックポイントが生成されることを確認した。スタンドアロンクラスタ（JobManager/TaskManager分離）ではTaskManagerがResourceManagerへ接続できず（Pekko association failed）クラスタ構成での検証は未実施。チェックポイントからの復旧（failover/restore）・exactly-onceの外部出力整合・大規模状態は未検証のためPARTIAL。",
-    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+    "【2026-12-31検証】実測（公式バイナリ2.3.1、Temurin JDK 21.0.13.1）: bind/address/hostをIPv6ループバック（ip6-localhost）に設定したスタンドアロンクラスタでJobManager/TaskManager分離起動に成功（REST overviewでtaskmanagers=1）。enableCheckpointing(1000ms, EXACTLY_ONCE)のfromSequence→keyBy→reduce（累積和）ジョブを投入しchk-11までのチェックポイント生成を確認、stop-with-savepointで停止（出力307件、最終値47278=1..307の和と一致）後、savepointから復元して再投入すると次出力が47586（+308）、47895（+309）と正確に継続し、最終545件・148785=1..545の和と完全一致、復元後ジョブでもchk-30まで生成を確認。障害時の自動failover・外部シンクのexactly-once整合・大規模状態は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ],
-  "execution_record": "実測（2026-12-30、Apache Flink 2.3.1公式バイナリflink-2.3.1-bin-scala_2.12.tgz、Temurin JDK 21.0.13.1、Ubuntu 24.04 x86_64ローカル実行環境）: enableCheckpointing(3000ms, EXACTLY_ONCE)＋filesystemチェックポイントストレージ（state.checkpoints.dir）でfromSequence→keyBy→sumの長時間ジョブを40秒実行し、合計6772まで処理する間にchk-12/_metadataを含むチェックポイントが生成されることを確認した。スタンドアロンクラスタ（JobManager/TaskManager分離）ではTaskManagerがResourceManagerへ接続できず（Pekko association failed）クラスタ構成での検証は未実施。チェックポイントからの復旧（failover/restore）・exactly-onceの外部出力整合・大規模状態は未検証のためPARTIAL。"
+  "execution_record": "実測（公式バイナリ2.3.1、Temurin JDK 21.0.13.1）: bind/address/hostをIPv6ループバック（ip6-localhost）に設定したスタンドアロンクラスタでJobManager/TaskManager分離起動に成功（REST overviewでtaskmanagers=1）。enableCheckpointing(1000ms, EXACTLY_ONCE)のfromSequence→keyBy→reduce（累積和）ジョブを投入しchk-11までのチェックポイント生成を確認、stop-with-savepointで停止（出力307件、最終値47278=1..307の和と一致）後、savepointから復元して再投入すると次出力が47586（+308）、47895（+309）と正確に継続し、最終545件・148785=1..545の和と完全一致、復元後ジョブでもchk-30まで生成を確認。障害時の自動failover・外部シンクのexactly-once整合・大規模状態は未検証。"
 }

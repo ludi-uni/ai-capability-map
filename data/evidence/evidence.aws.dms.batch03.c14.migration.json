@@ -6,17 +6,20 @@
   "capability_id": "C14.migration",
   "subject": "capability-support",
   "claim": "対象のテーブルやスキーマを選び、データの一括移行や移行中の変更の反映を構成できる。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.aws.dms.batch03-01"
   ],
-  "tool_version": null,
+  "tool_version": "botocore 1.45.11 (DMS API 2016-01-01)",
   "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　移行タスクの種類、Full load と CDC",
     "対応する移行元と移行先、アクセス権、タスク設定が必要。移行後の全データの一致やシステム全体の切替は別途確認する。",
     "【2026-12-30公式確認】公式DMSガイドでタスクの3フェーズ（Full load、cached changes適用、CDCによるongoing replication）とsource/target endpoint・replication instanceの前提を確認。AWS実行は行わずNOT_TESTED。",
-    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
-  ]
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。",
+    "【2026-12-31実測（2026-12-31、Linux x86_64、AWS公式SDK botocore 1.45.11をPyPIから取得、ダミー認証情報、botocore StubberでHTTP送信前に遮断）: CreateReplicationTask（MigrationType=full-load-and-cdc、source/target endpoint・replication instance・TableMappingsのselectionルール指定）のリクエスト構築と応答（MigrationType・Status）解析を確認。MigrationType列挙はfull-load/cdc/full-load-and-cdcのみで、不正な型・必須欠落はオフラインのモデル検証でParamValidationError。実AWSでのFull load・CDC移行、データ一致、切替は未検証のためPARTIAL。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+  ],
+  "execution_record": "実測（2026-12-31、Linux x86_64、AWS公式SDK botocore 1.45.11をPyPIから取得、ダミー認証情報、botocore StubberでHTTP送信前に遮断）: CreateReplicationTask（MigrationType=full-load-and-cdc、source/target endpoint・replication instance・TableMappingsのselectionルール指定）のリクエスト構築と応答（MigrationType・Status）解析を確認。MigrationType列挙はfull-load/cdc/full-load-and-cdcのみで、不正な型・必須欠落はオフラインのモデル検証でParamValidationError。実AWSでのFull load・CDC移行、データ一致、切替は未検証のためPARTIAL。"
 }

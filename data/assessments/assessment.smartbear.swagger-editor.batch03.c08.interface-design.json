@@ -17,12 +17,13 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "5.11.3",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Swagger Editor、Smart Feedback、Instant Visualization",
     "API仕様の設計に限定。対象の仕様版や編集機能の利用条件、実装済みサービスの適合性は別途確認する。",
     "【2026-12-30公式確認】公式Swagger EditorページでOpenAPI 3.*／Swagger 2.0／AsyncAPI 2.*対応、Smart Feedbackによる構文検証、Instant Visualizationによる即時描画を確認。実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Linux x86_64、Node.js v24.22.1、公式npm配布swagger-editor@5.11.3）: 導入成功しUMDバンドル（dist/umd/swagger-editor.js、約17MB）の構文解析OK、React/ReactDOMと組み合わせたページを127.0.0.1で配信してindex・バンドル・CSS・editor.workerが全てHTTP 200で取得できることを確認。jsdom環境ではコンポーネントの読み込み（型取得）まで進んだがMonacoエディタ初期化で失敗し、本環境では実ブラウザ描画も利用できなかったため、エディタ画面の表示・OpenAPI仕様の編集・検証フィードバック・プレビュー描画は未検証。よってPARTIAL。",
-    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+    "【2026-12-31実測】公式npm swagger-editor@5.11.3 UMD＋React 18.3.1をjsdomで実行。Monacoエディタ初期化とOpenAPI仕様表示、プレビュー「Scout Test API 1.0.0 OAS 3.0 / GET /hello」描画、全選択＋置換inputイベントによる編集反映、プレビュー側の検証フィードバック表示を確認。実ブラウザ視覚確認とWorker経由の本格検証は未実施。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

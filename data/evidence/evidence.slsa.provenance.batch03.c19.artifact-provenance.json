@@ -6,17 +6,21 @@
   "capability_id": "C19.artifact-provenance",
   "subject": "capability-support",
   "claim": "ビルド成果物の由来をソースへ、ソースの由来を変更履歴へたどるための来歴情報の区分を示す。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.slsa.provenance.batch03-01"
   ],
-  "tool_version": "v1.2",
+  "tool_version": "v1.2 / slsa-verifier 2.7.1",
   "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Provenance、Build provenance と Source provenance",
     "来歴を記述するための仕様知識。情報の収集・署名・内容の検証は別途必要。",
     "【2026-12-30公式確認】公式仕様v1.2ページでprovenanceの定義とBuild/Source provenanceへの分岐を確認。版一致。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。",
-    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
-  ]
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。",
+    "【2026-12-31実装確認】公式slsa-verifier最新リリースv2.7.1（2025-06-27公開、リポジトリはarchived=true）からlinux-amd64バイナリと.intoto.jsonlを取得。バイナリSHA256は946dbec729094195e88ef78e1734324a27869f03e2c6bd2f61cbc06bd5350339で、DSSEエンベロープ（payloadType=application/vnd.in-toto+json、署名1件）のpayloadを復号するとpredicateType=https://slsa.dev/provenance/v0.2、subject名とdigestが取得バイナリと一致、builder.idはslsa-github-generator builder_go_slsa3.yml@refs/tags/v2.0.0、configSourceはgit+https://github.com/slsa-framework/slsa-verifier@refs/tags/v2.7.1（commit ea584f4502babc6f60d9bc799dbbb13c1caa9ee6）。--helpとversionを実行でき（GitVersion 2.7.1、verify-artifact等のサブコマンド確認）、verify-artifact --helpで必須フラグ（--provenance-path、--source-uri等）も確認。verify-artifact本体はこの時点では未実行だった（下記実測で実行済み）。なお取得した来歴はprovenance v0.2形式で、仕様v1.2のv1 predicateそのものではない。",
+    "【2026-12-31実測】実測（2026-12-31、Linux x86_64、公式slsa-verifier v2.7.1 linux-amd64バイナリ＋.intoto.jsonl、ユーザー承認のうえ外部照会あり）: verify-artifact --source-uri github.com/slsa-framework/slsa-verifier --source-tag v2.7.1 --print-provenanceを実行しexit 0、「Verified signature against tlog entry index 253498065」（Rekor透明性ログ）とbuilder builder_go_slsa3.yml@refs/tags/v2.0.0・commit ea584f4502babc6f60d9bc799dbbb13c1caa9ee6の検証成功を確認。対照としてバイナリを1バイト改竄したコピーではexit 1「artifact hash does not match provenance subject」で失敗し改竄検出も確認したためPASS。ただし来歴はprovenance v0.2形式で仕様v1.2のv1 predicateそのものではなく、v1形式の生成・検証、他builder/source、オフライン検証は未検証。",
+    "【2026-12-31水準判定】verify-artifactによる署名・透明性ログ・builder/source期待値の暗号学的検証と改竄検出まで実行確認したためE3に該当する。Scout側試験結果はPASSだが、本家規則（outcomeがnot_tested以外はE4以上のoutcome根拠が必要）に従いoutcomeはnot_testedのまま、実行記録はevidenceのexecution_recordに残す。"
+  ],
+  "execution_record": "実測（2026-12-31、Linux x86_64、公式slsa-verifier v2.7.1 linux-amd64バイナリ＋.intoto.jsonl、ユーザー承認のうえ外部照会あり）: verify-artifact --source-uri github.com/slsa-framework/slsa-verifier --source-tag v2.7.1 --print-provenanceを実行しexit 0、「Verified signature against tlog entry index 253498065」（Rekor透明性ログ）とbuilder builder_go_slsa3.yml@refs/tags/v2.0.0・commit ea584f4502babc6f60d9bc799dbbb13c1caa9ee6の検証成功を確認。対照としてバイナリを1バイト改竄したコピーではexit 1「artifact hash does not match provenance subject」で失敗し改竄検出も確認したためPASS。ただし来歴はprovenance v0.2形式で仕様v1.2のv1 predicateそのものではなく、v1形式の生成・検証、他builder/source、オフライン検証は未検証。"
 }

@@ -11,11 +11,12 @@
     "source.searxng.searxng.docs"
   ],
   "tool_version": "master@66aa12c6 (2026-12-29)",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の確認のみ。対象版固定・実行試験なし。",
     "【2026-12-30確認のみ】公式GitHubのSearch API文書（/search、format=json等、要settings有効化、公開インスタンスでは無効な場合あり）を確認。インスタンス起動と外部検索エンジンへのクエリ送信は未実施のためE2・NOT_TESTED。PyPIのsearxngは公式配布ではない。 【2026-12-30検証】実測（2026-12-30、Linux x86_64、Python 3.12.3、公式GitHubリポジトリsearxng/searxngをdepth 1でclone、commit 66aa12c6、公式requirements.txtをvenv導入）: 全363エンジンを無効化し公式のdemo_offlineエンジンのみ有効化、search formatsにjsonを追加して127.0.0.1:18885で起動、トップページHTTP 200と、GET /search?q=test&format=jsonでdemo_offline由来の結果3件以上を含むJSON応答を確認。外部検索エンジンへのクエリ送信は行っていないため、実Web検索の結果品質・各エンジンの動作・limiterや公開運用設定は未検証。よってPARTIAL。",
-    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+    "【2026-12-31検証】実測（公式リポジトリcommit 66aa12c6、Python 3.12.3）: demo_offlineに加え公式の汎用json_engineでローカルJSON検索バックエンド（127.0.0.1、enable_http=true）をエンジン登録し、GET /search?q=hello&format=jsonで両エンジン集約結果7件（demo 4件＋fixture 3件、クエリ依存のタイトル/URL）を確認。pageno=2の伝播、bang（!fix）によるエンジン指定、HTML表示200も確認。外部送信なし原則のためGoogle/Bing等の外部エンジンへの実クエリ・実Web検索の結果品質・limiterや公開運用設定は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ],
-  "execution_record": "実測（2026-12-30、Linux x86_64、Python 3.12.3、公式GitHubリポジトリsearxng/searxngをdepth 1でclone、commit 66aa12c6、公式requirements.txtをvenv導入）: 全363エンジンを無効化し公式のdemo_offlineエンジンのみ有効化、search formatsにjsonを追加して127.0.0.1:18885で起動、トップページHTTP 200と、GET /search?q=test&format=jsonでdemo_offline由来の結果3件以上を含むJSON応答を確認。外部検索エンジンへのクエリ送信は行っていないため、実Web検索の結果品質・各エンジンの動作・limiterや公開運用設定は未検証。よってPARTIAL。"
+  "execution_record": "実測（公式リポジトリcommit 66aa12c6、Python 3.12.3）: demo_offlineに加え公式の汎用json_engineでローカルJSON検索バックエンド（127.0.0.1、enable_http=true）をエンジン登録し、GET /search?q=hello&format=jsonで両エンジン集約結果7件（demo 4件＋fixture 3件、クエリ依存のタイトル/URL）を確認。pageno=2の伝播、bang（!fix）によるエンジン指定、HTML表示200も確認。外部送信なし原則のためGoogle/Bing等の外部エンジンへの実クエリ・実Web検索の結果品質・limiterや公開運用設定は未検証。"
 }

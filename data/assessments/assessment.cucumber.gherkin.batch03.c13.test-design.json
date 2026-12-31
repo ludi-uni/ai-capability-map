@@ -16,13 +16,15 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": null,
+  "tool_version": "@cucumber/gherkin 43.1.2",
   "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Example、Given・When・Then、Scenario Outline",
     "ソフトウェア試験のシナリオ設計を支援する記法。網羅性の評価、実験計画全般や試験の実行は含まない。",
     "【2026-12-30公式確認】公式リファレンスでExample/Scenario、Given・When・Then、Scenario Outline等のキーワード定義を確認。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。",
-    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。",
+    "【2026-12-31実測】公式パーサ@cucumber/gherkin 43.1.2（Node v24.22.1）を実行。Feature/Scenario、Given・When・Then、Scenario Outline＋Examples表を解析し、compileで3 pickles（Outline展開2件含む）生成、不正ステップ行はParser errorsで拒否。ガイド自体は実行物でないため、ガイド記載の記法が公式パーサで解釈・展開できる確認である。試験設計の質・網羅性・Cucumber実行系は未検証。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }
