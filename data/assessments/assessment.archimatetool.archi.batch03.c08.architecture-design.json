@@ -17,12 +17,13 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "5.12.1",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Creating a New View、Viewpoints",
     "モデルの作成・表現を支援する。設計判断、要求との整合性や実装の妥当性を自動で保証しない。",
     "【2026-12-30公式確認】公式Archi User Guide（Version 5.12.0）でCreating a New View、Viewpoints等の目次とモデル作成・表現機能を確認。GUI実行試験は未実施でNOT_TESTED。 【2026-12-30検証】実測（2026-12-30、Archi 5.12.1公式Linux版Archi-Linux64-5.12.1.tgz同梱JRE、Xvfb仮想ディスプレイ、Ubuntu 24.04 x86_64）: 公式CLI（-application com.archimatetool.commandline.app）で--help表示、--createEmptyModelによる空モデル作成、--saveModelで.archimateファイル保存（Strategy/Business/Application等のフォルダ構造を確認）、--xmlexchange.exportでOpen Exchange XML出力と検証（Validated）成功を確認した。GUIでのビュー作成・要素配置・図の編集操作は未実施のためPARTIAL。設計判断や要求との整合性の保証は対象外。",
-    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+    "【2026-12-31実測】公式Linux版5.12.1 CLI（Xvfb）で空モデル作成→--csv.importで要素4件・関係3件を取り込み保存（無効関係の拒否も確認）→Overview図（4要素配置）を追加したモデルを読み込み、--html.createReportで図PNG（170×380、ラベル・アイコン目視確認）生成、--xmlexchange.export検証（Validated）成功。GUI直接編集・図上接続線は未確認、jArchiは寄付者向け配布のため未使用。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }

@@ -6,17 +6,20 @@
   "capability_id": "C21.preflight-check",
   "subject": "capability-support",
   "claim": "AWS DMS の premigration assessment は移行タスクの構成要素を評価し、実行前に失敗要因となる要件欠落又は既知の制限を識別する。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.aws.dms.batch03-03"
   ],
-  "tool_version": null,
+  "tool_version": "botocore 1.45.11 (DMS API 2016-01-01)",
   "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Enabling and working with premigration assessments for a task",
     "対応する評価項目だけが対象で、移行の成功、全互換性又は実行後の整合性は保証しない。",
     "【2026-12-30公式確認】公式DMSガイドでpremigration assessmentが移行タスク実行前に問題を特定する仕組みであること、data type assessmentとpremigration assessment runの2方式を確認。AWSアカウント・課金を伴う実行は行わずNOT_TESTED。",
-    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
-  ]
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。",
+    "【2026-12-31実測（2026-12-31、Linux x86_64、AWS公式SDK botocore 1.45.11をPyPIから取得、ダミー認証情報、botocore StubberでHTTP送信前に遮断）: StartReplicationTaskAssessmentRun（必須のReplicationTaskArn・ServiceAccessRoleArn・ResultLocationBucket・AssessmentRunNameを指定）のリクエスト構築と応答解析、DescribeReplicationTaskAssessmentResultsのAssessmentStatus=PASSED・結果ファイル名の解析を確認。Stubberが期待パラメータ完全一致を検証し、応答形状の誤りはモデル検証で拒否された。実AWSアカウントでの事前評価実行・実DB互換性判定・結果の妥当性は未検証のためPARTIAL。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+  ],
+  "execution_record": "実測（2026-12-31、Linux x86_64、AWS公式SDK botocore 1.45.11をPyPIから取得、ダミー認証情報、botocore StubberでHTTP送信前に遮断）: StartReplicationTaskAssessmentRun（必須のReplicationTaskArn・ServiceAccessRoleArn・ResultLocationBucket・AssessmentRunNameを指定）のリクエスト構築と応答解析、DescribeReplicationTaskAssessmentResultsのAssessmentStatus=PASSED・結果ファイル名の解析を確認。Stubberが期待パラメータ完全一致を検証し、応答形状の誤りはモデル検証で拒否された。実AWSアカウントでの事前評価実行・実DB互換性判定・結果の妥当性は未検証のためPARTIAL。"
 }

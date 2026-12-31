@@ -6,17 +6,20 @@
   "capability_id": "C22.unsafe-operation-prevention",
   "subject": "capability-support",
   "claim": "対応している操作について、変更予定の確認や実施前の確認要求を扱う仕組みを提供する。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.microsoft.powershell.batch03-01"
   ],
-  "tool_version": null,
+  "tool_version": "7.5.11",
   "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Using -WhatIf、Confirm の説明",
     "この機能を正しく実装した処理に限定。全ての操作を自動的に止めたり、影響や権限を完全に評価したりする仕組みではない。",
     "【2026-12-30公式確認】公式Microsoft Learn（PowerShell 7.5）で-WhatIfが変更せずに実行内容を表示すること、-Confirmが実行前に確認を求めること、SupportsShouldProcessによる実装方法を確認。pwsh環境がなく実行試験は未実施でNOT_TESTED。",
-    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
-  ]
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。",
+    "【2026-12-31実測】公式PowerShell 7.5.11 linux-x64 tarball（GitHub PowerShell/PowerShell releases、SHA256照合OK）を実行。SupportsShouldProcess対応自作関数の-WhatIfは表示のみでファイル未作成、-Confirm:$falseで作成。組込みRemove-Item -WhatIfでも削除されず、通常実行で削除を確認。環境はLinux x86_64。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+  ],
+  "execution_record": "公式PowerShell 7.5.11 linux-x64 tarball（GitHub PowerShell/PowerShell releases、SHA256照合OK）を実行。SupportsShouldProcess対応自作関数の-WhatIfは表示のみでファイル未作成、-Confirm:$falseで作成。組込みRemove-Item -WhatIfでも削除されず、通常実行で削除を確認。環境はLinux x86_64。"
 }

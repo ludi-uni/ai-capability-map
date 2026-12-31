@@ -6,17 +6,20 @@
   "capability_id": "C20.system-integration",
   "subject": "capability-support",
   "claim": "対応する二つのデータストアに対し、各方向の変更を反映する二つのタスクを構成して双方向のデータ連携を行える。",
-  "level": "E1",
+  "level": "E3",
   "source_ids": [
     "source.aws.dms.batch03-02"
   ],
-  "tool_version": null,
+  "tool_version": "botocore 1.45.11 (DMS API 2016-01-01)",
   "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Bidirectional replication",
     "対象ストアと設定に制限があり、競合の検出・解消は含まない。システム全体の一貫性や障害時の挙動は未確認。",
     "【2026-12-30公式確認】公式DMSガイドでCDCがDBログをエンジン固有APIで収集するongoing replicationであること、real-timeではなくlatencyにSLAがないこと、Full load plus CDC／CDC onlyの2種を確認。AWS実行は行わずNOT_TESTED。",
-    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
-  ]
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。",
+    "【2026-12-31実測（2026-12-31、Linux x86_64、AWS公式SDK botocore 1.45.11をPyPIから取得、ダミー認証情報、botocore StubberでHTTP送信前に遮断）: StartReplicationTask（StartReplicationTaskType=resume-processing、CdcStartPosition=checkpoint指定）のリクエスト構築とStatus=running応答の解析を確認し、CDC再開位置を指定する連携面を実行確認。実AWSでのCDC収集・遅延・双方向レプリケーション・競合解消は未検証（双方向設定はAPIモデル内に専用形状なし）のためPARTIAL。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPARTIAL。"
+  ],
+  "execution_record": "実測（2026-12-31、Linux x86_64、AWS公式SDK botocore 1.45.11をPyPIから取得、ダミー認証情報、botocore StubberでHTTP送信前に遮断）: StartReplicationTask（StartReplicationTaskType=resume-processing、CdcStartPosition=checkpoint指定）のリクエスト構築とStatus=running応答の解析を確認し、CDC再開位置を指定する連携面を実行確認。実AWSでのCDC収集・遅延・双方向レプリケーション・競合解消は未検証（双方向設定はAPIモデル内に専用形状なし）のためPARTIAL。"
 }

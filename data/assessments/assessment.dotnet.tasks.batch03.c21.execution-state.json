@@ -16,13 +16,15 @@
   "ratings": {},
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
-  "tool_version": ".NET 10",
+  "tool_version": ".NET 10.0.14",
   "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Fields",
     "参照時点のタスクの状態に限定。遷移の履歴、時刻や理由は別途記録する必要がある。",
     "【2026-12-30確認】先行確認済み。dotnet環境がないためTaskStatusの実行試験は未実施でNOT_TESTED。",
-    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。",
+    "【2026-12-31実測】公式.NET SDK 10.0.114（runtime 10.0.14）でC#プログラムを実行しALL_PASS。TaskCompletionSourceがWaitingForActivation→RanToCompletion（結果42）、例外TaskはFaulted/IsFaulted=Trueを確認。環境はLinux x86_64。",
+    "成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
   ]
 }
