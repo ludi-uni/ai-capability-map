@@ -6,16 +6,17 @@
   "capability_id": "C05.uncertainty-assessment",
   "subject": "capability-support",
   "claim": "不確実又は変動し得る仮定を変えて結果への影響と判断が変わる条件を調べる手順を提供する。",
-  "level": "E2",
+  "level": "E1",
   "source_ids": [
     "source.hm-treasury.green-book.batch03-01"
   ],
   "tool_version": "2026",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Chapter 6／Sensitivity analysis and switching values",
     "英国政府の価値評価向けであり、確率分布、将来値、全リスク又は選択の正しさを保証しない。",
-    "【2026-12-30検証】【2026-12-30公式確認】GOV.UK公式「The Green Book (2026)」でChapter 6「Sensitivity analysis and switching values」（主要仮定の変化が結果に与える影響の検証、不確実な仮定のストレステスト、最低限preferred optionで実施）を確認。版表記2026とC05.uncertainty-assessmentに対応。確率分布、将来値、全リスクや選択の正しさを保証しない。実案件への適用・実行は未検証（NOT_TESTED）。"
+    "【2026-12-30検証】【2026-12-30公式確認】GOV.UK公式「The Green Book (2026)」でChapter 6「Sensitivity analysis and switching values」（主要仮定の変化が結果に与える影響の検証、不確実な仮定のストレステスト、最低限preferred optionで実施）を確認。版表記2026とC05.uncertainty-assessmentに対応。確率分布、将来値、全リスクや選択の正しさを保証しない。実案件への適用・実行は未検証（NOT_TESTED）。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }

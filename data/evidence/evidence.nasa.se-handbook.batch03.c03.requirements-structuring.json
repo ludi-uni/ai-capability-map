@@ -6,16 +6,17 @@
   "capability_id": "C03.requirements-structuring",
   "subject": "capability-support",
   "claim": "親要求を論理分解し、要求間の関係をモデル化する工程の参照枠を提供する。",
-  "level": "E2",
+  "level": "E1",
   "source_ids": [
     "source.nasa.se-handbook.batch03-01"
   ],
   "tool_version": "NASA/SP-2016-6105 Rev 2",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　§4.3 Logical Decomposition Process",
     "NASAの技術要求の論理分解向けであり、要求候補の根拠、優先順位、矛盾解消や一般業務での正しい構造は保証しない。",
-    "【2026-12-30検証】【2026-12-30公式確認】NASA公式PDF「NASA Systems Engineering Handbook」（NASA SP-2016-6105 Rev2）で§4.3 Logical Decomposition Process（定義済み技術要求とその関係の理解向上、システムアーキテクチャモデル確立から開始）を確認。C03.requirements-structuringに対応。要求候補の根拠、優先順位、矛盾解消や一般業務での正しい構造は保証しない。実案件への適用・実行は未検証（NOT_TESTED）。"
+    "【2026-12-30検証】【2026-12-30公式確認】NASA公式PDF「NASA Systems Engineering Handbook」（NASA SP-2016-6105 Rev2）で§4.3 Logical Decomposition Process（定義済み技術要求とその関係の理解向上、システムアーキテクチャモデル確立から開始）を確認。C03.requirements-structuringに対応。要求候補の根拠、優先順位、矛盾解消や一般業務での正しい構造は保証しない。実案件への適用・実行は未検証（NOT_TESTED）。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }

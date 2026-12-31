@@ -87,5 +87,5 @@ class DocumentedMappingTests(unittest.TestCase):
             encoding="utf-8",
         )
         line = next(line for line in output.splitlines() if "enabler.nasa.wbs-handbook" in line)
-        for field in ("type: procedure", "support: E2", "outcome: not_tested"):
+        for field in ("type: procedure", "support: E1", "outcome: not_tested"):
             self.assertIn(field, line)

@@ -6,16 +6,17 @@
   "capability_id": "C14.deployment",
   "subject": "capability-support",
   "claim": "Deployment Controller は宣言した望ましい状態へ実際の状態を制御された速度で変更し、ロールアウト状態を確認できる。",
-  "level": "E2",
+  "level": "E1",
   "source_ids": [
     "source.kubernetes.kubernetes.batch03-01"
   ],
   "tool_version": "v1.37",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Deployments / Use Case",
     "Kubernetes クラスタ、権限、イメージ及び個別ワークロードの成功は未確認。",
-    "【2026-12-30確認のみ】公式kubectl v1.37.0クライアント取得・version確認。クラスタが無くDeployment dry-runもAPIサーバ接続不可で、デプロイ実行は未検証のためE2・NOT_TESTED。"
+    "【2026-12-30確認のみ】公式kubectl v1.37.0クライアント取得・version確認。クラスタが無くDeployment dry-runもAPIサーバ接続不可で、デプロイ実行は未検証のためE2・NOT_TESTED。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }

@@ -6,16 +6,17 @@
   "capability_id": "C14.migration",
   "subject": "capability-support",
   "claim": "対象のテーブルやスキーマを選び、データの一括移行や移行中の変更の反映を構成できる。",
-  "level": "E2",
+  "level": "E1",
   "source_ids": [
     "source.aws.dms.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　移行タスクの種類、Full load と CDC",
     "対応する移行元と移行先、アクセス権、タスク設定が必要。移行後の全データの一致やシステム全体の切替は別途確認する。",
-    "【2026-12-30公式確認】公式DMSガイドでタスクの3フェーズ（Full load、cached changes適用、CDCによるongoing replication）とsource/target endpoint・replication instanceの前提を確認。AWS実行は行わずNOT_TESTED。"
+    "【2026-12-30公式確認】公式DMSガイドでタスクの3フェーズ（Full load、cached changes適用、CDCによるongoing replication）とsource/target endpoint・replication instanceの前提を確認。AWS実行は行わずNOT_TESTED。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }

@@ -6,16 +6,17 @@
   "capability_id": "C03.constraints-analysis",
   "subject": "capability-support",
   "claim": "顧客から受ける能力・目的・制約を要求定義の入力として区別し、制約を解決案の条件として扱う参照枠を提供する。",
-  "level": "E2",
+  "level": "E1",
   "source_ids": [
     "source.nasa.se-handbook.batch03-01"
   ],
   "tool_version": "NASA/SP-2016-6105 Rev 2",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　§4.1.1.1 Inputs、§4.2.1.2.1 Define Constraints, Functional and Behavioral Expectations",
     "NASAのシステム工学向けであり、法令の適用判断や制約衝突の解消、対象案件での網羅性は証明しない。",
-    "【2026-12-30公式確認】公式PDF表紙でNASA/SP-2016-6105 Rev2、§4.2.1.2.1 Define Constraints等の存在を確認。版一致。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
+    "【2026-12-30公式確認】公式PDF表紙でNASA/SP-2016-6105 Rev2、§4.2.1.2.1 Define Constraints等の存在を確認。版一致。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }

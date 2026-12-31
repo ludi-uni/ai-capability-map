@@ -6,16 +6,17 @@
   "capability_id": "C03.requirements-extraction",
   "subject": "capability-support",
   "claim": "関係者の期待・目的・制約を入力として整理し、技術要求へ変換する工程の参照枠を提供する。",
-  "level": "E2",
+  "level": "E1",
   "source_ids": [
     "source.nasa.se-handbook.batch03-01"
   ],
   "tool_version": "NASA/SP-2016-6105 Rev 2",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　§4.1 Stakeholder Expectations Definition、§4.2 Technical Requirements Definition",
     "NASAのシステム工学向けであり、抽出候補の合意済み仕様化、個別案件での完全性や妥当性は保証しない。",
-    "【2026-12-30検証】【2026-12-30公式確認】NASA公式PDF「NASA Systems Engineering Handbook」（NASA SP-2016-6105 Rev2）で目次および§4.1 Stakeholder Expectations Definition、§4.2 Technical Requirements Definitionを確認。C03.requirements-extractionに対応。抽出候補の合意済み仕様化、個別案件での完全性や妥当性は保証しない。実案件への適用・実行は未検証（NOT_TESTED）。"
+    "【2026-12-30検証】【2026-12-30公式確認】NASA公式PDF「NASA Systems Engineering Handbook」（NASA SP-2016-6105 Rev2）で目次および§4.1 Stakeholder Expectations Definition、§4.2 Technical Requirements Definitionを確認。C03.requirements-extractionに対応。抽出候補の合意済み仕様化、個別案件での完全性や妥当性は保証しない。実案件への適用・実行は未検証（NOT_TESTED）。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }

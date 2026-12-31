@@ -6,16 +6,17 @@
   "capability_id": "C01.market-research",
   "subject": "capability-support",
   "claim": "需要、対象市場の規模、競合の強みや市場占有率を調べる観点と、既存資料・直接調査の使い分けを示す。",
-  "level": "E2",
+  "level": "E1",
   "source_ids": [
     "source.sba.plan-business.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　Market research and competitive analysis",
     "米国の小規模事業向けの調査手順。市場データの自動取得や個別市場の予測は含まない。",
-    "【2026-12-30公式確認】公式ページで事業計画のMarket analysis節（業界見通し・対象市場・競合調査）を確認。節名は現行ページではMarket analysis。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。"
+    "【2026-12-30公式確認】公式ページで事業計画のMarket analysis節（業界見通し・対象市場・競合調査）を確認。節名は現行ページではMarket analysis。 文書・ガイド・仕様のため実行試験は行わずNOT_TESTED。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }

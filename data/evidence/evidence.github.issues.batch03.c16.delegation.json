@@ -6,16 +6,17 @@
   "capability_id": "C16.delegation",
   "subject": "capability-support",
   "claim": "IssueまたはPull Requestに担当者を割り当て、誰が作業するかを明示する機能を提供する。",
-  "level": "E2",
+  "level": "E1",
   "source_ids": [
     "source.github.issues.batch03-01"
   ],
   "tool_version": null,
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
     "公開資料の記載を確認。対象の導入・実行試験は未実施。",
     "参照箇所　About issue and pull request assignees",
     "書込権限と対象リポジトリが必要であり、担当者の受諾、権限移管、完了条件の充足は未検証。",
-    "【2026-12-30公式確認】公式GitHub DocsでIssue/PRに最大10名までassigneeを設定できること、割当可能者はコメント者・write権限者・read権限の組織メンバー等であることを確認。実行試験は未実施でNOT_TESTED。"
+    "【2026-12-30公式確認】公式GitHub DocsでIssue/PRに最大10名までassigneeを設定できること、割当可能者はコメント者・write権限者・read権限の組織メンバー等であることを確認。実行試験は未実施でNOT_TESTED。",
+    "【2026-12-31水準訂正】2026-12-30の確認は公式資料の確認のみで、ソース・実装情報の確認は行っていないため、本家定義（E1=公式資料確認、E2=ソース・実装情報確認）に合わせてE2からE1へ訂正。確認内容自体は変更なし。"
   ]
 }
