@@ -12,7 +12,7 @@ A capability-first catalog of tools, knowledge, procedures and execution environ
 
 一般能力167件に、説明・入出力・検証条件・リスクと、対応手段を記録しました。手段は重複を除いて132件です。Web版、オフラインHTML、CLI、読み取り専用のローカルMCPから同じカタログを検索できます。
 
-**評価171件のうち、実行確認（E3）以上が94件、ソース・実装情報の確認（E2）が3件、公式資料の確認（E1）が74件です**（2026-12-30〜31にCapability Scoutで検証した結果を反映）。成功条件との照合（E4）まで記録しているのはOpenLive2D-Lite SDKの1件で、E3の評価は実行記録を根拠に残しつつ outcome は not_tested のままです。たとえば[タスク分解](https://ludi-uni.github.io/ai-capability-map/#view=capabilities&id=C06.task-decomposition)にはNASAの手順書を登録しています。作業範囲を分解する方法を参照できますが、担当者を自動で割り当てる機能は確認していません。
+**評価171件のうち、実行確認（E3）以上が94件、ソース・実装情報の確認（E2）が3件、公式資料の確認（E1）が74件です**（2026-12-30〜31にCapability Scoutで検証した結果を反映）。成功条件との照合（E4）まで記録しているのはOpenLive2D-Lite SDK、@pixiv/three-vrm、Ajian Motionの3件で、E3の評価は実行記録を根拠に残しつつ outcome は not_tested のままです。たとえば[タスク分解](https://ludi-uni.github.io/ai-capability-map/#view=capabilities&id=C06.task-decomposition)にはNASAの手順書を登録しています。作業範囲を分解する方法を参照できますが、担当者を自動で割り当てる機能は確認していません。
 
 | 知りたいこと | 読む場所 |
 |---|---|

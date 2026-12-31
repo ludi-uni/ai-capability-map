@@ -17,10 +17,11 @@
   "outcome": "not_tested",
   "outcome_evidence_ids": [],
   "tool_version": "v0.12.0",
-  "checked_at": "2026-12-29",
+  "checked_at": "2026-12-31",
   "conditions": [
-    "ヘッドレス数値検証のみで、VRMに当てた見た目の自然さは未確認。成功条件との照合（E4）は未実施のためoutcomeはnot_tested。",
+    "E3・PASSはヘッドレス契約検証の範囲。2026-12-31の実VRM目視では、READMEどおりの直接適用だと腕のZ符号が逆で両腕が上がり続けジェスチャが意図と逆向きになったため、E4・PASSには上げていない（outcomeはnot_tested）。",
+    "ホスト側で未文書化の (x, y, -z) 変換を入れると idle／nod／bow／bowDeep／headScratch／jump は自然に読めるが、shrug／crossArms／ponder は名前どおりに読めず、crouchは脚IKなしでは全身が床へ沈む。",
     "語彙は麻雀由来が中心で、一般的なジェスチャー語彙の網羅は未確認。",
-    "Poseを返す部品のため、表示系への適用側の配線が必要。"
+    "Poseを返す部品のため、表示系への適用側の配線が必要。実機GPU・60fps描画は未確認（SwiftShader）。"
   ]
 }
