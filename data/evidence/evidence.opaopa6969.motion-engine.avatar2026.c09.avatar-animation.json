@@ -11,11 +11,12 @@
     "source.opaopa6969.motion-engine.avatar2026-01"
   ],
   "tool_version": "v0.12.0",
-  "checked_at": "2026-12-29",
+  "checked_at": "2026-12-31",
   "conditions": [
-    "ヘッドレス数値検証のみで、VRMに当てた見た目の自然さは未確認。成功条件との照合（E4）は未実施のためoutcomeはnot_tested。",
+    "E3・PASSはヘッドレス契約検証の範囲。2026-12-31の実VRM目視では、READMEどおりの直接適用だと腕のZ符号が逆で両腕が上がり続けジェスチャが意図と逆向きになったため、E4・PASSには上げていない（outcomeはnot_tested）。",
+    "ホスト側で未文書化の (x, y, -z) 変換を入れると idle／nod／bow／bowDeep／headScratch／jump は自然に読めるが、shrug／crossArms／ponder は名前どおりに読めず、crouchは脚IKなしでは全身が床へ沈む。",
     "語彙は麻雀由来が中心で、一般的なジェスチャー語彙の網羅は未確認。",
-    "Poseを返す部品のため、表示系への適用側の配線が必要。"
+    "Poseを返す部品のため、表示系への適用側の配線が必要。実機GPU・60fps描画は未確認（SwiftShader）。"
   ],
-  "execution_record": "2026-12-29に公式CDN配布物をサンドボックスで実行し、同一入力600フレームの決定性、42ボーンとroot出力の有限性、Gesture「nod」とRootAct「bowDeep」の動作とidleへの収束、二骨IKの往復誤差1.1e-16を確認した。依存と通信コードはなかった。"
+  "execution_record": "2026-12-29に公式CDN配布物をサンドボックスで実行し、同一入力600フレームの決定性、42ボーンとroot出力の有限性、Gesture「nod」とRootAct「bowDeep」の動作とidleへの収束、二骨IKの往復誤差1.1e-16を確認した。依存と通信コードはなかった。2026-12-31にthree@0.186.0＋@pixiv/three-vrm@3.7.0で公式サンプルVRM 1.0モデル2体（Seed-san、VRM1_Constraint_Twist_Sample）へ適用して目視したところ、READMEどおりの直接適用では腕のZ符号が逆で両腕が上がり続けジェスチャが意図と逆向きになった。(x, y, -z) 変換では idle／nod／bow系／headScratch／jump は自然だが shrug／crossArms／ponder は名前どおりに読めず、crouchは脚IKなしでは床へ沈んだため、E4・PASSには上げていない。"
 }

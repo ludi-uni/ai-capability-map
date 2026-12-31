@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1.0",
+  "status": "draft",
+  "id": "evidence.ajian-motion.ajian-motion.avatar2026.c09.avatar-animation.outcome",
+  "enabler_id": "enabler.ajian-motion.ajian-motion",
+  "capability_id": "C09.avatar-animation",
+  "subject": "outcome",
+  "claim": "定番ジェスチャー／歩行・走行をオフライン生成し、BVHとして書き出してThree.jsビューアで再生すると意図した動きになることを目視確認した。 明示した成功条件との照合でも合格した。",
+  "level": "E4",
+  "source_ids": [
+    "source.ajian-motion.ajian-motion.avatar2026-01"
+  ],
+  "tool_version": "v6.3.1",
+  "checked_at": "2026-12-31",
+  "conditions": [
+    "主張範囲は、定番ジェスチャー／歩行・走行をオフライン生成しBVHとして書き出してThree.jsビューアで再生すると意図した動きになることまで。VRMへの転送（experimental）・スキニング時の見た目は未確認。",
+    "同梱キャラクターAC02は非商用条件のため不使用で、描画は骨格のみ。指の細部・表情は対象外。エンジン・例モーションはMIT。",
+    "BVH再生は自作パーサによる骨格描画（headless Chromium＋SwiftShader）で、実機GPUブラウザでのFPS・操作感は未確認。独立Python FKと描画の一致は確認済み。"
+  ],
+  "execution_record": "2026-12-30に公式リポジトリ（v6.3.1、commit 094e335）をPython 3.12.3＋NumPy 1.26.4＋SciPy 1.11.4で実行し、motion.py --listで18モーション列挙、--example run --seconds 4 --speed 3.42でJSON生成（241フレーム/60fps、約410KB）、--checkでslide/pop/fingers/fall/load/grip全て上限内、--example 06-waveでBVH書き出し（51ジョイント）成功を確認した。README推奨はPython 3.10/3.11だが3.12でも動作した。2026-12-31に公式リポジトリv6.3.1（commit 2a2ae27）をPython 3.12.3＋NumPy 1.26.4＋SciPy 1.11.4で実行し、6モーション（06-wave／run／walk／sit／raise-cup／chop-wrist）のBVHを書き出して自作Three.jsビューア（骨格描画、headless Chromium＋SwiftShader）で再生し11枚を目視確認した。NaN 0件、足部最小y 2.17〜2.55cmで地面へのめり込みなし、run 3.42m/s・walk 1.20m/sと指定速度に一致した。",
+  "success_criteria": "書き出したBVHをビューアで再生したとき、手振り・走行・歩行・着座等の遷移が意図どおりに読めること、関節の反転・ねじれ・骨の分離・地面への大きなめり込みがないこと、数値でもNaNがなくルート移動速度が指定と一致すること。",
+  "verification_result": "11枚すべてで意図どおりの遷移を目視確認し（waveの手振り姿勢への遷移と復帰、runの前傾・腕振り・脚スイング、walkの接地／スイング、sitの着座姿勢など）、破綻は見られなかった。数値検証でもNaN 0件・めり込みなし・速度一致だった。"
+}

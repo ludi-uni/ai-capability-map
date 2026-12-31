@@ -14,13 +14,15 @@
     "evidence.ajian-motion.ajian-motion.avatar2026.c09.avatar-animation"
   ],
   "ratings": {},
-  "outcome": "not_tested",
-  "outcome_evidence_ids": [],
+  "outcome": "pass",
+  "outcome_evidence_ids": [
+    "evidence.ajian-motion.ajian-motion.avatar2026.c09.avatar-animation.outcome"
+  ],
   "tool_version": "v6.3.1",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
-    "定番ジェスチャーのオフライン生成とJSON/BVH書き出し向き。VRMへの転送はexperimental。",
-    "同梱キャラクターAC02は商用利用条件に注意（エンジン・例モーションはMIT）。",
-    "ビューアでの見た目・VRM転送・同梱キャラクターは未確認。成功条件との照合（E4）は未実施のためoutcomeはnot_tested。Scout側の試験結果はPASS。"
+    "主張範囲は、定番ジェスチャー／歩行・走行をオフライン生成しBVHとして書き出してThree.jsビューアで再生すると意図した動きになることまで。VRMへの転送（experimental）・スキニング時の見た目は未確認。",
+    "同梱キャラクターAC02は非商用条件のため不使用で、描画は骨格のみ。指の細部・表情は対象外。エンジン・例モーションはMIT。",
+    "BVH再生は自作パーサによる骨格描画（headless Chromium＋SwiftShader）で、実機GPUブラウザでのFPS・操作感は未確認。独立Python FKと描画の一致は確認済み。"
   ]
 }

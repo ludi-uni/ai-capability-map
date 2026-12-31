@@ -14,12 +14,16 @@
     "evidence.pixiv.three-vrm.avatar2026.c09.avatar-animation"
   ],
   "ratings": {},
-  "outcome": "not_tested",
-  "outcome_evidence_ids": [],
+  "outcome": "pass",
+  "outcome_evidence_ids": [
+    "evidence.pixiv.three-vrm.avatar2026.c09.avatar-animation.outcome"
+  ],
   "tool_version": "v3.7.0",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "conditions": [
-    "合成スケルトンと合成モーフでのヘッドレス契約検証で、実VRM読み込みとWebGL描画は未確認。成功条件との照合（E4）は未実施のためoutcomeはnot_tested。",
-    "モーション生成そのものではなく、表示と駆動の部品。"
+    "検証はVRM 1.0モデル1体（three-vrm公式サンプルVRM1_Constraint_Twist_Sample、pixiv Inc.、再配布可・クレジット不要）のみ。VRM 0.xモデルの読み込み・描画は未確認。",
+    "描画はヘッドレスChromium＋SwiftShader（ソフトウェア描画、観察環境で約6.9 FPS）。実GPUブラウザでのFPS・見た目は未確認。",
+    "SpringBone物理は髪の追随の目視のみで、揺れの定量・衝突の確認はしていない。",
+    "three@0.186.0との組み合わせで確認。three更新時は再確認が要る。モーション生成そのものではなく、表示と駆動の部品。"
   ]
 }
